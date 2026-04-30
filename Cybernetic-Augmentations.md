@@ -84,13 +84,13 @@ The exact layout may evolve over time, but the general purpose is to make augmen
 
 The module supports an install workflow for augmentations.
 
-### In practice, this usually means:
+In practice, this usually means:
 - choosing an augmentation item
 - validating whether the actor can receive it
 - checking slot/capacity rules
 - adding it to the actor’s installed augmentation state
 
-### Important note
+**Important note**
 The module may support:
 - normal install flow
 - validation feedback
@@ -104,12 +104,12 @@ That does **not** necessarily mean every lore/rules edge case is fully automated
 
 Installed augmentations can also be removed through the augmentation system.
 
-### What to expect
+What to expect
 - installed entries are shown in the manager
 - removal is available when appropriate
 - the system updates the actor’s augmentation state when removal succeeds
 
-### Important note
+**Important note**
 If a confirmation flow is present, that is intentional and helps prevent accidental destructive changes.
 
 ---
@@ -118,7 +118,7 @@ If a confirmation flow is present, that is intentional and helps prevent acciden
 
 The sheet/manager can display installed augmentations directly.
 
-### Common information shown
+Common information shown
 - augmentation name
 - installation state
 - sometimes source/category metadata
@@ -135,7 +135,7 @@ Cybernetic Augmentations are not intended to be unlimited.
 
 The augmentation system tracks some form of capacity/body-slot logic so that augmentation use has structure and limits.
 
-### Why this matters
+Why this matters
 This prevents augmentations from behaving like:
 - ordinary inventory clutter
 - or infinitely stackable passive upgrades
@@ -148,13 +148,13 @@ Instead, the actor’s body-mod state is something the sheet can manage and vali
 
 One of the major reasons augmentations are handled through a dedicated system is that they can affect the actor in ways beyond “just being installed.”
 
-### The system may support things like
+The system may support things like
 - derived side effects
 - effective actor changes
 - threshold-based behavior
 - augmentations counting toward larger rules consequences
 
-### Important note
+**Important note**
 Some side effects may be fully automated, while others may still be partly represented through:
 - display
 - state tracking
@@ -168,14 +168,14 @@ So if a property appears on the sheet, do not automatically assume every edge ca
 
 The augmentation system may include GM-facing override/force behavior.
 
-### Why this exists
+Why this exists
 Sometimes a GM may need to:
 - bypass a validation edge case
 - test a build
 - support unusual content
 - or resolve a custom/homebrew situation
 
-### Important note
+**Important note**
 Overrides are powerful and should be used intentionally.
 If something only works when forced, that may indicate:
 - actor setup is incomplete
@@ -188,12 +188,12 @@ If something only works when forced, that may indicate:
 
 One of the most important things to understand is that **Cybernetic Augmentations** and **Droid Customizations** are separate systems.
 
-### If the actor is routed as a droid
+If the actor is routed as a droid
 You should expect:
 - **Droid Customizations**
 - **not Cybernetic Augmentations**
 
-### If the actor is not routed as a droid
+If the actor is not routed as a droid
 You should expect:
 - **Cybernetic Augmentations**
 - assuming the actor otherwise qualifies
@@ -206,7 +206,7 @@ This distinction is intentional and helps keep body modification rules clearer.
 
 Homebrew augmentations can work with the module, but they need to be authored in a way the system recognizes.
 
-### Common requirements may include
+Common requirements may include
 - the correct item type
 - the correct custom label / routing signal
 - the correct item flags or metadata
@@ -231,14 +231,14 @@ The augmentation system is one of the more advanced systems in the module, but i
 - **tracked/displayed only**
 - **manual / GM adjudicated**
 
-### In general, current support may include
+In general, current support may include
 - actor-level augmentation storage
 - install/remove flow
 - manager UI
 - slot/capacity tracking
 - derived/effective state handling
 
-### But not every edge case is guaranteed
+But not every edge case is guaranteed
 Always check the current implementation notes if you are depending on:
 - highly specific rule interactions
 - unusual homebrew augmentation chains
