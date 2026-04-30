@@ -1,217 +1,152 @@
-# Welcome to the **SW5E Module** wiki.
+# SW5e Module Wiki
 
-This wiki is the central guide for using, configuring, and contributing to the module. It is organized with **users first** in mind, so Game Masters, players, and server admins can quickly find what they need. A separate **Developer Guide** section is included for contributors, maintainers, and advanced homebrew authors.
+Welcome to the **SW5e Module for FoundryVTT** wiki.
 
----
+This wiki is here to help you understand how to **use the SW5e Module**, what it adds to the **DND5e system**, and where to look when you need help. Whether you are a GM setting up a campaign, a player learning the sheets, a homebrew author building custom content, or a developer contributing to the project, this wiki is meant to give you a clear place to start.
 
-## What this module does
+This documentation is written with a mixed audience in mind. Some readers will already be comfortable with FoundryVTT, data models, and module workflows. Others may be opening a virtual tabletop for the first time. The goal of this wiki is to meet both groups in the middle: clear enough for newer users to follow, but useful enough that experienced users do not feel like they are reading around the real answer.
 
-The SW5E Module expands and refines the SW5E experience in Foundry with a focus on:
+## What this wiki covers
 
-- **Character sheet improvements**
-- **Starship sheet improvements**
-- **Cybernetic Augmentations**
-- **Droid Customizations**
-- **Maneuvers / Superiority support**
-- **Powercasting and resource UI**
-- **Weapon property support and related mechanics**
-- **UI polish and SW5E-themed presentation**
+This wiki focuses on **SW5e Module behavior**.
 
-The goal is to provide a cleaner, more complete, and more SW5E-appropriate experience than the stock baseline while staying practical for real table use.
+That means this documentation is mainly about:
 
----
+- How the module fits into a FoundryVTT game that uses the **DND5e system**
+- What SW5e-specific features the module adds or changes
+- How to use the module’s supported sheets and workflows
+- How to approach starships, powers, weapon properties, and other module-supported features
+- How to troubleshoot common SW5e Module issues
+- How to create content or contribute to development
 
-## Who this wiki is for
+## What this wiki does not cover
 
-### Players
-Use this wiki if you want to understand:
-- what appears on your character sheet
-- what new controls or resources are available
-- how features like Maneuvers, Force Points, or custom systems behave
+This wiki is **not** meant to be a full guide to FoundryVTT itself.
 
-### Game Masters
-Use this wiki if you want to understand:
-- how to configure and use the module at the table
-- how to manage starships, augmentations, and droid systems
-- what is currently automated versus what still requires manual adjudication
+If you need help with **Foundry core functionality**—such as scenes, tokens, permissions, journals, compendiums, user roles, or setup basics—you should use one of these community resources:
 
-### Homebrew Creators
-Use this wiki if you want to understand:
-- how to make content compatible with the module
-- which property keys and flags matter
-- where to look for support status and examples
+- **FoundryVTT Discord**
+- **Baileywiki**
+- **Encounter Library** on YouTube
 
-### Developers / Contributors
-Use the Developer Guide section if you want to understand:
-- how the module is structured
-- where data lives
-- how sheet behavior is patched
-- how to test, debug, and contribute
+Those are better places for general Foundry learning. This wiki stays focused on the SW5e Module so it remains easier to navigate and easier to maintain.
 
----
+## Before you begin
 
-## Quick Start
+Before following any guide in this wiki, it is a good idea to check the project’s **README** and **Release Notes** for the most current compatibility information.
 
-If you are new to the module, start here:
+The SW5e Module is actively developed, and supported versions may change over time. If something in the wiki does not seem to match what you are seeing in your world, the first thing to check is whether your **Foundry version**, **DND5e system version**, and **module release version** match the current supported release.
 
-1. **Getting Started**  
-   Install the module, enable it, and verify that it is working.
+## Start here
 
-2. **Feature Overview**  
-   Get a quick tour of the module’s major systems and enhancements.
-
-3. **Character Sheet Features**  
-   Learn what changes on actor sheets and what the added resources/controls do.
-
-4. **Starship Sheet Guide**  
-   Learn how the custom starship sheet is organized and what each area is for.
-
----
-
-## Wiki sections
-
----
-
-# User Guide
-
-These pages are for **players, Game Masters, and content creators**.
+If you are new to the module, these pages are the best place to begin:
 
 - **Getting Started**  
-  Installation, setup, and first-use checklist.
+  Learn what the module is, what you need before installing it, and what to expect after enabling it.
 
 - **Feature Overview**  
-  Summary of the module’s major systems and improvements.
+  Get a guided tour of the module’s major features before diving into the details.
 
-- **Character Sheet Features**  
-  Sheet resources, custom controls, and behavior changes on actors.
+- **Sheets & Features**  
+  Learn how the module supports SW5e concepts on actor and item sheets.
 
-- **Starship Sheet Guide**  
-  Overview of the starship sheet, sidebar, subtabs, systems layout, and play/edit behavior.
+## Guides by audience
 
-- **Cybernetic Augmentations**  
-  How augmentations work, who can use them, and how to manage them.
+### For GMs
 
-- **Droid Customizations**  
-  How droid customization works, where it appears, and how motor slots, parts, and protocols behave.
+If you are running a game, these pages will be the most useful:
 
-- **Maneuvers & Superiority**  
-  How maneuvers, superiority dice, and related resources are presented and tracked.
-
-- **Weapon Properties Support**  
-  What weapon properties are currently supported, partially supported, or manual-only.
-
-- **Homebrew / Content Authoring**  
-  How to make content that works well with this module.
-
-- **Troubleshooting**  
-  Common issues, expected behavior, and what to check first.
-
-- **FAQ**  
-  Quick answers to common user questions.
-
-- **Compatibility & Limitations**  
-  What versions are supported, what is intentionally partial, and what is still future work.
-
----
-
-# Developer Guide
-
-These pages are for **contributors, maintainers, and advanced tinkerers**.
-
-- **Developer Overview**  
-  High-level architecture and design philosophy.
-
-- **Local Development Setup**  
-  How to run and test the module locally.
-
-- **Architecture Map**  
-  Where major systems live in the codebase.
-
-- **Data Model & Flags**  
-  Actor flags, item flags, legacy data, and source-of-truth notes.
-
-- **Sheet Injection & UI Ownership**  
-  What the module owns, what it suppresses, and what still belongs to upstream systems.
-
-- **Weapon Properties Implementation Status**  
-  Current support matrix and future roadmap for weapon properties.
-
-- **Active Effect Keys / Property Paths**  
-  Reference paths for effects, resources, and custom mechanics.
-
-- **Testing & Verification**  
-  Recommended regression checks and QA patterns.
-
-- **Contributing Guide**  
-  Expectations for code, docs, and issue reporting.
-
-- **Release / Changelog Process**  
-  How updates are tracked, documented, and prepared for release.
-
----
-
-## Recommended first reads
-
-If you are not sure where to begin:
-
-### For users
-Start with:
 - **Getting Started**
 - **Feature Overview**
+- **Sheets & Features**
 - **Starship Sheet Guide**
 - **Troubleshooting**
+- **Compatibility & Limitations**
 
-### For developers
-Start with:
-- **Developer Overview**
-- **Local Development Setup**
-- **Architecture Map**
-- **Data Model & Flags**
+### For Players
 
----
+If you are mainly using the module during play, start here:
 
-## Current philosophy
+- **Sheets & Features**
+- **Weapon Properties Support**
+- **FAQ**
 
-This module tries to strike a balance between:
+### For Homebrew Authors
 
-- **usable at the table**
-- **visually coherent**
-- **SW5E-appropriate**
-- **maintainable over time**
+If you want to create or adapt custom SW5e content:
 
-That means some systems are fully automated, some are partially automated, and some are intentionally documented as **manual / GM-adjudicated** until a robust implementation exists.
+- **Homebrew / Content Authoring**
+- **Weapon Properties Support**
+- **Compatibility & Limitations**
 
-Where possible, this wiki will clearly tell you which is which.
+### For Developers and Contributors
 
----
+If you want to understand the project structure or help improve the module:
+
+- **Developer Guide**
+- **Developer Reference**
+- **Testing & Contribution**
+
+## Wiki contents
+
+### Start Here
+
+- **Home**
+- **Getting Started**
+- **Feature Overview**
+
+### Using the Module
+
+- **Sheets & Features**
+- **Starship Sheet Guide**
+- **Weapon Properties Support**
+- **Homebrew / Content Authoring**
+
+### Support
+
+- **Troubleshooting**
+- **FAQ**
+- **Compatibility & Limitations**
+
+### Development
+
+- **Developer Guide**
+- **Developer Reference**
+- **Testing & Contribution**
+
+## A good way to use this wiki
+
+If you are not sure where to begin, this is a simple path that works for most GMs:
+
+1. Read **Getting Started**
+2. Skim **Feature Overview**
+3. Use **Sheets & Features** as your first practical guide
+4. Move to **Starship Sheet Guide** if your game uses starships
+5. Use **Troubleshooting** when something does not behave the way you expect
+
+You do not need to read the entire wiki front to back. Most pages are written so you can jump in where you need help.
+
+## A note on expectations
+
+The SW5e Module builds on the **DND5e system** rather than replacing FoundryVTT itself. Because of that, some behavior you see will come from:
+
+- the module,
+- the DND5e system,
+- or Foundry core.
+
+This wiki will try to make that distinction clear whenever it matters. When a question is really about the SW5e Module, the guide should explain it directly. When a question is really about Foundry or general DND5e behavior, the guide will point you to the right external resource instead of pretending this wiki should teach everything.
 
 ## Need help?
 
-If something is not behaving the way you expect:
+If you are having trouble, try these in order:
 
-1. Check **Troubleshooting**
-2. Check **Compatibility & Limitations**
-3. Check the relevant feature page
-4. If you are working on homebrew or effects, check:
-   - **Homebrew / Content Authoring**
-   - **Active Effect Keys / Property Paths**
-   - **Weapon Properties Implementation Status**
+1. Check the relevant page in this wiki
+2. Review **Troubleshooting**
+3. Check the project **README** or **Release Notes**
+4. If the issue is really about FoundryVTT core behavior, use the **FoundryVTT Discord**, **Baileywiki**, or **Encounter Library**
 
----
+## Welcome
 
-## Contributing
+If you are here to run Star Wars 5e in Foundry, you are in the right place.
 
-If you want to help improve the module:
-
-- start with the **Developer Overview**
-- read **Local Development Setup**
-- review **Testing & Verification**
-- and use the documentation pages as the source of truth before making changes
-
----
-
-## Work in progress
-
-This wiki is intended to grow alongside the module.
-
-Some pages may begin as concise references and expand over time as systems stabilize, features are added, and examples are documented.
+Use this wiki as a guide, not a wall of rules. Start with the pages that match what you are trying to do, and come back to the rest when you need it.
