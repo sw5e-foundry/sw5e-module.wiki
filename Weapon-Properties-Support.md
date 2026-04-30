@@ -1,271 +1,206 @@
-This page explains the **current support status** of SW5E weapon properties from a **user-facing** perspective.
+# Weapon Properties Support
 
-This page is intentionally simpler than the deeper developer reference.
+This page explains how the **SW5e Module for FoundryVTT** handles **weapon properties**.
 
-It focuses on:
+If you are a GM, player, or homebrew author, this is one of the most useful “how does this actually behave?” pages in the wiki. Weapon properties matter because they often carry a large part of a weapon’s rules meaning in Star Wars 5e. A weapon is not just its damage die or its name. Many of the important differences between weapons live in their properties.
 
-- what users can expect from weapon properties in play
-- which properties are actually automated
-- which ones are only partially supported
-- which ones still require manual / GM adjudication
+The SW5e Module includes support for SW5e-oriented weapon properties, but it is important to understand that **not every property works in exactly the same way**. Some properties mainly affect **display and rules clarity**. Some properties support **usable sheet behavior**. Some properties depend on the weapon being set up correctly in the first place.
 
-For a deeper technical breakdown, developers should also use:
+## What this page covers
 
-# Weapon-Properties-Implementation-Status
+This page will help you understand:
 
----
+- what “weapon property support” means in the SW5e Module
+- the difference between **display support** and **behavior support**
+- how numeric properties fit into the workflow
+- which notable property behaviors the module has supported publicly
+- why item setup matters
+- how to troubleshoot property behavior that does not look right
 
-## Important rule of thumb
+If you are looking for general Foundry item-sheet help, drag-and-drop basics, or DND5e activity setup that is not specific to the SW5e Module, use the **Foundry Discord**, **Baileywiki**, or **Encounter Library** instead.
 
-A weapon property appearing on an item does **not automatically mean** the property is fully automated.
+## The big idea
 
-In this module, weapon properties can currently fall into several categories:
+The safest way to think about weapon properties is this:
 
-- present in item data/config only
-- supported by stock DND5e behavior
-- approximated through compendium-authored activities
-- partially automated by module logic
-- fully runtime-automated
-- manual / GM adjudication required
+**Weapon properties are part rules text, part item data, and sometimes part automation.**
 
-Why this matters
-A property may:
-- be visible on the weapon
-- be editable on the item sheet
-- even have a localized label
+That matters because users often expect every property to behave the same way. In practice, the module has supported weapon properties in several different ways over time, including:
 
-and still **not** be fully enforced in play.
+- SW5e property terminology and labels
+- correct property values on compendium weapons
+- support for **numeric item properties**
+- automation for some specific behaviors such as **Keen** and **Reload**
+- limited **Rapid/Burst** behavior tied to item action setup
+- fixes for attack templates and property-label localization in later updates
 
----
+In other words, weapon properties are supported, but the support is **not just one thing**. It is a mix of data quality, UI support, and selected gameplay behavior. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)[2](https://github.com/sw5e-foundry/sw5e-module/compare/1.2.7...1.2.9)
 
-## What is currently strongest in automation
+## What “weapon property support” means
 
-Some weapon properties are better supported than others.
+When this wiki says the module supports weapon properties, that can mean a few different things.
 
-Most clearly automated example
+It may mean the module helps the game **recognize and display** the property correctly. It may mean the module supports **editing a property value** on the sheet. It may mean the module includes **specific behavior** for a property during use. Or it may simply mean the module includes **compendium content and labels** that make SW5e weapon data more accurate and easier to use.
+
+A good way to avoid confusion is to ask:
+
+- is this property supposed to be **visible**?
+- is it supposed to be **editable**?
+- is it supposed to **change behavior**?
+- or is it mostly there to **tell the player how the weapon works**?
+
+Those are different kinds of support, and the answer will not always be the same for every property.
+
+## Display support vs behavior support
+
+This is the single most important distinction on this page.
+
+**Display support** means the property appears correctly, uses the right label, and helps communicate the weapon’s rules meaning. The module has supported SW5e item property labels and later added localization handling so those labels are prepared correctly before use. The project also includes a dedicated **Weapon Properties** journal pack, which reinforces that some property support is meant to help users reference the rules clearly, not only automate them. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)[2](https://github.com/sw5e-foundry/sw5e-module/compare/1.2.7...1.2.9)[3](https://github.com/sw5e-foundry/sw5e-module/blob/master/module.json)
+
+**Behavior support** means the property affects how the weapon behaves on the sheet or during use. Public changelog history shows concrete examples of this, including **Keen property automation**, **Reload Property automation**, and limited **Rapid/Burst** ammo-cost handling when the item action is set to **saving throw**. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)
+
+That means a property being present on a weapon does **not automatically mean** it will receive full mechanical automation in every context.
+
+## Numeric properties
+
+Some SW5e weapon properties are not just on-or-off tags. They also carry a **value**.
+
+The module’s public changelog shows early support for **Numeric Item Properties** and later notes that the **UI for editing numeric item properties** was fixed so those values could once again be changed correctly. That is important because it tells us the module does not treat every property as a simple checkbox. Some properties are expected to carry usable numbers and be editable on the item. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)
+
+From a practical standpoint, this means:
+
+- if a property includes a number, the value matters
+- editing that value is part of the intended workflow
+- if the number cannot be edited or looks wrong, that may be a sheet/UI problem rather than a problem with the property concept itself
+
+## Notable property behaviors the module has supported
+
+The public project history gives us a few examples that are worth naming directly.
+
+**Keen** has been called out as automated in the public changelog. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)
+
+**Reload** has also been called out as automated, although public history later notes that the Reload system was temporarily removed in one update path. That means users should be careful about assuming the exact behavior is identical across all releases without checking the current README or release notes. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)
+
+**Rapid** and **Burst** have had limited automation support: when the item action is set to **saving throw**, the base ammo cost is set to the Rapid/Burst value. That is a very useful clue for users, because it tells you the property behavior depends partly on **how the item action is configured**, not just on the property existing on the weapon. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)
+
+These examples are helpful because they show the general rule of the page:
+
+- some properties are mostly descriptive
+- some properties have special support
+- some behaviors only work when the item is configured in the expected way
+
+## Item setup matters more than many users expect
+
+A weapon property can only help you if the weapon itself is set up in a way the module can use.
+
+That means if a property is not behaving the way you expected, the problem may not be the property by itself. The issue may be:
+
+- the property is missing
+- the property value is wrong
+- the weapon action is set incorrectly
+- the item came from older content and needs review
+- the release you are using changed how that property is handled
+
+The public changelog gives strong support for this way of thinking, because several fixes over time were about the **quality of the underlying item data**, not just the visible sheet. For example, compendium weapons were fixed so they would no longer have the **wrong properties due to their descriptions**, and later work fixed **weapon templates on attacks** and localized property labels more reliably. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)[2](https://github.com/sw5e-foundry/sw5e-module/compare/1.2.7...1.2.9)
+
+A practical lesson follows from that:
+
+**When a property looks wrong, always check the item before assuming the module is broken.**
+
+## Compendium weapons and reference material
+
+The module includes several equipment and weapon-related packs, including packs for **Blasters**, **Lightweapons**, **Vibroweapons**, **Starship Weapons**, and a **Weapon Properties** journal pack. That tells users two important things:
+
+- the module expects you to work with structured SW5e weapon content
+- the module includes a rules-reference layer for weapon properties in addition to the weapons themselves
+
+For many groups, that means the best starting point is not building a weapon from scratch. It is often easier to start with a known compendium weapon or property reference, then adjust from there if needed. [3](https://github.com/sw5e-foundry/sw5e-module/blob/master/module.json)
+
+## What this means for homebrew authors
+
+If you are creating custom SW5e weapons, do not think of properties as only flavor text.
+
+Properties are part of the weapon’s usable data. A custom weapon that lists the right property name but uses the wrong setup underneath may look correct while still behaving incorrectly. Public project history supports this cautious approach because property support has included **label handling**, **numeric value editing**, **automation for selected properties**, and **fixes for bad compendium property data**. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)[2](https://github.com/sw5e-foundry/sw5e-module/compare/1.2.7...1.2.9)
+
+A good homebrew workflow is:
+
+- start from an existing SW5e weapon when possible
+- confirm the property list is correct
+- check whether a property expects a numeric value
+- check the action setup if the property affects use behavior
+- test the weapon before putting it into a live game
+
+That will save time and reduce false bug reports.
+
+## Common misunderstandings
+
+**“If a property appears on the weapon, it must be fully automated.”**  
+Not necessarily. Some properties are mainly about correct display, labels, and rules clarity. Others have specific behavior support. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)[2](https://github.com/sw5e-foundry/sw5e-module/compare/1.2.7...1.2.9)
+
+**“A property problem always means the sheet is broken.”**  
+Not always. It may be an item-data issue, a numeric-value issue, or an action-setup issue. The public history of fixes for wrong compendium properties and attack template behavior supports that. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)[2](https://github.com/sw5e-foundry/sw5e-module/compare/1.2.7...1.2.9)
+
+**“Rapid and Burst should always just work on their own.”**  
+Public changelog wording suggests their limited automation depends on the item action being set to **saving throw**. If the action is configured differently, you should not assume the same behavior path applies. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)
+
+**“Reload always behaves the same way in every version.”**  
+Be careful there. Public changelog history shows both **Reload Property automation** and a later note that the Reload system was temporarily removed, which means version differences matter. [1](https://github.com/sw5e-foundry/sw5e-module/blob/master/README.md)
+
+## Light troubleshooting
+
+If a weapon property is not behaving the way you expect, try these checks first:
+
+- confirm that your **Foundry version**, **DND5e version**, and **SW5e Module version** are compatible by checking the README and Release Notes
+- confirm that the weapon actually has the property you think it has
+- check whether the property expects a **numeric value**
+- check whether the weapon’s **action setup** matches the behavior you expect
+- compare the item to a known compendium weapon if possible
+- if the issue involves attack area/template behavior, remember that the project has had fixes in that area, so version differences may matter
+- use [[Troubleshooting]] if the issue continues
+
+## A simple testing habit that helps a lot
+
+If you are unsure whether a problem is with the property or with the item, do this:
+
+1. find a similar weapon from a module compendium
+2. compare the properties side by side
+3. compare the action setup side by side
+4. test the compendium weapon first
+5. then test your edited or homebrew version
+
+That process often tells you very quickly whether the issue is:
+
+- a property-support limitation
+- a setup mistake
+- or a real bug worth reporting
+
+## Where to go next
+
+Use the next page based on what you need:
+
+- [[Sheets & Features]] if you want the broader actor and item-sheet context
+- [[Homebrew / Content Authoring]] if you are creating custom weapons or gear
+- [[Troubleshooting]] if property behavior still does not look right
+- [[FAQ]] if you want quick answers to common questions
+- [[Starship Sheet Guide]] if the item in question is part of a ship workflow rather than ordinary character equipment
+
+## Practical summary
+
+If you want the shortest useful summary of this page, it is this:
+
+The SW5e Module supports weapon properties in **more than one way**.
+
+Some support is about:
+
+- correct labels
+- correct compendium data
+- reference material
+- editable numeric values
+
+Other support is about behavior, including examples like:
+
 - **Keen**
-
-This is one of the clearest examples of a weapon property with real dedicated runtime support in the module.
-
-Partial runtime support
-The module also provides some **reload/ammo-related UX support** for certain weapon setups, especially for properties and behaviors tied to things like:
 - **Reload**
-- **Power Cell**
-- **Slug Cartridge**
+- limited **Rapid/Burst** handling when the weapon is set up correctly
 
-However, this does **not** necessarily mean a complete universal SW5E reload engine exists yet.
-
----
-
-## What “partially supported” often means
-
-For many weapon properties, current support means one of the following:
-
-**Config / data support**
-The property exists in configuration and can be placed on an item.
-
-**Stock DND5e support**
-The property may behave correctly only to the extent that stock DND5e already understands a similar mechanic.
-
-**Compendium-authored support**
-The property may “work” only because a specific weapon item was authored with its own custom activities.
-
-For example, some weapons may have authored activities that make a firing mode usable without the module having a generic property engine for that mode.
-
-**Manual / GM adjudication**
-The property is visible and documented, but players and GMs still need to apply the actual rule text manually.
-
----
-
-## The biggest current gap: firing modes
-
-The largest gap between “property exists” and “property really works” is usually the **firing-mode family**.
-
-This includes:
-
-- **Auto**
-- **Burst**
-- **Rapid**
-- **Penetrating**
-
-Why this matters
-These properties are some of the most gameplay-relevant and some of the least likely to be fully supported by stock behavior alone.
-
-Practical implication
-A weapon may show these properties and may even have authored item activities for them, but that does **not** automatically mean the module has a full generic runtime rules engine enforcing:
-- mode exclusivity
-- ammo spend
-- save DC logic
-- target declaration
-- rider effects
-- strength-gating rules
-- cover interactions
-- and all related edge cases
-
-So users should treat these as **high caution** properties unless the specific item or current implementation notes say otherwise.
-
----
-
-## Reload / ammo family
-
-The other major support area is the **reload/ammo family**.
-
-This includes:
-
-- **Reload**
-- **Power Cell**
-- **Slug Cartridge**
-
-Current expectation
-There may be practical support for:
-- reload-style UX
-- magazine or ammo item handling
-- qualifying weapon interaction patterns
-
-But caution
-This is not the same as saying every SW5E reload/ammo rule is fully automated for all weapon/item combinations.
-
-So users should assume:
-- some reload workflows are supported
-- some item types are wired more completely than others
-- full universal SW5E ammo automation may still be incomplete
-
----
-
-## Standard weapon-style properties
-
-Some standard-style properties may work to the extent that stock DND5e supports comparable concepts.
-
-Examples may include:
-- **Finesse**
-- **Thrown**
-- **Reach**
-- **Versatile**
-- **Light**
-- **Two-Handed**
-
-Important caution
-A property matching a familiar core DND5e keyword does **not** necessarily mean the SW5E-specific interpretation is fully identical.
-
-So even if a property appears to work, the exact SW5E wording may still require manual checking in edge cases.
-
----
-
-## Properties that may still be mostly descriptive/manual
-
-Many properties are still best treated as descriptive/manual unless you have specific reason to believe your item/content path supports more.
-
-These often include properties such as:
-
-- **Disguised**
-- **Hidden**
-- **Fixed**
-- **Interlocking**
-- **Double**
-- **Luminous**
-- **Special**
-- some requirement-style properties
-- some special firing-mode interactions
-
-What that means in practice
-The property may be:
-- visible on the weapon
-- useful for filtering or reference
-- meaningful for item authoring
-
-but the actual game effect may still need to be enforced by:
-- player judgment
-- GM adjudication
-- or item-specific authored activities
-
----
-
-## Item-specific authored support
-
-Some weapons may appear more functional than others because they were authored with special activities.
-
-Example pattern
-A weapon might include:
-- a standard attack activity
-- a separate **Burst Attack**
-- a separate **Rapid Attack**
-
-Why that matters
-In that case, the item may feel supported in play, but the support is coming from:
-- the specific item’s authored activities
-
-not from:
-- a fully generic weapon property runtime engine
-
-This is especially important when comparing two weapons with the same listed properties:
-- one may work better simply because it was authored more completely
-
----
-
-## What users should assume
-
-If you are using a weapon with special properties, the safest assumptions are:
-
-You can usually trust:
-- the property label itself is visible
-- the item knows it has that property
-- the sheet may show authored actions if the item includes them
-
-You should verify before relying on it:
-- whether the property is fully automated
-- whether the property only works through an authored activity
-- whether ammo/reload behavior is fully enforced
-- whether the SW5E-specific rule text is implemented or still manual
-
----
-
-## Best pages to check if you are unsure
-
-If you are not sure whether a property is really supported, check:
-
-- #Weapon-Properties-Implementation-Status
-- #Troubleshooting
-- #Compatibility-&-Limitations
-
-If you are building custom weapons, also check:
-
-- #Homebrew-Content-Authoring
-
----
-
-## Common questions
-
-**If a property appears on the weapon, does that mean it works automatically?**  
-No. Visibility/config support does not always equal runtime automation.
-
-**Why does one Burst weapon feel supported while another does not?**  
-Often because one item has authored activities and the other does not.
-
-**Does Reload mean the full ammo workflow is automated?**  
-Not necessarily. There may be reload UX support without a complete universal rules engine behind it.
-
-**Can I trust standard properties like Finesse or Thrown?**  
-Sometimes, but always remember that stock DND5e support and SW5E-specific rule text are not always identical in every edge case.
-
----
-
-## User-facing summary
-
-The simplest summary is:
-
-- some properties are **fully or partly functional**
-- many are **present but not fully automated**
-- item authoring matters a lot
-- firing modes are the biggest current caution area
-- reload/ammo support exists, but may not cover every case
-
-If you are relying heavily on weapon property automation, especially for advanced combat behavior, check the implementation-status page before assuming full rules support.
-
----
-
-## Related pages
-
-- #Weapon-Properties-Implementation-Status
-- #Homebrew-Content-Authoring
-- #Troubleshooting
-- #Compatibility-&-Limitations
+If a property is not working the way you expected, check the **item setup** first, then check **version compatibility**, and only then assume you have found a module bug.
