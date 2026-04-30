@@ -36,7 +36,7 @@ In practical use, augmentations are intended to feel like a distinct character p
 
 Cybernetic Augmentations are intended for **non-droid** actors.
 
-### In general
+In general
 - **organic / non-droid characters** use **Cybernetic Augmentations**
 - **droid characters** use **Droid Customizations**
 
@@ -52,12 +52,12 @@ For droid-specific body modification support, see:
 
 When the actor is a valid augmentation host, the sheet should display a **Cybernetic Augmentations** section and/or manager entry point.
 
-### Typical behavior
+Typical behavior
 - it appears on the actor sheet for valid actors
 - it opens a dedicated manager UI
 - the manager allows you to review installed augmentations and interact with the system
 
-### If you do not see it
+If you do not see it
 Check:
 - whether the actor is actually a valid augmentation target
 - whether the actor is being routed as a droid instead
@@ -69,7 +69,7 @@ Check:
 
 The augmentation manager is the main interface for working with installed augmentations.
 
-### Typical responsibilities
+Typical responsibilities
 - viewing installed augmentations
 - installing new augmentations
 - removing augmentations
