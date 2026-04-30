@@ -21,8 +21,6 @@ For broader project structure and contributor expectations, use:
 
 Unless a task says otherwise, assume this repo is being worked on with:
 
-- Foundry VTT `13.351`
-- `dnd5e` `5.2.5`
 - `lib-wrapper` enabled in the test world
 
 ## Where the module usually lives
