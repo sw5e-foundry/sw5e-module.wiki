@@ -41,13 +41,13 @@ The SW5e Module is actively developed, and supported versions may change over ti
 
 If you are new to the module, these pages are the best place to begin:
 
-- **Getting Started**  
+- [[Getting Started]]  
   Learn what the module is, what you need before installing it, and what to expect after enabling it.
 
-- **Feature Overview**  
+- [[Feature Overview]]  
   Get a guided tour of the module’s major features before diving into the details.
 
-- **Sheets & Features**  
+- [[Sheets & Features]]  
   Learn how the module supports SW5e concepts on actor and item sheets.
 
 ## Guides by audience
@@ -56,73 +56,73 @@ If you are new to the module, these pages are the best place to begin:
 
 If you are running a game, these pages will be the most useful:
 
-- **Getting Started**
-- **Feature Overview**
-- **Sheets & Features**
-- **Starship Sheet Guide**
-- **Troubleshooting**
-- **Compatibility & Limitations**
+- [[Getting Started]]
+- [[Feature Overview]]
+- [[Sheets & Features]]
+- [[Starship Sheet Guide]]
+- [[Troubleshooting]]
+- [[Compatibility & Limitations]]
 
 ### For Players
 
 If you are mainly using the module during play, start here:
 
-- **Sheets & Features**
-- **Weapon Properties Support**
-- **FAQ**
+- [[Sheets & Features]]
+- [[Weapon Properties Support]]
+- [[FAQ]]
 
 ### For Homebrew Authors
 
 If you want to create or adapt custom SW5e content:
 
-- **Homebrew / Content Authoring**
-- **Weapon Properties Support**
-- **Compatibility & Limitations**
+- [[Homebrew / Content Authoring]]
+- [[Weapon Properties Support]]
+- [[Compatibility & Limitations]]
 
 ### For Developers and Contributors
 
 If you want to understand the project structure or help improve the module:
 
-- **Developer Guide**
-- **Developer Reference**
-- **Testing & Contribution**
+- [[Developer Guide]]
+- [[Developer Reference]]
+- [[Testing & Contribution]]
 
 ## Wiki contents
 
 ### Start Here
 
-- **Home**
-- **Getting Started**
-- **Feature Overview**
+- [[Home]]
+- [[Getting Started]]
+- [[Feature Overview]]
 
 ### Using the Module
 
-- **Sheets & Features**
-- **Starship Sheet Guide**
-- **Weapon Properties Support**
-- **Homebrew / Content Authoring**
+- [[Sheets & Features]]
+- [[Starship Sheet Guide]]
+- [[Weapon Properties Support]]
+- [[Homebrew / Content Authoring]]
 
 ### Support
 
-- **Troubleshooting**
-- **FAQ**
-- **Compatibility & Limitations**
+- [[Troubleshooting]]
+- [[FAQ]]
+- [[Compatibility & Limitations]]
 
 ### Development
 
-- **Developer Guide**
-- **Developer Reference**
-- **Testing & Contribution**
+- [[Developer Guide]]
+- [[Developer Reference]]
+- [[Testing & Contribution]]
 
 ## A good way to use this wiki
 
 If you are not sure where to begin, this is a simple path that works for most GMs:
 
-1. Read **Getting Started**
-2. Skim **Feature Overview**
-3. Use **Sheets & Features** as your first practical guide
-4. Move to **Starship Sheet Guide** if your game uses starships
-5. Use **Troubleshooting** when something does not behave the way you expect
+1. Read [[Getting Started]]
+2. Skim [[Feature Overview]]
+3. Use [[Sheets & Features]] as your first practical guide
+4. Move to [[Starship Sheet Guide]] if your game uses starships
+5. Use [[Troubleshooting]] when something does not behave the way you expect
 
 You do not need to read the entire wiki front to back. Most pages are written so you can jump in where you need help.
 
@@ -141,9 +141,9 @@ This wiki will try to make that distinction clear whenever it matters. When a qu
 If you are having trouble, try these in order:
 
 1. Check the relevant page in this wiki
-2. Review **Troubleshooting**
+2. Review [[Troubleshooting]]
 3. Check the project **README** or **Release Notes**
-4. If the issue is really about FoundryVTT core behavior, use the **FoundryVTT Discord**, **Baileywiki**, or **Encounter Library**
+4. If the issue is really about FoundryVTT core behavior, use the **Foundry Discord**, **Baileywiki**, or **Encounter Library**
 
 ## Welcome
 
