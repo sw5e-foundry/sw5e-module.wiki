@@ -33,7 +33,7 @@ This is not intended to be the same system as standard equipment or inventory.
 
 Droid Customizations are intended for **droid actors**.
 
-### Current routing model
+Current routing model
 The module currently determines droid-host eligibility using the actor’s **species**.
 
 If the actor’s species is one of the droid classifications, the actor should use **Droid Customizations**.
