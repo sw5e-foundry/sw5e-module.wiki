@@ -248,22 +248,22 @@ Always check the current implementation notes if you are depending on:
 
 ## Common questions
 
-### Why do I not see Cybernetic Augmentations on this actor?
+Why do I not see Cybernetic Augmentations on this actor?
 Usually because:
 - the actor is not a valid augmentation host
 - or the actor is being routed as a droid and should use **Droid Customizations** instead
 
-### Why does this actor show Droid Customizations instead?
+Why does this actor show Droid Customizations instead?
 Because the actor is being treated as a droid for body modification purposes.
 
-### Why won’t an augmentation install?
+Why won’t an augmentation install?
 Possible reasons include:
 - invalid target actor
 - capacity/body-slot rules
 - content not authored in a compatible way
 - a rule edge case that still requires GM adjudication
 
-### Why does this only work with GM override?
+Why does this only work with GM override?
 Usually because validation is preventing a normal install path and the GM is bypassing it intentionally.
 
 ---
