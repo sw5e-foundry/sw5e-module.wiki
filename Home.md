@@ -75,7 +75,7 @@ If you are mainly using the module during play, start here:
 
 If you want to create or adapt custom SW5e content:
 
-- [[Homebrew / Content Authoring]]
+- [[Homebrew and Content Authoring]]
 - [[Weapon Properties Support]]
 - [[Compatibility & Limitations]]
 
@@ -100,7 +100,7 @@ If you want to understand the project structure or help improve the module:
 - [[Sheets & Features]]
 - [[Starship Sheet Guide]]
 - [[Weapon Properties Support]]
-- [[Homebrew / Content Authoring]]
+- [[Homebrew and Content Authoring]]
 
 ### Support
 
