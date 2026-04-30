@@ -20,4 +20,5 @@ Table of Contents
 **Development**
 - [[Developer Guide]]
 - [[Developer Reference]]
+- [[Local Setup and Workflow]]
 - [[Testing & Contribution]]
