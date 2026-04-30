@@ -1,4 +1,4 @@
-[[_TOC_]]
+Table of Contents
 
 **Start Here**
 - [[Home]]
