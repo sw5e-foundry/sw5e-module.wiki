@@ -38,7 +38,7 @@ The module currently determines droid-host eligibility using the actor’s **spe
 
 If the actor’s species is one of the droid classifications, the actor should use **Droid Customizations**.
 
-### Important distinction
+Important distinction
 - **Droid actors** → **Droid Customizations**
 - **Non-droid actors** → **Cybernetic Augmentations** (if otherwise valid)
 
@@ -50,7 +50,7 @@ If you are on a normal humanoid or non-droid character and do not see Droid Cust
 
 For valid droid actors, the sheet should include a **Droid Customizations** section.
 
-### Typical behavior
+Typical behavior
 - a summary block appears on the actor sheet
 - a **Manage** action opens the Droid Customizations manager
 - installed customizations and capacity information are visible there
@@ -63,7 +63,7 @@ The exact placement may vary depending on the current sheet version, but it is i
 
 The sheet summary is designed to give a droid player or GM a quick view of the customization state.
 
-### Common information shown
+Common information shown
 - total installed customizations
 - current motor slots used / available
 - Parts count and limit
@@ -78,13 +78,13 @@ This allows users to see whether the droid is at capacity without opening deeper
 
 Motor slots are the primary capacity system for Droid Customizations.
 
-### What they do
+What they do
 A droid starts with a limited number of motor slots and can expand that capacity through upgrades.
 
-### In practice
+In practice
 Motor slots determine how many customizations the droid can support overall.
 
-### What to expect
+What to expect
 The manager should make it clear:
 - how many slots the droid currently has
 - how many are used
@@ -99,16 +99,16 @@ Droid Customizations are divided into two broad categories:
 - **Parts**
 - **Protocols**
 
-### Why this matters
+Why this matters
 These categories do not just exist for flavor. They are part of the customization limit system.
 
-### Parts
+Parts
 Parts represent physical/structural or hardware-like droid upgrades.
 
-### Protocols
+Protocols
 Protocols represent software, logic, behavioral, or integrated systems functions.
 
-### Limits
+Limits
 The module tracks how many of each category the droid currently has and compares that to the actor’s allowed limits.
 
 ---
@@ -117,14 +117,14 @@ The module tracks how many of each category the droid currently has and compares
 
 The system supports installing Droid Customization items onto a valid droid actor.
 
-### Installation workflow typically includes
+Installation workflow typically includes
 - choosing a valid customization item
 - checking whether the actor is a valid droid host
 - checking motor slot capacity
 - checking category limits (Parts / Protocols)
 - adding the customization to the actor’s installed state
 
-### Important note
+Important note
 The install workflow is structured and validated, but that does **not** necessarily mean every lore or edge-case rule is fully automated.
 
 Some situations may still require GM judgment.
@@ -135,7 +135,7 @@ Some situations may still require GM judgment.
 
 Installed customizations can also be removed.
 
-### What to expect
+What to expect
 - installed entries appear in the manager
 - removal is performed through the manager workflow
 - the actor’s customization state updates when removal succeeds
@@ -148,10 +148,10 @@ If a confirmation step appears, that is intentional and helps prevent accidental
 
 The system supports upgrading a droid’s motor slot capacity.
 
-### Why this matters
+Why this matters
 Droids are not intended to have unlimited customization capacity from the start.
 
-### What users should expect
+What users should expect
 - the manager can show current motor slot total
 - upgrade targets may be available
 - upgrade cost/time information may be shown depending on the current implementation
@@ -163,7 +163,7 @@ Droids are not intended to have unlimited customization capacity from the start.
 
 The module can identify Droid Customization content through module-recognized item metadata and routing rules.
 
-### In practice, this may include
+In practice, this may include
 - dedicated item flags
 - custom label routing
 - existing item data used to identify a customization as a valid droid item
@@ -190,7 +190,7 @@ The Droid Customizations system currently focuses on:
 - Parts / Protocols limits
 - customization visibility and management
 
-### This means the system is useful today for
+This means the system is useful today for
 - tracking what is installed
 - validating limits and capacity
 - managing upgrades
@@ -208,7 +208,7 @@ Depending on the system version, some areas may still be:
 - display/tracking focused
 - GM-guided for unusual edge cases
 
-### Examples of possible partial areas
+Examples of possible partial areas
 - very custom content behavior
 - edge-case item interactions
 - unusual homebrew combinations
