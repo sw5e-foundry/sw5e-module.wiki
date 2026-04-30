@@ -1,251 +1,173 @@
-This page walks through the basics of installing, enabling, and verifying the **SW5E Module** in Foundry.
+# Getting Started
 
-The goal is to get you from:
+If you are new to the **SW5e Module for FoundryVTT**, this page is the best place to begin.
 
-- **module downloaded**
-- to
-- **module enabled and working**
-- with a quick understanding of what to check first
+The goal here is not to teach all of FoundryVTT. Instead, this page will help you understand what the SW5e Module is, what you should check before using it, and what to expect once it is installed and enabled in your world.
 
----
+If you are looking for a broader FoundryVTT tutorial, please use the **Foundry Discord**, **Baileywiki**, or **Encounter Library**. This wiki stays focused on the SW5e Module and how it works with the **DND5e system**.
 
-## Before you begin
+## What this page covers
 
-Make sure your Foundry setup matches the module’s intended environment.
+This page will help you:
 
-### Recommended checks
-- You are using a **supported Foundry version**
-- You are using a **supported DND5e version**
-- You have the **SW5E content/system environment** the module expects
-- You are testing in a world where you can safely verify new UI and behavior
+- understand what the SW5e Module is
+- confirm that your setup is compatible
+- know where to look for the current supported versions
+- understand what the module does and does not do
+- avoid some common first-time misunderstandings
 
-If you are unsure whether your setup is supported, check the **Compatibility & Limitations** page.
+## What the SW5e Module is
 
----
+The SW5e Module is an implementation of **Star Wars 5e** content and workflows for **FoundryVTT** using the **DND5e system**.
 
-## Installation
+In practical terms, that means the module builds on the DND5e system and adapts it to support Star Wars 5e concepts such as SW5e terminology, powers, equipment, weapon properties, and other game-specific features. It is not a separate game system that replaces DND5e, and it is not a replacement for FoundryVTT itself.
 
-Install the module the same way you would install any other Foundry module.
+That distinction matters because some things you see in play will come from:
 
-### Typical install process
-1. Open **Foundry Virtual Tabletop**
-2. Go to **Add-on Modules**
-3. Install the module using the appropriate package link or source
-4. Return to your world setup
-5. Enable the module in the world where you want to use it
+- the SW5e Module
+- the DND5e system
+- FoundryVTT core
 
----
+This wiki will help you understand the SW5e side of that picture.
 
-## Enable the module in your world
+## Before you install anything
 
-After installation:
+Before using the module, take a moment to confirm three things:
 
-1. Launch the world you want to use
-2. Open **Manage Modules**
-3. Enable the **SW5E Module**
-4. Save module settings
-5. Allow Foundry to reload the world if prompted
+- your **FoundryVTT version**
+- your **DND5e system version**
+- your **SW5e Module version**
 
----
+The most important rule is simple: **always check the project README or Release Notes before assuming a guide matches your setup**.
 
-## First launch checklist
+The module is actively developed, and supported versions can change over time. If something in this wiki does not match what you are seeing on your screen, version compatibility is one of the first things you should verify.
 
-After enabling the module, verify that the world loads cleanly and that the module is active.
+## Check compatibility first
 
-### What to check first
-- Foundry finishes loading without major startup errors
-- Actor sheets still open normally
-- Starship sheets still open normally
-- Existing actors/items are still visible
-- No obvious missing textures or broken sheet layouts appear immediately
+Before installing or updating, review the project’s:
 
-If something looks wrong right away, jump to **Troubleshooting** before making content changes.
+- **README**
+- **Release Notes**
 
----
+Those should be treated as the source of truth for:
 
-## What to test first
+- supported Foundry versions
+- supported DND5e versions
+- major feature changes
+- migration notes
+- newly added support
+- known changes that may affect your world
 
-The fastest way to confirm the module is actually working is to test a few key areas.
+If you are a regular user, it is usually best to follow the most current public release unless you specifically intend to test work in progress.
 
----
+## What you need before using the module
 
-## Character sheet quick check
+At a high level, you should have:
 
-Open a normal player character and check for expected module behavior.
+- a working **FoundryVTT** installation
+- the **DND5e system** installed and available
+- the **SW5e Module** installed from the current release
+- a world where you can enable the module and begin testing your setup
 
-### Things to look for
-- Sidebar resources are behaving correctly
-- Force / Tech / Superiority bars appear only when appropriate
-- Character sheet UI changes are visible where expected
-- No obvious duplicated sections or broken layouts appear
+You do **not** need to understand the technical side of modules, templates, or data structure to start using the module as a GM. If your goal is simply to run a game, the important part is that your versions are compatible and the module is enabled in the world you plan to use.
 
-### Good first test characters
-- A **Force user**
-- A **Tech user**
-- A **maneuver / superiority user**
-- A **plain non-caster / non-maneuver character**
+## Install and enable the module
 
-This helps verify that sidebar resource visibility rules are working correctly.
+Follow the project’s installation instructions in the **README** or install the current public release from the project’s release source.
 
----
+Once the module is installed, enable it in the world where you plan to use SW5e content.
 
-## Starship sheet quick check
+If you are comfortable with Foundry already, this part should feel familiar. If you are brand new to Foundry and do not know how module installation or activation works, use the **Foundry Discord**, **Baileywiki**, or **Encounter Library** for that core setup help.
 
-Open a starship actor and confirm the custom sheet behavior is present.
+This wiki picks up after that point.
 
-### Things to look for
-- The custom starship sheet loads normally
-- Sidebar durability shows **Hull Points** and **Shield Points**
-- The stock **Hit Points** block is not duplicated
-- The **Systems** tab is structured correctly
-- **Power Routing** is visible and behaves as expected
-- SoTG subtabs are present and working
+## What to expect after installation
 
-### Good first checks
-- Toggle between **PLAY** and **EDIT**
-- Open the **Overview** tab
-- Open the **Systems** tab
-- Confirm the sheet does not visibly duplicate sidebar stats in Systems
+After installation and activation, you should think of the SW5e Module as a layer that helps DND5e behave more like Star Wars 5e.
 
----
+Depending on the current release, that may include support for things like:
 
-## Cybernetic Augmentations quick check
+- SW5e terminology and labels
+- powers and related resource handling
+- weapon property support
+- sheet behavior adjusted for SW5e play
+- starship-related workflows
+- compendium content and other SW5e-specific data
 
-Open a valid non-droid actor and confirm the augmentation system appears where expected.
+You do not need to learn all of that at once.
 
-### Verify
-- The **Cybernetic Augmentations** section appears on valid actors
-- The manager opens correctly
-- Installed augmentations display correctly if any are present
-- Droids do **not** show the augmentations UI if they are routed to **Droid Customizations** instead
+A good next step is to read [[Feature Overview]] so you can see the big picture before diving into the more detailed guides.
 
----
+## A good setup mindset
 
-## Droid Customizations quick check
+If this is your first time using the module, try this approach:
 
-Open a droid-species actor and verify the droid system is available.
+1. Confirm compatibility first
+2. Install the current release
+3. Enable the module in a test world if possible
+4. Open the main guides in this order:
+   - [[Feature Overview]]
+   - [[Sheets & Features]]
+   - [[Starship Sheet Guide]] if your game uses starships
+5. Use [[Troubleshooting]] if something behaves differently than expected
 
-### Verify
-- The **Droid Customizations** section appears on valid droid actors
-- It does **not** appear on non-droid actors
-- The manager opens correctly
-- Motor slots / Parts / Protocols display correctly
+This will save you time and make it easier to tell the difference between a setup issue, a version mismatch, and a normal part of the module’s workflow.
 
----
+## Common first-time confusion
 
-## Maneuvers / Superiority quick check
+A lot of early confusion comes from one of these situations:
 
-Open a character who uses maneuvers and confirm the expected resource UI appears.
+- **“I thought this replaced DND5e.”**  
+  It does not. The module builds on DND5e.
 
-### Verify
-- Superiority-related UI appears where expected
-- The actor does **not** incorrectly show Force Points just because maneuvers exist
-- Any sidebar superiority meter or maneuver support currently implemented is behaving correctly
+- **“I thought this wiki would teach Foundry from scratch.”**  
+  It will not. This wiki explains the SW5e Module, not all of FoundryVTT.
 
----
+- **“Something looks different from the screenshots or guide text.”**  
+  Check your module version, DND5e version, and Foundry version first.
 
-## Weapon property support quick check
+- **“I installed the module, but I am not sure what to do next.”**  
+  Start with [[Feature Overview]], then move to [[Sheets & Features]].
 
-If you are testing combat items or weapons, do not assume every listed property is fully automated.
+- **“I only care about starships.”**  
+  Go straight to [[Starship Sheet Guide]] after checking compatibility.
 
-### Verify
-- Properties appear correctly on items
-- Behaviors you expect are actually supported
-- For advanced property support questions, check:
-  - **Weapon Properties Support**
-  - **Weapon Properties Implementation Status**
+## If you are a GM
 
-Some properties are fully automated, some are partially supported, and some still require manual adjudication.
+If you are the person setting up the game, your job at the beginning is not to master every feature.
 
----
+Your first goal is simpler:
 
-## Recommended first-user path
+- make sure your versions are compatible
+- install the module correctly
+- understand what the module is responsible for
+- know where to go next in the wiki
 
-If the module loaded successfully, this is the recommended order for learning it:
+Once that is done, the rest becomes much easier.
 
-1. **Feature Overview**
-2. **Character Sheet Features**
-3. **Starship Sheet Guide**
-4. **Cybernetic Augmentations**
-5. **Droid Customizations**
-6. **Troubleshooting**
+## Where to go next
 
----
+Once you are set up, continue with one of these pages:
 
-## If something is missing
+- [[Feature Overview]] for a guided tour of the module
+- [[Sheets & Features]] for the most important gameplay-facing features
+- [[Starship Sheet Guide]] if your campaign uses starships
+- [[Troubleshooting]] if something does not look right
+- [[Compatibility & Limitations]] if you want a clearer picture of version expectations and boundaries
 
-If a feature you expected does not appear:
+## Need Foundry help instead?
 
-### Check these first
-- Is the actor the correct type?
-- Does the actor actually meet the feature’s visibility requirements?
-- Is the feature gated to **PLAY** or **EDIT** mode?
-- Is the actor missing the required item/class/species/resource?
-- Is the feature intentionally limited to certain content types?
+If your question is really about FoundryVTT itself rather than the SW5e Module, use one of these resources:
 
-Examples:
-- A maneuver user should not show **Force Points** unless they actually have **Force Powers**
-- A droid should use **Droid Customizations**, not **Cybernetic Augmentations**
-- Some starship controls behave differently in **PLAY** vs **EDIT**
+- **FoundryVTT Discord**
+- **Baileywiki**
+- **Encounter Library**
 
----
+That includes things like:
 
-## If something looks duplicated
-
-The module suppresses or replaces some inherited stock sheet elements in order to provide SW5E-specific UI.
-
-If you still see:
-- duplicate Features sections
-- duplicate durability surfaces
-- duplicated stock vehicle controls on starships
-- or repeated content across sidebar and main body
-
-go to **Troubleshooting** and note:
-- what actor type you opened
-- what tab you were on
-- whether you were in **PLAY** or **EDIT**
-- whether the duplication appears only for some actors or all actors
-
----
-
-## If you are using homebrew content
-
-If you are testing custom items, systems, or effects:
-
-### Read next
-- **Homebrew / Content Authoring**
-- **Active Effect Keys / Property Paths**
-- **Weapon Properties Support**
-
-A lot of module features depend on:
-- specific flags
-- item properties
-- custom labels
-- or supported data structure patterns
-
-So homebrew compatibility often depends on how the content is authored.
-
----
-
-## Good baseline test world
-
-If you are trying to confirm the module is healthy after install, it helps to test with a small set of known actors:
-
-- one **Force user**
-- one **Tech user**
-- one **maneuver user**
-- one **droid**
-- one **starship**
-
-That gives you fast coverage across the module’s major systems.
-
----
-
-## Next page
-
-Once installation and first checks are complete, continue to:
-
-# [Feature Overview](Feature-Overview)
-
-That page gives you a guided map of the module’s major systems and what each one adds.
-``
+- general setup help
+- user permissions
+- scenes and tokens
+- compendiums as a core Foundry feature
+- world management
+- general DND5e system usage that is not specific to the SW5e Module
