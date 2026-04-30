@@ -1,6 +1,4 @@
-# Home
-
-Welcome to the **SW5E Module** wiki.
+# Welcome to the **SW5E Module** wiki.
 
 This wiki is the central guide for using, configuring, and contributing to the module. It is organized with **users first** in mind, so Game Masters, players, and server admins can quickly find what they need. A separate **Developer Guide** section is included for contributors, maintainers, and advanced homebrew authors.
 
