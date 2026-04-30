@@ -96,7 +96,7 @@ Not every section behaves the same in both modes.
 
 ---
 
-## What PLAY mode is for
+What PLAY mode is for
 
 PLAY mode is for active use at the table.
 
@@ -113,7 +113,7 @@ Power Routing is intentionally treated as an **operational control**, so it rema
 
 ---
 
-## What EDIT mode is for
+What EDIT mode is for
 
 EDIT mode is for changing ship setup and management data.
 
@@ -141,7 +141,7 @@ These tabs are intended to be the **primary navigation model** for the starship 
 
 ---
 
-## Overview
+Overview
 
 The **Overview** tab is intended to be the ship’s high-level summary.
 
@@ -166,7 +166,7 @@ It should feel like a real summary page.
 
 ---
 
-## Core abilities
+Core abilities
 
 The starship Overview includes a **Core Abilities** section.
 
@@ -196,7 +196,7 @@ If ability values appear to drift, mutate unexpectedly, or behave strangely when
 
 ---
 
-## Crew
+Crew
 
 The **Crew** tab is used for ship crew information and related role/group content.
 
@@ -212,7 +212,7 @@ Not every crew-related row behaves like a Cargo row or a Features row. Some crew
 
 ---
 
-## Features
+Features
 
 The **Features** tab is the custom starship-facing location for ship feature content.
 
@@ -230,7 +230,7 @@ If the sheet is behaving correctly:
 
 ---
 
-## Equipment
+Equipment
 
 The **Equipment** tab is for ship-relevant equipment items.
 
@@ -246,7 +246,7 @@ This tab is meant to behave like part of the same system as:
 
 ---
 
-## Modifications
+Modifications
 
 The **Modifications** tab is for ship modification items and related content.
 
@@ -257,7 +257,7 @@ What to expect
 
 ---
 
-## Systems
+Systems
 
 The **Systems** tab is one of the most important areas of the starship sheet.
 
@@ -265,7 +265,7 @@ It has been specifically refined to avoid redundancy and to better communicate w
 
 ---
 
-## Systems tab structure
+Systems tab structure
 
 The Systems tab is intended to have a clear hierarchy, generally split into something like:
 
