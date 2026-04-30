@@ -351,7 +351,30 @@ Use the next page based on what you need:
 
 - [[Sheets & Features]] for the broader actor and sheet context
 - [[Weapon Properties Support]] if you are working on property-driven item behavior
+- [[Homebrew / Content Authoring]] if you want to build custom ship or SW5e content
+- [[Troubleshooting]] if the starship sheet is not behaving correctly
+- [[FAQ]] if you want quick answers to common questions
 
+## Practical summary
+
+If you want the shortest useful summary of this page, it is this:
+
+The starship sheet is built around the **Ships of the Galaxy primary tab** and its **SotG subtabs**:
+
+- Overview
+- Crew
+- Actions
+- Weapons
+- Equipment
+- Modifications
+- Systems
+
+Alongside those, the sheet also uses:
+
+- core DND5e tabs such as Cargo, Effects, and Description
+- an always-visible sidebar for important ship summary information
+
+Once you understand the difference between those areas, the starship sheet becomes much easier to read and use.
 
 If your campaign includes space travel, ship crews, or starship encounters, this is one of the most important guides in the wiki. The starship sheet is not just a renamed actor sheet. It is a specialized workflow built to support **Ships of the Galaxy (SotG)** play inside the **DND5e system**.
 
