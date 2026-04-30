@@ -1,534 +1,370 @@
-This page explains how to use the **starship sheet** in the SW5E Module.
+# Starship Sheet Guide
 
-The starship sheet is one of the most heavily customized parts of the module. It is designed to feel more like a real **SW5E starship interface** and less like a lightly modified stock vehicle sheet.
+This page’s starship workflow.This page explains how to use the **starship sheet** in the **SW5e Module for FoundryVTT**.
 
-This guide focuses on:
+## The most important idea first
 
-- what appears on the starship sheet
-- what each area is for
-- what changes between **PLAY** and **EDIT**
-- what is currently operational, informational, or configuration-oriented
+The starship sheet has **two different layers of navigation** that are easy to confuse at first:
 
----
+- the **primary sheet tabs**
+- the **SotG subtabs**
 
-## What this page covers
+The **Ships of the Galaxy** area is the custom primary tab that represents the SW5e starship systems area. On that tab, there is a **second row of tabs across the top**. Those are the **SotG subtabs**.
 
-The starship sheet includes:
+The SotG subtabs are:
 
-- a **custom sidebar**
-- a **cleaned-up durability display**
-- **SoTG subtabs** for major ship sections
-- a refined **Systems** tab
-- **Power Routing** as an operational control
-- improved separation between:
-  - ship state
-  - operations
-  - installed features
-  - reference information
-
-This page explains how those pieces fit together.
-
----
-
-## Starship sheet philosophy
-
-The starship sheet is built around a simple idea:
-
-> **Sidebar = persistent ship state**  
-> **Main tabs = focused ship content and management**
-
-That means the module tries to avoid showing the same information in multiple places unless there is a strong reason.
-
-Practical examples
-- Hull and Shield information belong in the sidebar
-- duplicated stat blocks should not also clutter the Systems subtab
-- operational controls should stand out from passive information
-- the main content area should be used for real ship interaction, not duplicate identity chrome
-
----
-
-## The sidebar
-
-The sidebar is meant to act as the ship’s **persistent status panel**.
-
-Typical information found there
-- ship identity
-- core ship state
-- durability
-- fuel
-- other persistent at-a-glance values
-
-The sidebar is intended to remain useful no matter which main tab you are on.
-
----
-
-## Hull Points and Shield Points
-
-The module presents starship durability using **SW5E language**:
-
-- **Hull Points**
-- **Shield Points**
-
-Important distinction
-The sheet is designed so users do **not** need to think in terms of inherited stock **Hit Points** wording for starships.
-
-Instead:
-- **Hull Points** represent the ship’s main integrity
-- **Shield Points** represent the protective buffer that absorbs damage before hull
-
-In practice
-If the starship sheet is behaving correctly, the user should see:
-- one clear durability surface
-- no confusing duplicate stock HP block
-- a consistent SW5E durability presentation
-
----
-
-## PLAY vs EDIT mode
-
-The starship sheet uses both **PLAY** and **EDIT** modes.
-
-General rule
-- **PLAY mode** = operation and use
-- **EDIT mode** = setup, configuration, and management
-
-Not every section behaves the same in both modes.
-
----
-
-What PLAY mode is for
-
-PLAY mode is for active use at the table.
-
-In PLAY mode, you should expect:
-- operational controls to remain available where appropriate
-- setup/configuration content to become non-editable
-- readonly/reference information to stay visible
-- the sheet to emphasize what the crew can actually operate right now
-
-A key example is:
-
-**Power Routing**
-Power Routing is intentionally treated as an **operational control**, so it remains usable in PLAY mode.
-
----
-
-What EDIT mode is for
-
-EDIT mode is for changing ship setup and management data.
-
-In EDIT mode, you should expect:
-- ship configuration content to become editable
-- management controls to be visible
-- install/remove/configuration workflows to become available where appropriate
-- reference sections to remain visible but less important than editable setup areas
-
----
-
-## Main tab structure
-
-The main starship sheet uses a custom tab structure to organize ship information more clearly.
-
-Common subtabs include:
 - **Overview**
 - **Crew**
-- **Features**
+- **Actions**
+- **Weapons**
 - **Equipment**
 - **Modifications**
 - **Systems**
 
-These tabs are intended to be the **primary navigation model** for the starship sheet.
+This matters because not everything on the starship sheet lives in the same place.
 
----
+Some information lives inside the **SotG subtabs**, while other information lives in:
 
-Overview
+- the normal **DND5e primary tabs**, such as [[Cargo]], Effects, and Description
+- the always-visible **sidebar**, which shows important ship information outside the SotG subtab area
 
-The **Overview** tab is intended to be the ship’s high-level summary.
+A good way to think about the sheet is this:
 
-What belongs here
-- starship core summary information
-- starship abilities / core stat cards
-- information that helps you understand the ship at a glance
+- **SotG subtabs** are for the SW5e-specific ship workflow
+- **core DND5e tabs** still exist for other supporting content
+- the **sidebar** keeps important ship information visible at all times
 
-What has been intentionally removed from Overview
-To reduce duplication, Overview should not repeat identity information already visible in the sidebar.
+## How to read the sheet
 
-This means the module may suppress duplicate content such as:
-- ship image
-- ship name
-- size bubble
-- routing chip/bubble
-- other repeated identity chrome
+If you are brand new to the starship sheet, do not try to learn every part at once.
 
-Why
-The Overview tab should not just be a second copy of the sidebar.
-It should feel like a real summary page.
+The easiest way to understand it is in this order:
 
----
+1. look at the **sidebar** to understand the ship’s always-visible summary information
+2. use the **Overview** subtab to understand the ship’s core stats and skills
+3. use the **Crew** subtab to see who is assigned to the ship
+4. use **Actions**, **Weapons**, and **Systems** when the ship becomes active in play
+5. use **Equipment** and **Modifications** when managing the ship between encounters or during setup
 
-Core abilities
+That order usually makes the sheet feel much more understandable.
 
-The starship Overview includes a **Core Abilities** section.
+## What lives in the sidebar
 
-Presentation
-Abilities are displayed using a card style similar to the character sheet:
+The sidebar is always visible and is one of the most important parts of the sheet.
 
-- abbreviation at the top
-- modifier in the middle
-- base score at the bottom
+It holds key ship information that you may want to reference without changing subtabs. This includes things like:
 
-Typical abilities shown
-- STR
-- DEX
-- CON
-- INT
-- WIS
-- CHA
+- **travel speed**
+- **stations**
+- and other ship summary information
 
-In PLAY mode
-The cards are primarily read-only and summary-oriented.
+It is also important to understand that some ship details are referenced in subtab text as living in the sidebar rather than only in the Systems subtab. For example, things like **hull**, **shields**, **tier**, and **size** are treated as important ship identity and status information and are not meant to be thought of as existing only in one content panel.
 
-In EDIT mode
-If ability editing is supported for the current implementation, the base score area may become editable.
+If you are trying to get your bearings on a ship quickly, the sidebar is usually the best place to start.
 
-Important note
-If ability values appear to drift, mutate unexpectedly, or behave strangely when switching modes, check **Troubleshooting**. The starship ability editing path has been an area that may require careful version-specific handling.
+## Overview
 
----
+The **Overview** subtab is the ship’s core information area.
 
-Crew
+This is the place to begin when you want to understand the ship at a glance.
 
-The **Crew** tab is used for ship crew information and related role/group content.
+### Starship abilities
 
-What to expect
-Depending on the current implementation, Crew may show:
-- crew role groupings
-- crew-linked items
-- assigned or role-based information
-- ship crew references or controls
+The Overview subtab includes the starship’s **six ability scores**.
 
-Important note
-Not every crew-related row behaves like a Cargo row or a Features row. Some crew-related displays may intentionally use different layouts if they represent roster/slot information instead of item lists.
+In normal play, those abilities can be **rolled**.
 
----
+When the sheet is in **Edit mode**, you can edit the ability scores directly.
 
-Features
+That means the same area serves two purposes:
 
-The **Features** tab is the custom starship-facing location for ship feature content.
+- during play, it helps you use the ship
+- during setup, it helps you define the ship
 
-What to expect
-- grouped starship actions or feature items
-- rows styled to match the module’s item-row system
-- item interactions that may differ between PLAY and EDIT
+If something seems uneditable, the first thing to check is whether you are in the correct sheet mode.
 
-Why this tab matters
-The module intentionally prefers these custom subtab surfaces over the large inherited stock middle “Features” section.
+### Starship skills
 
-If the sheet is behaving correctly:
-- the native middle Features block should not be your primary way to access starship content
-- the custom tabs should be the real ship content system
+The Overview subtab also includes the ship’s **skills list**.
 
----
+These skills can be rolled during play. When the sheet is in **Edit mode**, the **gear icons** let you open the skill configuration for that entry.
 
-Equipment
+When you are **not** in Edit mode, you will see the passive values instead.
 
-The **Equipment** tab is for ship-relevant equipment items.
+That creates a very practical pattern:
 
-What to expect
-- list-based item presentation
-- item rows in the same visual family as other ship content rows
-- interactions appropriate to the item type and current sheet mode
+- **play mode** is for using the sheet
+- **Edit mode** is for configuring the ship
 
-This tab is meant to behave like part of the same system as:
-- Features
-- Modifications
-- other item-heavy subtabs
+If you are trying to change a skill and only see a static value, that usually means you are looking at the ship outside of Edit mode.
 
----
+## Crew
 
-Modifications
+The **Crew** subtab is where the ship becomes a crewed vessel instead of just a set of numbers.
 
-The **Modifications** tab is for ship modification items and related content.
+This area handles both **crew management** and **crew-role-related content**.
 
-What to expect
-- grouped modification rows
-- item interaction similar to the rest of the SoTG row system
-- content focused on ship customization rather than generic inventory
+### Crew management
 
----
+The Crew subtab includes:
 
-Systems
+- a count of assigned crew
+- **Add Crew Member**
+- a roster with portrait and name
+- badges that identify each person’s current state or role
 
-The **Systems** tab is one of the most important areas of the starship sheet.
+Those badges may include:
 
-It has been specifically refined to avoid redundancy and to better communicate what the user can actually do there.
+- **Pilot**
+- **Active**
+- **Crew**
+- **Passenger**
 
----
+The roster also includes actions that let you:
 
-Systems tab structure
+- set a pilot
+- clear a pilot
+- activate or deactivate a crew member
+- remove a crew member
 
-The Systems tab is intended to have a clear hierarchy, generally split into something like:
+This is one of the most important areas on the sheet, because ship behavior is not only about the ship itself. It is also about **who is currently assigned to it** and how they are being treated by the ship workflow.
 
-1. **Operations**
-2. **Power State & Kinematics**
-3. **Classification & Installed Features**
+### Crew roles
 
-This hierarchy exists to help the user quickly understand:
+The Crew subtab also includes **crew roles**, organized as grouped **deployment** or **venture feats**.
 
-- what is a live operational control
-- what is supporting/reference information
-- what is installed/configuration content
+These are presented using the same kind of item-row style used elsewhere in the SotG area. Depending on context, those rows may include actions such as:
 
----
+- roll
+- edit
+- delete
+- **Manage in ...** when integrated with another management flow
 
-## Operations
+If you want to understand what a crew member contributes to ship play, this is one of the most useful areas to inspect.
 
-The top of the Systems tab is meant to highlight **operational controls**.
+## Actions
 
-Main example: Power Routing
-Power Routing is intentionally treated as the starship’s primary operational control.
+The **Actions** subtab is backed by the `features` section internally, but for users it appears as **Actions**.
 
-Why it is emphasized
-It is:
-- meaningful during play
-- intentionally usable in PLAY mode
-- not just another configuration field
+This is where you will find **Starship Actions**.
 
-What to expect
-The Systems tab should visually make Power Routing feel like:
-- the most important active control in that area
-- a live ship system decision
-- something different from passive ship stats
+The section is presented with:
 
----
+- **Operations** as the kicker
+- **Starship Actions** as the title
 
-## Power Routing
+This area is used for combat- or operation-related maneuver items, grouped into cards.
 
-Power Routing controls how the ship prioritizes power use.
+If the ship has no actions in this area, the sheet shows an **empty state** instead of pretending content is there when it is not.
 
-What to expect
-- it appears prominently in the Systems tab
-- it remains usable in PLAY mode
-- it saves/persists like a real ship control
-- it should not be confused with a purely setup-only field
+A practical way to think about this subtab is:
 
-Important note
-The exact control style may evolve over time (for example dropdown vs other selector styles), but its role as an operational control is intentional.
+- if you are trying to do something active with the ship in play
+- and it is not a weapon attack
+- this is one of the first places you should check
 
----
+## Weapons
 
-## Power State & Kinematics
+The **Weapons** subtab is where the ship’s **mounted starship weapons** are shown.
 
-This middle Systems section is meant to show supporting ship state and movement-related information.
+These are presented as a grouped list, and the section copy frames them as the ship’s **weapon systems** and **hardpoints**.
 
-Typical content
-- **Fuel**
-- **Fuel Cap**
-- **Regeneration Cost**
-- **Turning Speed**
-- **Space Speed**
+This is the subtab you are most likely to use during combat when the ship is attacking directly through installed weapons.
 
-Why it is secondary
-This area is important, but it is not the same as active operation.
-It should feel more like:
-- ship state
-- support/reference
-- movement/kinematics information
+If something that should be a mounted ship weapon is missing, this is a good place to verify whether it has actually been added and grouped the way you expected.
 
-than like the main operational control area.
+## Equipment
 
----
+The **Equipment** subtab is used for the ship’s equipment inventory in the SW5e sense.
 
-## Fuel
+This includes grouped starship equipment such as:
 
-Fuel is part of the starship’s persistent operating state.
+- armor
+- kits
+- other ship equipment
 
-Typical fields
-- Current Fuel
-- Fuel Cap
-- Regeneration Cost
+This subtab is useful when you are managing the ship’s loadout or checking what supporting equipment is installed on the vessel outside of direct weapon systems.
 
-Behavior
-Fuel fields are generally more setup/management-oriented than Power Routing.
-That means they may behave differently in PLAY vs EDIT.
+## Modifications
 
-Practical expectation
-- in PLAY mode, fuel is usually more reference-oriented
-- in EDIT mode, fuel configuration/state editing is more likely to be available
+The **Modifications** subtab is where installed ship modifications are shown.
 
----
+These are grouped and presented separately from standard equipment so that you can distinguish between:
 
-## Turning Speed and Space Speed
+- what the ship has as equipment
+- and what has been installed as a ship modification
 
-These are supporting movement values shown on the sheet.
+If your table uses custom builds, upgrades, or ship-tuning workflows, this is an area you will probably return to often.
 
-Typical use
-They are provided as ship movement references and are generally intended to be:
-- visible
-- easy to scan
-- secondary to operational controls
+## Systems
 
-Important note
-These values are part of the starship movement model and should not be confused with inherited stock vehicle travel abstractions that do not fit SW5E well.
+The **Systems** subtab is where the ship’s operational systems information comes together.
 
----
+This is one of the most important subtabs for GMs, because it mixes active settings, editable values, derived display values, and grouped installed features.
 
-## Classification & Installed Features
+### Power routing
 
-The lower Systems area is intended to separate installed/configuration-style ship content from active operations.
+The Systems subtab includes **Power Routing**.
 
-Typical content
-- Starship Size
-- installed ship features
-- classification/feature groupings
+This is shown as a dropdown bound to the ship’s routing value.
 
-Why this section is separate
-This area should feel like:
-- ship identity/configuration content
-- installed systems/features
-- structured reference
+Power routing is notable because it may remain usable in play when broader editing rules still allow you to edit the actor. In other words, it does not always behave exactly like a normal “only in Edit mode” field.
 
-not like the active control surface.
+If a user is unsure why routing still seems editable while other fields do not, that is usually because routing follows its own control rules within the starship systems workflow.
 
----
+### Fuel
 
-## Item rows in starship tabs
+The Systems subtab also includes **Fuel** values:
 
-Many starship subtabs use custom item rows.
+- current
+- capacity
+- cost
 
-Current design goals
-These rows should:
-- feel visually consistent across subtabs
-- align with the Cargo row family where practical
-- support mode-aware controls
-- avoid fake metadata columns where the data does not make sense
+These are tied to **sheet Edit mode** for changing values.
 
-Common interactions
-Depending on the tab and mode, rows may support:
-- use/post behavior
-- open/edit item sheet
-- context menu
-- delete with confirmation
-- find/focus actions
+That means if you want to update those numbers directly, you should expect to do it while the sheet is in Edit mode.
 
-Important note
-Some rows are intentionally restricted in PLAY mode, especially in Systems/classification areas where the content is not meant to behave like an active operational control.
+This is a good example of the general rule on the starship sheet:
 
----
+- some fields are operational and remain more directly usable
+- other fields are clearly part of setup and maintenance
 
-## Cargo vs other tabs
+### Derived stats
 
-The Cargo tab and other starship subtabs may share visual language, but they are not always identical in behavior.
+The Systems subtab also shows **read-only derived stats**:
 
-Why
-Cargo is a true inventory-like system.
-Other tabs such as:
-- Features
-- Equipment
-- Modifications
-- Systems lists
+- turning speed
+- space speed
 
-may use similar rows without forcing irrelevant inventory columns like:
-- price
-- weight
-- quantity
-- charges
+These are display-only values.
 
-The goal is usually:
-- same visual family
-- similar control grammar
-- not fake parity through meaningless columns
+That means you should treat them as results the sheet is showing you, not fields you are expected to type into directly.
 
----
+If a user is looking for where to “edit” turning speed or space speed, the answer is usually that they should instead look for the underlying values or ship setup that produce those results.
 
-## Duplicated stock UI that has been suppressed
+### Classification and installed features
 
-Part of the starship sheet refinement work involves suppressing inherited stock UI that does not fit SW5E well.
+The Systems subtab also includes **Classification & installed features**.
 
-Examples may include
-- duplicated stock durability surfaces
-- inherited stock travel fields
-- large native middle Features sections
-- repeated identity blocks that clash with custom subtabs
+This area shows grouped items such as:
 
-Why this matters
-The module is trying to establish one clear starship UX rather than forcing users to choose between:
-- stock vehicle UI
-- and custom SW5E UI
-at the same time
+- size-related content
+- passive starship features
+- other installed ship features that help define what the ship is
 
----
+This section is useful when you want to understand the ship’s identity and passive support features without digging through every other part of the sheet.
 
-## Travel-related UI
+It is also helpful for remembering that not all important ship information is found in the same kind of place. Some values live in the sidebar, some live in the Systems subtab, and some are represented as grouped items.
 
-Be careful not to confuse the starship’s tactical movement information with inherited stock vehicle travel abstractions.
+## What is not part of the SotG subtabs
 
-Tactical movement values
-These include:
-- Space Speed
-- Turning Speed
+This is worth stating clearly, because it can confuse new users.
 
-Travel abstractions
-Stock vehicle travel fields like:
-- Travel Speed
-- Travel Pace
+The following are **not** SotG subtabs:
 
-do not always map cleanly to SW5E starship travel rules and may be hidden or treated differently depending on the current sheet design.
+- **Cargo** from the inventory side of the sheet
+- **Effects**
+- **Description**
+- the always-visible **sidebar**
 
----
+Those areas still matter, but they are not the second-row SotG navigation.
 
-## PLAY vs EDIT summary for starships
+Also, on integrated starship vehicle sheets, the stock **Features** tab is hidden so that starship feats and ship-facing features live under the **SotG workflow** and sidebar structure instead of being split awkwardly across stock DND5e areas.
 
-In PLAY mode
-Expect:
-- operational controls like Power Routing to remain usable
-- passive/reference information to remain visible
-- setup/configuration content to look intentionally non-operational
-- some item interactions to be restricted depending on the tab/group
+## Edit mode vs play mode
 
-In EDIT mode
-Expect:
-- configuration content to become editable
-- management actions to appear
-- item controls to expand
-- setup fields to behave more like editable sheet inputs
+One of the easiest ways to reduce confusion on the starship sheet is to remember the difference between **using** the ship and **editing** the ship.
 
----
+In general:
 
-## Troubleshooting starship sheets
+- **play mode** is for rolling, reading, and operating the ship
+- **Edit mode** is for changing values, configuring skills, and maintaining ship data
 
-If the starship sheet does not look or behave the way you expect, check:
+Some parts of the sheet make this distinction very clearly:
 
-- Are you in **PLAY** or **EDIT** mode?
-- Is the issue in the **sidebar** or the **main tab area**?
-- Is the issue in a **stock/inherited** area or a **custom SW5E** area?
-- Is the issue about:
-  - persistence
-  - visibility
-  - duplicated UI
-  - mode gating
-  - row interactions
+- starship ability scores can be edited in Edit mode
+- skill gear icons appear for configuration in Edit mode
+- fuel values are meant to be changed in Edit mode
+- passive values are shown when you are not editing
 
-Common categories of issues
-- duplicated stock UI still visible
-- a control not saving
-- a control visible in the wrong mode
-- an item row behaving differently than expected
-- sheet theming / visual layer issues
-- starship ability values behaving unexpectedly
+If something does not seem configurable, or if something you expected to roll looks static, checking the sheet mode is one of the best first troubleshooting steps.
 
-If needed, continue to:
+## A simple way to learn the sheet
 
-# Troubleshooting
+If the starship sheet feels overwhelming at first, use this learning path:
 
----
+1. identify the **sidebar**
+2. open **Overview**
+3. review the ship’s abilities and skills
+4. open **Crew**
+5. verify pilot, crew, and passenger assignments
+6. check **Actions** for operational ship maneuvers
+7. check **Weapons** for mounted ship weapons
+8. review **Systems** for routing, fuel, and derived stats
+9. use **Equipment** and **Modifications** for longer-term ship management
 
-## Related pages
+You do not need to memorize the whole sheet in one sitting. Most users become comfortable once they understand which part of the ship workflow belongs to which subtab.
 
-For more detail, continue to:
+## Common starship confusion
 
-- #Character-Sheet-Features
-- #Troubleshooting
-- #Compatibility-&-Limitations
-- #Developer-Overview
-- #Sheet-Injection-&-UI-Ownership
+**“I thought Cargo was one of the SotG subtabs.”**  
+It is not. Cargo is part of the normal sheet structure, not the SotG second-row subtab navigation.
+
+**“I cannot edit this value.”**  
+Check whether the sheet is in Edit mode first.
+
+**“I do not know where ship skills are configured.”**  
+Go to **Overview** and use the **gear icons** in Edit mode.
+
+**“I added crew, but the ship still does not feel set up correctly.”**  
+Check the roster carefully for role state, such as Pilot, Active, Crew, or Passenger.
+
+**“I expected starship features under the stock Features tab.”**  
+On integrated starship vehicle sheets, the stock Features tab is hidden so the starship workflow can live under the SotG structure instead.
+
+**“I do not know whether I should look in Systems or the sidebar.”**  
+Use the sidebar for always-visible ship summary information. Use Systems for routing, fuel, derived ship movement values, and grouped installed ship features.
+
+## Light troubleshooting
+
+If a starship is not behaving the way you expected, try these checks first:
+
+- confirm that your Foundry version, DND5e version, and SW5e Module version are compatible
+- confirm that you are looking at the **SotG** starship workflow and not just a generic actor view
+- check whether you are in **Edit mode** or normal play mode
+- verify the crew roster, especially pilot and active status
+- check whether you are looking in the correct place: sidebar, SotG subtab, or core DND5e tab
+- review [[Troubleshooting]] if the issue continues
+
+If you report a starship issue, it is especially helpful to include:
+
+- your version information
+- whether the ship is newly created or older content
+- which subtab you were on
+- whether the sheet was in Edit mode
+- what you expected to happen
+- what actually happened
+
+## Where to go next
+
+Use the next page based on what you need:
+
+- [[Sheets & Features]] for the broader actor and sheet context
+- [[Weapon Properties Support]] if you are working on property-driven item behavior
+
+
+If your campaign includes space travel, ship crews, or starship encounters, this is one of the most important guides in the wiki. The starship sheet is not just a renamed actor sheet. It is a specialized workflow built to support **Ships of the Galaxy (SotG)** play inside the **DND5e system**.
+
+This guide is written mainly for **GMs**, but players who interact with ship roles, ship weapons, ship actions, or deployment may also find it useful.
+
+## What this page covers
+
+This page will help you understand:
+
+- what the **SotG** area of the starship sheet is
+- where the **SotG subtabs** are and what each one does
+- what information lives in the **sidebar**
+- how crew assignment and deployment work
+- where to find actions, weapons, systems, and modifications
+- what to check if a ship does not behave the way you expected
+
