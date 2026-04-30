@@ -32,7 +32,7 @@ One of the most noticeable changes on character sheets is the sidebar resource a
 
 The module tries to make sure the sidebar shows the **resources the actor actually uses**, instead of showing unrelated bars that do not apply to that character.
 
-### Examples
+Examples
 - A **Force user** should show **Force Points**
 - A **Tech user** should show **Tech Points**
 - A **maneuver/superiority user** should show **Superiority Dice**
@@ -44,13 +44,13 @@ This helps keep the sidebar more useful and less cluttered.
 
 ## Force Points
 
-### When they appear
+When they appear
 The **Force Points** bar should appear for actors who actually use **Force Powers**.
 
-### What it is for
+What it is for
 It tracks the actor’s available Force resource pool and allows quick reference (and, where supported, quick editing) from the sidebar.
 
-### What to expect
+What to expect
 - real Force users should see it
 - characters who do not use Force powers should not see it just because some unrelated value exists in the data
 - if the bar appears unexpectedly, check the actor’s powers and casting setup
@@ -59,13 +59,13 @@ It tracks the actor’s available Force resource pool and allows quick reference
 
 ## Tech Points
 
-### When they appear
+When they appear
 The **Tech Points** bar should appear for actors who actually use **Tech Powers**.
 
-### What it is for
+What it is for
 It tracks the actor’s available Tech resource pool and behaves similarly to Force Points.
 
-### What to expect
+What to expect
 - Tech-focused characters should see it
 - non-Tech characters should not see it unless they truly use Tech powers
 - NPC behavior may differ slightly if a stat block uses prepared caster-level data rather than a full item list
@@ -74,16 +74,16 @@ It tracks the actor’s available Tech resource pool and behaves similarly to Fo
 
 ## Superiority Dice
 
-### When they appear
+When they appear
 The **Superiority Dice** bar should appear for actors who meaningfully use **Maneuvers / Superiority**.
 
-### What it is for
+What it is for
 It provides a sidebar-friendly way to track:
 - current superiority dice
 - maximum superiority dice
 - die size (if shown in the current implementation)
 
-### Example display
+Example display
 A common format may look like:
 
 - `0 / 3d6`
@@ -93,7 +93,7 @@ This means:
 - **3** dice maximum
 - each die is a **d6**
 
-### Why it matters
+Why it matters
 This keeps maneuver users from having to rely on an unrelated resource bar like Force Points when the actor is actually using a superiority-based system.
 
 ---
@@ -115,12 +115,12 @@ The module’s main changes are generally about **additional SW5E-specific resou
 
 The module supports **Maneuvers** and superiority-style resource tracking in the character-sheet experience.
 
-### What this usually means
+What this usually means
 - maneuver-related UI appears when the actor uses maneuvers
 - superiority resources may be shown in the sidebar
 - maneuver categories, save values, and related summary information may be visible on relevant sheet tabs
 
-### Important note
+Important note
 Not every part of Maneuver behavior is necessarily automated to the same degree. Some parts may be:
 - fully tracked
 - partially automated
@@ -136,13 +136,13 @@ For full detail, see:
 
 For valid non-droid actors, the module adds support for **Cybernetic Augmentations**.
 
-### What users will see
+What users will see
 - an augmentation section on the character sheet when appropriate
 - a manager UI for install/remove and review
 - installed augmentation display
 - visibility and usability rules based on actor type/routing
 
-### Important distinction
+Important distinction
 Cybernetic Augmentations are intended for **non-droid** body modification workflows.
 
 For more detail, see:
@@ -155,14 +155,14 @@ For more detail, see:
 
 For droid actors, the module uses **Droid Customizations** instead of Cybernetic Augmentations.
 
-### What users will see
+What users will see
 - a droid-specific customization section
 - install/remove support
 - motor slot tracking
 - parts/protocol limits
 - droid-specific customization UI
 
-### Important distinction
+Important distinction
 If an actor is routed as a droid, the actor should use **Droid Customizations**, not Cybernetic Augmentations.
 
 For more detail, see:
@@ -179,7 +179,7 @@ A recurring design principle in this module is:
 
 That means some sheet elements only appear when the actor has the relevant content, progression, or resource type.
 
-### Examples
+Examples
 - Force Points should not appear for a maneuver-only actor
 - Droid Customizations should not appear on a normal humanoid character
 - Cybernetic Augmentations should not appear on droid-routed actors
@@ -193,11 +193,11 @@ This helps reduce clutter and makes the sheet easier to understand at a glance.
 
 Some parts of the sheet behave differently depending on whether the sheet is in **PLAY** mode or **EDIT** mode.
 
-### General rule of thumb
+General rule of thumb
 - **PLAY mode** emphasizes use, reference, and operational interaction
 - **EDIT mode** emphasizes setup, configuration, and management
 
-### Practical examples
+Practical examples
 Depending on the system:
 - a resource may still be usable/adjustable in PLAY
 - a configuration panel may only be editable in EDIT
@@ -217,7 +217,7 @@ Some features are:
 - **display-only**
 - or still require **manual / GM adjudication**
 
-### Good rule to remember
+Good rule to remember
 If a feature appears on the sheet, that does **not always** mean every edge case for that feature is mechanically enforced by code.
 
 This is especially true for:
@@ -234,16 +234,16 @@ For more detail, see:
 
 ## Common questions
 
-### Why do I not see Force Points?
+Why do I not see Force Points?
 Usually because the actor does not actually have **Force Powers** or is not being treated as a Force user by the module’s current visibility rules.
 
-### Why do I see Superiority Dice instead of Force Points?
+Why do I see Superiority Dice instead of Force Points?
 Because the actor appears to be a **maneuver/superiority user** rather than a Force user.
 
-### Why do I see Droid Customizations instead of Augmentations?
+Why do I see Droid Customizations instead of Augmentations?
 Because the actor is being routed as a **droid**.
 
-### Why does a section only appear on some characters?
+Why does a section only appear on some characters?
 Because many module features are intentionally **conditional** and only show when relevant.
 
 ---
