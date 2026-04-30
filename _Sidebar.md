@@ -9,6 +9,7 @@ Table of Contents
 - [[Sheets & Features]]
 - [[Starship Sheet Guide]]
 - [[Weapon Properties Support]]
+- [[Active Effect Keys]]
 - [[Homebrew and Content Authoring]]
 
 **Support**
