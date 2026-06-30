@@ -12,12 +12,13 @@ This page gives a high-level overview of the module’s major feature areas, inc
 
 - SW5e terminology and system adaptation
 - character and NPC support
-- powers and related resources
+- powers, power resources, and powercasting overrides
+- manual SW5E theme choices
+- weapon property support and blaster reload workflows
+- cybernetic augmentations and droid customizations
 - maneuvers and superiority support
-- weapon property support
 - starship support
 - compendium-backed content
-- optional Star Wars currency support
 
 For step-by-step usage, move next to [[Sheets & Features]], [[Starship Sheet Guide]], or another guide that matches what you want to do.
 
@@ -41,49 +42,87 @@ This is a quiet feature, but it matters. Good terminology reduces confusion and 
 
 The module supports SW5e play on actor sheets by helping character- and NPC-facing workflows better reflect the needs of the system.
 
-For many users, this is where the module feels most visible during normal play. Character-facing support is not just about renaming labels. It also includes support for SW5e-oriented resources, item behaviors, and rules-adjacent features that need to appear in a way that is useful at the table.
+For many users, this is where the module feels most visible during normal play. Character-facing support is not just about renaming labels. It also includes support for SW5E-oriented resources, item behaviors, and rules-adjacent features that need to appear in a way that is useful at the table.
 
 If you are a player or GM, this is the part of the module you are likely to interact with most often. For a more practical walkthrough, continue to [[Sheets & Features]].
 
-## Powers and power resources
+## Powers, points, and powercasting overrides
 
 The module supports **Force powers**, **Tech powers**, and the sheet/resource behavior that goes with them.
 
-This includes support for SW5e-style powercasting workflows and related resource handling so that powers behave more naturally in the DND5e framework. Depending on the actor and the feature involved, the module may expose power-related data on sheets, connect powers to the expected resource model, and help maintain a clearer SW5e play experience than unmodified DND5e would provide on its own.
+That includes support for **Force Points** and **Tech Points**, plus 1.3.8-era support for configuring how some actors calculate their powercasting abilities. The current workflow lets supported actors use override flags for Light, Dark, and Universal Force-school behavior, which is especially helpful for tables that need a specific casting setup instead of a one-size-fits-all default.
+
+The important user-facing takeaway is simple:
+
+- powers should not feel like a manual afterthought
+- point-based resources should be visible and usable on supported sheets
+- advanced tables and homebrew authors have more control over powercasting than they used to
 
 If your game uses Force users, Tech users, or power-heavy NPCs, this is one of the most important parts of the module to understand.
 
-## Force Points and Tech Points
+## Manual themes and Underworld Alloy
 
-Beyond simply listing powers, the module also supports **Force Points** and **Tech Points** as gameplay-facing resources.
+The module includes a manual SW5E theme setting rather than silently inheriting Foundry’s own Light/Dark application choice.
 
-This matters because Star Wars 5e power use is not only about whether a power appears on the sheet. Players and GMs also need those resource totals to behave in a way that feels usable during actual play. The module includes support in this area so that power-related sheet workflows are more practical and less awkward than trying to force SW5e concepts into stock DND5e expectations.
+The currently supported modes are:
 
-If you want to understand how these resources appear and behave on sheets, see [[Sheets & Features]].
+- **SW5E Light**
+- **SW5E Dark**
+- **Underworld Alloy**
+- **Off**
+
+That gives tables a practical choice. You can use an SW5E presentation layer when you want the module to feel more distinct, or set the mode to `Off` when you prefer stock Foundry and DND5e styling. Underworld Alloy remains an explicit SW5E option rather than an automatic theme.
+
+## Weapon property support and blaster reload workflow
+
+The SW5E Module includes support for **weapon properties**, including SW5E-style property behavior that would not be fully represented by default DND5e assumptions alone.
+
+In 1.3.8, one of the most visible player-facing improvements is the **blaster reload and ammo UX** for supported managed blasters. Attack, Rapid, and Burst activities can consume magazine-style uses, detect empty or insufficient ammo before the activity resolves, and generate a private Reload card for owners and GMs when reloading is needed.
+
+This is a good example of how module support can mix:
+
+- data structure
+- sheet behavior
+- activity handling
+- chat-driven usability
+
+If you care about item setup, equipment behavior, or homebrew weapon design, this is an area worth reviewing in more detail on [[Weapon Properties Support]] and [[Blaster Reload and Ammo Use]].
+
+## Cybernetic augmentations and droid customizations
+
+The module also supports body-mod systems that matter to Star Wars 5e tables.
+
+In practical terms, that means:
+
+- **Cybernetic Augmentations** have their own workflow and management surface
+- **Droid Customizations** have their own workflow, limits, and routing rules
+- the module tries to keep those systems separate enough that the sheet stays understandable
+
+If your campaign uses augmentation-heavy play, droids, or character customization beyond ordinary equipment, these pages are worth reading early.
 
 ## Maneuvers and superiority support
 
 The module also supports **maneuvers** and **superiority-style resource handling**.
 
-For groups using classes, archetypes, or NPC designs that rely on maneuvers, this is an important quality-of-life feature. It helps the system present and manage those tools in a way that better matches how SW5e expects them to be used.
+For groups using classes, archetypes, or NPC designs that rely on maneuvers, this is an important quality-of-life feature. It helps the system present and manage those tools in a way that better matches how SW5E expects them to be used.
 
 Not every group will need this immediately, but if you do use maneuver-based characters or features, it is worth knowing that the module has support in this area rather than treating everything as a manual workaround.
-
-## Weapon property support
-
-The SW5e Module includes support for **weapon properties**, including SW5e-style property behavior that would not be fully represented by default DND5e assumptions alone.
-
-This is especially useful because SW5e weapons often depend on property language to communicate how an item is meant to function in play. Some property support is about display and rules clarity, while other property support may connect more directly to item behavior or expected setup on the sheet.
-
-If you care about item setup, equipment behavior, or homebrew weapon design, this is an area worth reviewing in more detail on [[Weapon Properties Support]].
 
 ## Starship support
 
 Starships are one of the most important and most specialized feature areas in the module.
 
-The module supports **starship-oriented workflows** and has continued to grow in this area. For many users, starships are not a minor add-on but a major reason to use the module in the first place. Starship support includes dedicated sheet behavior and a workflow that is meant to better reflect how SW5e handles ship-based play.
+The current starship workflow is no longer just “a vehicle sheet with some renamed labels.” It includes a dedicated starship experience with:
 
-If your campaign includes space travel, ship crews, or starship encounters, you will almost certainly want to continue next to [[Starship Sheet Guide]].
+- **Core | Inventory | Features | Effects | Description** sheet routing
+- crew management on the **Core** tab
+- starship systems and actions grouped for play
+- **System Damage** levels
+- **Destruction Saves**
+- starship-only condition controls
+- token HUD status sync for starship combat state
+
+If your campaign includes space travel, ship crews, or starship encounters, you will almost certainly want to continue next to [[Starship Sheet Guide]] and [[Starship Combat, Conditions, and System Damage]].
 
 ## Compendium content and built-in data support
 
@@ -91,27 +130,19 @@ The module is not only about visible sheet behavior. It also includes **compendi
 
 That matters because good module support is not just a matter of changing the look of the interface. A lot of the real value comes from having content, data structure, and gameplay-facing support that work together. When that underlying content is maintained well, it becomes much easier for GMs and players to create actors, use supported items, and work with the system in a more natural way.
 
-If you are using the module as a GM, it helps to think of the compendium side as part of the foundation rather than a side feature.
-
-## Optional Star Wars currency support
-
-The module also includes support for **optional Star Wars currency handling**.
-
-This is helpful for groups that want their game economy to feel more in-universe instead of relying only on standard DND5e assumptions. For tables that use this feature, the currency side of the module gives SW5e play a little more thematic consistency while still fitting into the larger sheet and inventory workflow.
-
-Not every campaign will care deeply about this, but for some groups it is a meaningful immersion and bookkeeping improvement.
+It also means older world-copied content may not automatically gain every newer compendium improvement. When behavior differs between a fresh example and an older copied item, content age can be part of the story.
 
 ## What this module does especially well
 
 At a high level, the SW5e Module is especially valuable when you want:
 
 - SW5e terminology inside the DND5e system
-- support for powers and related resources
+- support for powers, power points, and powercasting overrides
 - support for maneuvers and superiority-based play
-- support for SW5e weapon properties
-- starship-focused sheet workflows
-- compendium-backed SW5e content
-- optional Star Wars-flavored currency handling
+- support for SW5e weapon properties and reloadable blasters
+- support for cybernetics and droid customization workflows
+- starship-focused sheet workflows and combat state
+- compendium-backed SW5E content
 
 You do not need to use every feature at once. Many groups start with the sheet and power support, then grow into the starship or homebrew sides later.
 
@@ -134,6 +165,8 @@ For those topics, use the more specific pages in this wiki, or use outside Found
 Use the next page based on what you need:
 
 - [[Sheets & Features]] if you want to understand the main gameplay-facing sheet behavior
+- [[Blaster Reload and Ammo Use]] if your table uses reloadable blasters
+- [[Themes and Appearance]] if you want to compare SW5E theme modes
 - [[Starship Sheet Guide]] if your group uses starships
 - [[Weapon Properties Support]] if you want to understand how item properties are handled
 - [[Homebrew and Content Authoring]] if you want to build or adapt your own SW5e content
@@ -145,4 +178,4 @@ If you want the shortest useful summary, it is this:
 
 The SW5e Module helps FoundryVTT and the DND5e system speak the language of **Star Wars 5e** more naturally.
 
-Some of that happens through labels and terminology. Some of it happens through sheet behavior. Some of it happens through item support, compendium content, powers, resources, and starship workflows. Put together, those pieces give you a more complete SW5e experience than DND5e would provide on its own.
+Some of that happens through labels and terminology. Some of it happens through sheet behavior. Some of it happens through item support, compendium content, powers, resources, reload workflows, body-mod systems, and starship workflows. Put together, those pieces give you a more complete SW5E experience than DND5e would provide on its own.
