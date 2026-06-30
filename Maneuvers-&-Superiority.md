@@ -3,7 +3,6 @@
 > TLDR
 > - superiority is the main maneuver resource system
 > - the module tries to show the **right** resource instead of a misleading one
-> - mastery tiers such as **Mastery**, **High Mastery**, and **Grand Mastery** now matter more clearly in the supported workflow
 > - Active Effects can meaningfully change superiority values, especially maximum dice and die size
 > - not every maneuver edge case is fully automated, so test advanced homebrew on a real actor
 
