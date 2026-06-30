@@ -198,7 +198,7 @@ If you are having trouble, try these in order:
 1. Check the relevant page in this wiki
 2. Review [[Troubleshooting]]
 3. Check the project **README** or **Release Notes**
-4. If the issue is really about FoundryVTT core behavior, use the **Foundry Discord**, **Baileywiki**, or **Encounter Library**
+4. If the issue is really about FoundryVTT core behavior, use the [Foundry VTT Discord](https://discord.com/invite/foundryvtt), [Baileywiki’s Foundry VTT playlist](https://www.youtube.com/playlist?list=PLbNUuLLqMgaCrSHbwPMdr-FB42NTvTbPi), or [Encounter Library’s Foundry VTT Basics playlist](https://www.youtube.com/playlist?list=PLGgCMB0gYnLFWxyrCkUYwHY4vvA_yME7m).
 
 This order will usually get you to the answer fastest and help separate SW5e Module issues from Foundry or DND5e system behavior.
 
