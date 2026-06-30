@@ -2,7 +2,7 @@
 
 This page explains how to think about **compatibility**, **version expectations**, and **practical limitations** when using the **SW5e Module for FoundryVTT**.
 
-The goal of this page is not to scare you away from updates or make the module sound fragile. It is here to help you set realistic expectations. The SW5e Module is actively developed, and that means compatibility can change over time. It also means some behavior comes from the module itself, while other behavior comes from the **DND5e system** or from **FoundryVTT core**. The public README describes the project as an SW5E implementation for DND5e, which is the right starting point for understanding these boundaries. [1](https://github.com/rotty3000/foundryvtt-dnd5e)
+The goal of this page is not to scare you away from updates or make the module sound fragile. It is here to help you set realistic expectations. The SW5e Module is actively developed, and that means compatibility can change over time. It also means some behavior comes from the module itself, while other behavior comes from the **DND5e system** or from **FoundryVTT core**.
 
 ## What this page covers
 
@@ -17,9 +17,18 @@ This page will help you understand:
 
 ## The most important rule
 
-Always treat the project **README** and **Release Notes** as the source of truth for current compatibility. The public README includes installation and compatibility guidance, and the release history shows version-by-version changes that can directly affect how the module behaves. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
+Always treat the project **README** and **Release Notes** as the source of truth for current compatibility.
 
 If this wiki and your world do not appear to match, do **not** assume the wiki is wrong or that your world is broken. Check your versions first.
+
+## Current target runtime
+
+For the current 1.3.8-era workflow, the project targets:
+
+- **FoundryVTT v13.x**
+- **DND5e system v5.2.5**
+
+This page explains how to think about that target. The README and release notes remain the final authority.
 
 ## Why compatibility matters so much
 
@@ -32,33 +41,15 @@ That means a working setup depends on at least these parts lining up:
 - your **SW5e Module version**
 - sometimes additional expectations such as dependency versions or migration state
 
-The public project history makes this very clear. Earlier public releases called out compatibility with **DND5e 4.1.x** and later **4.3.x**, while later development history includes fixes for incompatibility/conflict with **DND5e 5.2.x** and newer feature work built around that later environment. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
-
 ## Stable releases vs prerelease builds
 
 Not every user should treat every build the same way.
-
-The public release history includes both **stable releases** and **prerelease builds**. That means some users will be running the most current public stable version, while others may be testing newer work that is still evolving. Public releases in 2026 show multiple **pre-release** versions after the earlier stable line, especially around starships and newer DND5e compatibility work. [2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
 
 A practical rule is:
 
 - if you want the most predictable experience, use the latest **stable public release**
 - if you want newer features or want to help test active changes, you may choose a **prerelease**
 - if you use a prerelease, expect documentation and behavior to move more often
-
-## This wiki is not the source of truth for exact version numbers
-
-This wiki can explain **how to think** about compatibility, but it should not pretend to be the best place to publish exact live version numbers.
-
-That is because the project’s public compatibility expectations have changed over time. Earlier public metadata showed older Foundry and DND5e compatibility values, while later release notes and development history clearly moved into newer DND5e compatibility work and current active development paths. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
-
-So if you are asking:
-
-- “What exact Foundry version is supported right now?”
-- “What exact DND5e version should I install?”
-- “Which release should I use today?”
-
-the best answer is always: **check the current README and Release Notes**.
 
 ## What behavior belongs to the module, and what does not
 
@@ -70,63 +61,65 @@ In reality, your experience may come from one of three places:
 - the **DND5e system**
 - the **SW5e Module**
 
-The SW5e Module is responsible for Star Wars 5e-oriented adaptation and support, such as SW5e terminology, powercasting support, maneuver support, property support, starship workflows, and SW5e-specific content structure. The public changelog and development history show ongoing work in all of those areas. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
+The SW5e Module is responsible for Star Wars 5e-oriented adaptation and support, such as SW5e terminology, powercasting support, maneuver support, property support, starship workflows, theme overrides, and SW5e-specific content structure.
 
-But general questions about scenes, tokens, permissions, general actor management, or ordinary Foundry workflows usually belong to Foundry help instead.
+But general questions about scenes, tokens, permissions, ordinary actor management, or stock Foundry workflows usually belong to Foundry help instead.
 
-## A practical boundary to remember
+## Theme compatibility note
 
-A good mental model is:
+The SW5E theme choice is **manual**.
 
-- if the question is about **Star Wars 5e-specific behavior**, it probably belongs to the SW5e Module
-- if the question is about **general DND5e sheet structure or platform behavior**, it may belong partly or mostly outside the module
-- if the question is about **Foundry itself**, this wiki is not the right place to learn it
+That means:
 
-That is not a weakness of the module. It is just the reality of building on top of another system and platform.
+- the SW5E theme does **not** follow Foundry’s own `Interface` or `Applications` theme automatically
+- if you want SW5E styling, choose **SW5E Light**, **SW5E Dark**, or **Underworld Alloy**
+- if you want stock Foundry and DND5e styling, choose `Off`
+
+This is not a compatibility failure. It is the intended behavior.
 
 ## Why older content may behave differently
 
 This is one of the most important limitations for users to understand.
 
-Older actors, items, powers, or starships may not behave exactly like newly created content, especially after major updates. The public project history shows repeated migration and normalization work across several areas, including:
+Older actors, items, powers, or starships may not behave exactly like newly created content, especially after major updates. That does not always mean something is broken. It often means the project has moved the preferred content structure forward while still carrying older content along.
 
-- powercasting and resource handling
-- compendium reference normalization
-- legacy item-type remapping
-- image-path cleanup
-- module ID and path migration
-- starship migration and runtime changes
-- world conversion support for older SW5e content
+## World-copied items and refresh guidance
 
-Those are all signs of a project that is actively improving and carrying older content forward, but they also mean older content can sometimes need review after updating. [3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
+Actor-owned items or older items copied into a world may not automatically pick up every newer compendium improvement.
 
-## Migration is a normal part of the project
+This matters especially for workflows such as:
 
-The module’s public history includes several migration-oriented improvements, including:
+- weapon activities
+- reloadable blasters
+- starship setup
+- newer effect-key or item-data expectations
 
-- normalization of older compendium and module references
-- legacy item-type handling
-- image migration/path cleanup
-- world-conversion tooling
-- starship migration/retention fixes
-- fixes for older content that would otherwise display incorrectly or lose expected behavior
+If a fresh compendium example works and your older copied version does not, a refresh or re-import may be the right next step.
 
-That means migration is not a strange edge case. It is part of the normal life of an actively developed module. [3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
+## Runtime-driven behavior vs content-driven behavior
+
+Some important SW5E workflows happen at **runtime** on existing actors and items. Others depend on the underlying content setup.
+
+A useful rule of thumb is:
+
+- starship sheet routing, starship conditions, System Damage, Destruction Saves, token status sync, and theme surfaces are mainly **runtime-driven**
+- item activity setup, copied world documents, and compendium-backed examples are often more **content-driven**
+
+That means a code update can improve some existing documents immediately, while other changes may only be visible when the underlying item or actor data is current.
 
 ## Compatibility is not only about “does it load?”
 
 A setup can load successfully and still have meaningful compatibility problems.
 
-For example, public project history shows fixes for:
+For example, the world can open while one or more of these still need attention:
 
-- DND5e compatibility conflicts
-- powercasting UI and behavior
-- item property labels and weapon templates
-- image/path issues
-- starship routing, crew, and sheet behavior
-- module-ID and reference handling
+- powercasting UI or point behavior
+- item property or activity behavior
+- theme surfaces or dialog styling
+- starship routing, conditions, or status sync
+- older copied content that no longer matches current compendium expectations
 
-That means “the world opens” is not the same as “everything is fully working as intended.” Compatibility is also about whether the workflows you care about behave correctly in practice. [3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)[1](https://github.com/rotty3000/foundryvtt-dnd5e)
+That means “the world opens” is not the same as “everything is fully working as intended.”
 
 ## Practical limitations to expect
 
@@ -139,36 +132,32 @@ A realistic expectation is that support may fall into a few categories:
 - **version-sensitive support**, where behavior changes as the project evolves
 - **legacy-sensitive support**, where older content may need migration or manual review
 
-The public history gives concrete examples of this mixed support model. Weapon properties, for example, have had support for labels, numeric values, and selected property automation, but not every property should be assumed to have identical mechanical handling in every release. Likewise, powercasting and starships have had substantial ongoing improvement over time rather than one single finished implementation. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
-
 ## Limitation: not every rules concept is equally automated
 
 Some users expect “supported” to mean “fully automated.”
 
 That is not always the right expectation.
 
-The public changelog history shows that support in the module can mean different things in different contexts, including:
+Support in the module can mean different things in different contexts, including:
 
 - terminology and localization support
 - compendium content and corrected data
-- sheet/UI support
+- sheet or dialog support
 - editable values and structured resources
 - targeted automation for selected behaviors
 
-Weapon properties are a good example of this. Public history shows support for SW5e item properties, numeric item properties, Keen automation, Reload automation, and limited Rapid/Burst behavior tied to certain setup conditions, which is useful support—but it does not mean every property is equally automated in every situation. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
+Weapon properties are a good example of this. Some properties are mostly about display and data quality. Some have real behavior support. Some depend on the activity or item being set up the expected way.
 
 ## Limitation: major feature areas can still evolve
 
 Some feature areas are especially active and may continue to change more than others.
 
-Based on the public project history, that is especially true for areas like:
+That is especially true for areas like:
 
 - **starships**
-- **powercasting / point handling**
-- **migration / legacy content support**
+- **powercasting and point handling**
+- **migration and legacy content support**
 - **compatibility with newer DND5e versions**
-
-Recent public releases and development notes show significant work in those areas, including vehicle-backed starship workflows, crew and routing support, power-point configuration, temp-max handling, DND5e 5.2.x fixes, and multiple migration/normalization passes. [2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
 
 That does **not** mean those systems are unreliable. It just means users should expect those areas to evolve more visibly than a static, unmaintained project would.
 
@@ -184,8 +173,6 @@ This is especially true if you use:
 - prerelease builds
 - local development changes
 
-The public project history now includes contributor-facing docs such as a local development guide and developer guide, which is a good sign that some usage paths naturally go beyond ordinary user documentation. [3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
-
 ## When to update right away, and when to wait
 
 There is no single right answer for every table, but here is a practical way to think about it.
@@ -196,8 +183,6 @@ There is no single right answer for every table, but here is a practical way to 
 - you want access to newer features or fixes
 - you are already tracking project updates closely
 - you are willing to inspect older content after migration
-
-Public release history shows meaningful new work in areas like starships, currencies, and later compatibility fixes, so for some users newer builds may be worth it. [2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
 
 ### Wait a bit if:
 
@@ -219,8 +204,6 @@ A very practical habit is:
 4. test important actors, items, and starships first
 5. only then move fully into live play
 
-That advice fits the public project history well because updates have touched multiple systems that matter during active play, including powers, sheets, weapons, images, starships, and migration behavior. [2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)[1](https://github.com/rotty3000/foundryvtt-dnd5e)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
-
 ## What to do if you are unsure whether your issue is compatibility-related
 
 If you are not sure whether the problem is a compatibility problem, ask these questions:
@@ -241,6 +224,8 @@ Depending on what you need, these pages may help next:
 - [[Troubleshooting]]
 - [[FAQ]]
 - [[Sheets & Features]]
+- [[Blaster Reload and Ammo Use]]
+- [[Themes and Appearance]]
 - [[Starship Sheet Guide]]
 - [[Weapon Properties Support]]
 - [[Homebrew and Content Authoring]]
@@ -250,8 +235,8 @@ Depending on what you need, these pages may help next:
 
 If you want the shortest useful summary of this page, it is this:
 
-- the SW5e Module is an **SW5E implementation for DND5e**, so compatibility is always layered across Foundry, DND5e, and the module itself. [1](https://github.com/rotty3000/foundryvtt-dnd5e)
-- the **README** and **Release Notes** are the best place to verify current supported versions. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
-- older content may behave differently because the project has real migration and normalization history across powers, items, references, images, and starships. [3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)[2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)
-- “supported” does not always mean “fully automated in every situation.” Some support is structural, some is behavioral, and some is version-sensitive. [1](https://github.com/rotty3000/foundryvtt-dnd5e)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
-- if your campaign depends on stability, read the notes, back up first, and test before updating live. [2](https://github.com/sw5e-foundry/sw5e-module/compare/sw5e-foundry:91a041f...sw5e-foundry:8a0a11b.diff)[3](https://www.reddit.com/r/sw5e/comments/17udptd/any_issues_with_running_sw5e_on_foundry_vtt_i/)
+- the SW5e Module is an **SW5E implementation for DND5e**, so compatibility is always layered across Foundry, DND5e, and the module itself
+- the **README** and **Release Notes** are the best place to verify current supported versions
+- older content may behave differently because the project has real migration and normalization history across powers, items, references, images, and starships
+- “supported” does not always mean “fully automated in every situation”; some support is structural, some is behavioral, and some is version-sensitive
+- if your campaign depends on stability, read the notes, back up first, and test before updating live
