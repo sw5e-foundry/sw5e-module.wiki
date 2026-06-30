@@ -1,14 +1,21 @@
 # Local Setup and Workflow
 
-This guide is for working on the `sw5e-module` repository **without needing a programming background**.
+> TLDR
+> 
+> - `packs/_source/` is editable content; `packs/` is generated output
+> - LESS changes need `npm run build:styles`
+> - compendium changes need Foundry stopped, then `npm run build:db`, then a Foundry restart
+> - code, template, localization, and built CSS changes usually need only a browser reload
 
-This page focuses on the **practical local workflow**:
+
+This guide is for working on the `sw5e-module` repository in a practical local setup.
+
+It focuses on:
 
 - where the module lives in Foundry
 - which folders are safe to edit
-- how to create a junction on Windows
-- when to rebuild compendium data
-- what commands you will use most often
+- when you need a browser reload, a style rebuild, or a pack rebuild
+- which commands you will use most often
 - what to check if a change does not show up
 
 For broader project structure and contributor expectations, use:
@@ -21,84 +28,21 @@ For broader project structure and contributor expectations, use:
 
 Unless a task says otherwise, assume this repo is being worked on with:
 
+- **Foundry VTT v13.x**
+- **DND5e v5.2.5**
 - `lib-wrapper` enabled in the test world
 
 ## Where the module usually lives
 
 Foundry loads modules from its `Data/modules/` folder.
 
-On Windows, the default Foundry `Data` folder is usually under `%localappdata%/FoundryVTT/Data`, but your installation may use a different location.
-
-If you are using a junction or symlink, the repository itself can stay in a normal working folder while still appearing to Foundry as:
+On Windows, many contributors use a junction or symlink so the Git repository can stay in a normal working folder while still appearing to Foundry as:
 
 ```text
 Data/modules/sw5e-module
 ```
 
-## Junction creation on Windows
-
-If you want to keep the GitHub repository in a normal working folder and still have Foundry load it as a module, a **junction** is usually the easiest setup.
-
-**What you are doing:**
-
-- keeping the real repository in your normal GitHub or working folder
-- creating a junction inside Foundry's `Data/modules/` folder
-- making Foundry think the repo is located at `Data/modules/sw5e-module`
-
-**Example layout:**
-
-```text
-Real repo:
-C:\Users\YourName\Documents\GitHub\sw5e-module
-
-Foundry module path:
-C:\Users\YourName\AppData\Local\FoundryVTT\Data\modules\sw5e-module
-```
-
-**How to create the junction:**
-
-1. Close Foundry if it is open.
-2. Make sure there is **not already** a normal folder at `Data/modules/sw5e-module`.
-3. Open **Command Prompt**.
-4. Run a command like this:
-
-```bat
-mklink /J "C:\Users\YourName\AppData\Local\FoundryVTT\Data\modules\sw5e-module" "C:\Users\YourName\Documents\GitHub\sw5e-module"
-```
-
-**What this command means:**
-
-- the **first path** is where Foundry expects the module to be
-- the **second path** is where your real GitHub working folder lives
-
-**If the command works,** Windows will report that a junction was created.
-
-**If Windows refuses the command:**
-
-- double-check both paths
-- make sure the target folder already exists
-- make sure the Foundry-side folder does **not** already exist as a normal folder
-- try reopening Command Prompt as **Administrator** if needed
-
-**How to verify it worked:**
-
-- open `Data/modules/`
-- you should see `sw5e-module`
-- opening that folder in File Explorer should take you into your real repository files
-
-**How to remove the junction later:**
-
-Delete the junction from the Foundry `Data/modules/` folder like a normal folder entry.
-
-That removes the **junction only**. It does **not** delete the real repository folder unless you delete that separately.
-
-## What the separate `sw5e` folder is
-
-The separate `sw5e` folder is a **reference system folder** for older Foundry compatibility.
-
-Treat it as **read-only reference material** while working on this module.
-
-For work related to this repository, only edit files inside `sw5e-module`.
+The important rule is that the Foundry-side module directory must be named `sw5e-module`.
 
 ## Safe places to edit
 
@@ -108,7 +52,7 @@ These folders are normal places to make changes:
 - `scripts/` for module behavior and compatibility patches
 - `applications/` for custom application code
 - `templates/` for sheet or UI templates
-- `styles/` for CSS styling
+- `styles/` for LESS and CSS styling
 - `languages/` for localization text
 - `icons/` for images and assets
 - `README.md` and `docs/` for documentation
@@ -117,68 +61,106 @@ These folders are normal places to make changes:
 
 - `packs/` because it is generated output
 - `node_modules/` because it is installed automatically
-- the separate `sw5e` reference folder unless you intentionally start a different project
 
-The most important rule is:
+The most important source-of-truth rule is:
 
 - edit `packs/_source/`
 - build into `packs/`
 
-## `packs/_source` vs `packs`
+## Commands you will use most often
 
-`packs/_source/` contains editable JSON files. This is where compendium changes should be made.
+- `npm run lint`
+- `npm run build:styles`
+- `npm run build:db`
+- `npm run build:json`
+- `npm run build:clean`
 
-`packs/` contains generated compendium databases used by Foundry. These files are rebuilt from `packs/_source/` and are ignored by git on purpose.
+### What each one is for
 
-If you change a compendium item and do not rebuild, Foundry will still be using the old generated data.
+**`npm run lint`**  
+Checks the repo’s current lint or type expectations.
+
+**`npm run build:styles`**  
+Builds the LESS sources into the shipped CSS output.
+
+**`npm run build:db`**  
+Builds the editable compendium JSON in `packs/_source/` into Foundry-ready compendium data in `packs/`.
+
+**`npm run build:json`**  
+Extracts built compendium data back into JSON source files.
+
+**`npm run build:clean`**  
+Cleans and normalizes compendium source data.
+
+## Very important pack-build note
+
+`npm run build:db` requires **Foundry to be fully stopped**.
+
+This is one of the most important workflow rules in the project, because Foundry can hold a LevelDB lock on `packs/` while it is running.
+
+## What kind of reload you need
+
+This is one of the most useful practical distinctions in the whole workflow.
+
+### If you changed scripts, templates, localization, or built CSS
+
+Use:
+
+- a **browser reload** of Foundry
+
+This is the common path for:
+
+- `scripts/`
+- `templates/`
+- `languages/`
+- `styles/module.css`
+
+### If you changed LESS
+
+Use:
+
+1. `npm run build:styles`
+2. then a **browser reload** of Foundry
+
+Changing LESS alone is not enough, because Foundry reads the built CSS, not the raw LESS source.
+
+### If you changed `packs/_source`
+
+Use:
+
+1. fully stop Foundry
+2. run `npm run build:db`
+3. restart Foundry
+
+For pack changes, a normal browser reload is **not** enough.
 
 ## Normal workflow
 
-**If you change compendium content**
+### If you change compendium content
 
-1. Edit the relevant file in `packs/_source/`.
-2. Run `npm run build:db` from the `sw5e-module` folder.
-3. Reload Foundry.
-4. Open the affected compendium entry and confirm the change appears in the world.
+1. edit the relevant file in `packs/_source/`
+2. fully stop Foundry
+3. run `npm run build:db`
+4. restart Foundry
+5. open the affected compendium entry and confirm the change appears
 
-**If you change code, templates, styles, or localization**
+### If you change code, templates, localization, or built CSS
 
-1. Edit the relevant file in `scripts/`, `applications/`, `templates/`, `styles/`, or `languages/`.
-2. Reload Foundry.
-3. Test the feature that was changed.
-
-You usually do **not** need `npm run build:db` for code-only changes unless those changes also depend on updated compendium data.
-
-## Commands you will use
-
-**`npm install`**
-
-Installs the tools used by this repo.
-
-It also runs a compendium build automatically after install.
-
-**`npm run build:db`**
-
-Builds the editable compendium JSON in `packs/_source/` into Foundry-ready compendium data in `packs/`.
-
-**`npm run build:json`**
-
-Extracts built compendium data back into JSON source files.
-
-**`npm run build:clean`**
-
-Cleans and normalizes compendium source data.
+1. edit the relevant file
+2. if you changed LESS, run `npm run build:styles`
+3. browser-reload Foundry
+4. test the feature that changed
 
 ## Quick testing assumptions
 
-Unless a task says otherwise, the default test setup should be:
+Unless a task says otherwise, a good default test setup is:
 
-- Foundry VTT `13.351`
+- Foundry VTT `13`
 - `dnd5e` `5.2.5`
 - `lib-wrapper` installed and enabled
 - a normal test world using the standard `dnd5e` sheets
 
-If you also use other sheet modules or UI modules, mention that when reporting problems because they can change how the module behaves.
+If you also use other sheet or UI modules, mention that when reporting problems because they can change how the module behaves.
 
 ## Recommended quick checks
 
@@ -194,26 +176,17 @@ For broader testing expectations and contribution discipline, use [[Testing & Co
 
 ## Troubleshooting
 
-**`lib-wrapper` is missing**
+**I edited something but nothing changed in Foundry**  
+Check whether you changed:
 
-If `lib-wrapper` is not installed or not enabled, some module patches may not work correctly.
+- `packs/_source/`, which needs `npm run build:db` and a Foundry restart
+- LESS, which needs `npm run build:styles` before a browser reload
+- ordinary code or templates, which usually need only a browser reload
 
-Install it and enable it in the world before testing.
+**Foundry is open and `build:db` failed**  
+Close Foundry fully and run the build again.
 
-**Wrong Foundry or `dnd5e` version**
-
-This repo is being maintained for Foundry `13.351` and `dnd5e` `5.2.5`.
-
-If your local versions do not match, odd bugs may be version mismatch issues instead of real module bugs.
-
-**I edited something but nothing changed in Foundry**
-
-If you changed a file under `packs/_source/`, run `npm run build:db` and then reload Foundry.
-
-If you changed code or templates, reloading the Foundry page is usually enough.
-
-**I am not sure which file to edit**
-
+**I am not sure which file to edit**  
 Use this shortcut:
 
 - compendium entry change -> `packs/_source/`
@@ -231,33 +204,6 @@ When asking for help with this repo, include:
 - the compendium entry, actor, item, or feature involved
 - what you expected to happen
 - what actually happened
-- whether you already ran `npm run build:db`
+- whether you already ran the needed build or reload step
 - whether the problem happens in a plain `dnd5e` world with only `lib-wrapper` and this module enabled
 
-That information usually saves time and avoids guesswork.
-
-## Change request template
-
-You can paste this into chat and fill it in:
-
-```text
-Type of request: bugfix / feature / compendium update / UI change
-
-What I want changed:
-
-Where it shows up in Foundry:
-
-What I expected to happen:
-
-What happened instead:
-
-Files or compendium entries involved, if known:
-
-Did I run `npm run build:db` after changing compendium data? yes / no / not sure
-
-Does this still happen with only `dnd5e`, `lib-wrapper`, and `sw5e-module` enabled? yes / no / not sure
-
-Anything else that seems relevant:
-```
-
-If you are not sure about some answers, that is fine. Even partial information is usually enough to get started.
