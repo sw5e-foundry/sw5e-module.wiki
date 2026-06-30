@@ -13,14 +13,14 @@ This page will help you:
 - understand what the SW5e Module is
 - confirm that your setup is compatible
 - know where to look for the current supported versions
-- understand what the module does and does not do
+- run a sensible first-use checklist
 - avoid some common first-time misunderstandings
 
 ## What the SW5e Module is
 
 The SW5e Module is an implementation of **Star Wars 5e** content and workflows for **FoundryVTT** using the **DND5e system**.
 
-In practical terms, that means the module builds on the DND5e system and adapts it to support Star Wars 5e concepts such as SW5e terminology, powers, equipment, weapon properties, and other game-specific features. It is not a separate game system that replaces DND5e, and it is not a replacement for FoundryVTT itself.
+In practical terms, that means the module builds on DND5e and adapts it to support Star Wars 5e concepts such as SW5e terminology, powers, weapon workflows, starships, and other game-specific features. It is not a separate game system that replaces DND5e, and it is not a replacement for FoundryVTT itself.
 
 That distinction matters because some things you see in play will come from:
 
@@ -28,37 +28,18 @@ That distinction matters because some things you see in play will come from:
 - the DND5e system
 - FoundryVTT core
 
-This wiki will help you understand the SW5e side of that picture.
-
-## Before you install anything
-
-Before using the module, take a moment to confirm three things:
-
-- your **FoundryVTT version**
-- your **DND5e system version**
-- your **SW5e Module version**
-
-The most important rule is simple: **always check the project README or Release Notes before assuming a guide matches your setup**.
-
-The module is actively developed, and supported versions can change over time. If something in this wiki does not match what you are seeing on your screen, version compatibility is one of the first things you should verify.
+This wiki helps you understand the SW5e side of that picture.
 
 ## Check compatibility first
 
-Before installing or updating, review the project’s:
+Always treat the project **README** and **Release Notes** as the source of truth for supported versions.
 
-- **README**
-- **Release Notes**
+For the current 1.3.8-era workflow, the project targets:
 
-Those should be treated as the source of truth for:
+- **FoundryVTT v13.x**
+- **DND5e system v5.2.5**
 
-- supported Foundry versions
-- supported DND5e versions
-- major feature changes
-- migration notes
-- newly added support
-- known changes that may affect your world
-
-If you are a regular user, it is usually best to follow the most current public release unless you specifically intend to test work in progress.
+If something in this wiki does not match what you see on screen, version compatibility is one of the first things you should verify.
 
 ## What you need before using the module
 
@@ -81,37 +62,45 @@ If you are comfortable with Foundry already, this part should feel familiar. If 
 
 This wiki picks up after that point.
 
+## First-run checklist
+
+If this is your first time using the module, this order works well:
+
+1. Confirm your **Foundry**, **DND5e**, and **SW5e Module** versions.
+2. Enable the module in your world.
+3. Open the SW5E theme setting and pick a mode manually:
+   - **SW5E Light**
+   - **SW5E Dark**
+   - **Underworld Alloy**
+   - **Off**
+4. Open a character sheet and confirm the sheet loads cleanly.
+5. If your game uses powers, check that your test actor’s powercasting and point resources look correct.
+6. If your game uses starships, open a starship and learn the current **Core | Inventory | Features | Effects | Description** layout.
+7. If your game uses reloadable blasters, test a supported weapon so you understand the Reload control and the private Reload chat card workflow.
+
+## Theme note: manual selection
+
+The SW5E theme choice is **manual**.
+
+That means the module does **not** automatically follow Foundry’s `Interface` or `Applications` Light/Dark setting. If you want SW5E styling, choose the SW5E theme you want in the module setting. If you want stock Foundry and DND5e styling, choose `Off`.
+
 ## What to expect after installation
 
 After installation and activation, you should think of the SW5e Module as a layer that helps DND5e behave more like Star Wars 5e.
 
-Depending on the current release, that may include support for things like:
+Depending on the current release, that includes support for things like:
 
 - SW5e terminology and labels
-- powers and related resource handling
-- weapon property support
+- powers, power points, and powercasting overrides
+- weapon property support and reloadable blasters
 - sheet behavior adjusted for SW5e play
-- starship-related workflows
+- body modification systems such as cybernetics and droid customizations
+- starship workflows, conditions, and combat state
 - compendium content and other SW5e-specific data
 
 You do not need to learn all of that at once.
 
 A good next step is to read [[Feature Overview]] so you can see the big picture before diving into the more detailed guides.
-
-## A good setup mindset
-
-If this is your first time using the module, try this approach:
-
-1. Confirm compatibility first
-2. Install the current release
-3. Enable the module in a test world if possible
-4. Open the main guides in this order:
-   - [[Feature Overview]]
-   - [[Sheets & Features]]
-   - [[Starship Sheet Guide]] if your game uses starships
-5. Use [[Troubleshooting]] if something behaves differently than expected
-
-This will save you time and make it easier to tell the difference between a setup issue, a version mismatch, and a normal part of the module’s workflow.
 
 ## Common first-time confusion
 
@@ -125,6 +114,12 @@ A lot of early confusion comes from one of these situations:
 
 - **“Something looks different from the screenshots or guide text.”**  
   Check your module version, DND5e version, and Foundry version first.
+
+- **“Why didn’t the theme change when I changed Foundry’s interface mode?”**  
+  Because the SW5E theme setting is manual. Change the SW5E module setting directly.
+
+- **“I copied an older item into my world and it does not behave like the guide.”**  
+  Older world-copied content may need a refresh or re-import to pick up newer compendium setup.
 
 - **“I installed the module, but I am not sure what to do next.”**  
   Start with [[Feature Overview]], then move to [[Sheets & Features]].
@@ -140,6 +135,7 @@ Your first goal is simpler:
 
 - make sure your versions are compatible
 - install the module correctly
+- choose the theme you want
 - understand what the module is responsible for
 - know where to go next in the wiki
 
@@ -151,7 +147,9 @@ Once you are set up, continue with one of these pages:
 
 - [[Feature Overview]] for a guided tour of the module
 - [[Sheets & Features]] for the most important gameplay-facing features
+- [[Blaster Reload and Ammo Use]] if your table uses reloadable blasters
 - [[Starship Sheet Guide]] if your campaign uses starships
+- [[Themes and Appearance]] if you want a clearer picture of the theme choices
 - [[Troubleshooting]] if something does not look right
 - [[Compatibility & Limitations]] if you want a clearer picture of version expectations and boundaries
 
