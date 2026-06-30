@@ -1,40 +1,32 @@
 # Active Effect Keys
 
-This page is a quick-reference guide for building **Active Effects** on **actors** when using the **SW5E Module** with the **dnd5e** system.
+This page is a quick-reference guide for building **Active Effects** on **actors** when using the **SW5e Module** with the **DND5e** system.
 
-Property paths below use Foundry's standard `system.*` notation on the **Actor** document.
+Property paths below use Foundry’s standard `system.*` and `flags.*` notation on the **Actor** document unless otherwise noted.
 
-**Use this page if you are:**
+## Use this page if you are:
 
 - building advanced homebrew effects
 - creating enchantments or actor-side bonuses
 - modifying SW5E-specific resources such as **superiority dice**, **Force points**, or **Tech points**
+- applying 1.3.8-era power attack or power DC bonuses
 - contributing to the module and needing a fast actor-path reference
 
-**This page is not:**
+## This page is not:
 
-- a full dump of every `system.*` field in dnd5e
-- a replacement for checking the exact schema in your shipped dnd5e version
+- a full dump of every `system.*` field in DND5e
+- a replacement for checking the exact schema in your shipped DND5e version
 - a beginner guide to Active Effects in general
 
 ## How Active Effects work
 
 Each effect change usually has three parts:
 
-- **Key** — the property path being targeted
-- **Mode** — how the value is applied
-- **Value** — the number or formula being applied
+- **Key**: the property path being targeted
+- **Mode**: how the value is applied
+- **Value**: the number or formula being applied
 
-**Common modes:**
-
-- **Add** — flat numeric bonus
-- **Multiply** — scale a value
-- **Override** — replace the value entirely
-- **Upgrade / Downgrade** — special cases used by some dnd5e subsystems
-
-**Best practice:** prefer fields that are **persisted on the actor** and already meant to accept overrides. Avoid targeting values that are purely **derived** during actor preparation unless you already know the system expects that.
-
-## Practical mode guidance
+### Practical mode guidance
 
 **Use Add when:**
 
@@ -46,111 +38,73 @@ Each effect change usually has three parts:
 
 - setting a fixed die size
 - forcing a known maximum
-- replacing a value instead of stacking with it
+- replacing a value entirely instead of stacking with it
 
 **Use Multiply carefully:**
 
 - only when you truly want scaling behavior
 - be cautious with stacking effects
 
+## Best-practice rule
+
+Prefer fields that are **persisted on the actor** and already meant to accept overrides. Avoid targeting values that are purely **derived** during actor preparation unless you already know the system expects that.
+
 ## Superiority
 
-**Current superiority dice**
+### Current superiority dice
 
 - **Key:** `system.superiority.dice.value`
-- **Use for:** spend / recover / current-pool changes
-- **Notes:** rest or recovery workflows may reset this value later
+- **Use for:** spend, recover, or current-pool changes
 
-**Maximum superiority dice**
+### Maximum superiority dice
 
 - **Key:** `system.superiority.dice.max`
 - **Use for:** effects like “+2 maximum superiority dice”
-- **Suggested mode:** **Add**
-- **Notes:** this field may interact with progression and overrides already used by the module
+- **Suggested mode:** `Add`
 
-**Temporary superiority dice**
+### Temporary superiority dice
 
 - **Key:** `system.superiority.dice.temp`
-- **Use for:** temporary dice support
 
-**Per-level superiority bonus**
+### Per-level superiority bonus
 
 - **Key:** `system.superiority.dice.bonuses.level`
-- **Use for:** formula-based level scaling
-- **Notes:** evaluated during preparation
 
-**Overall superiority bonus**
+### Overall superiority bonus
 
 - **Key:** `system.superiority.dice.bonuses.overall`
-- **Use for:** formula-based overall bonus
-- **Notes:** evaluated during preparation
 
-**Superiority die size**
+### Superiority die size
 
 - **Key:** `system.superiority.die`
-- **Use for:** die size such as `6`, `8`, or `10`
-- **Suggested mode:** **Override** for fixed results
+- **Suggested mode:** `Override`
+- **Example value:** `10` for a d10
 
-**Maneuvers known cap**
+### Maneuvers known cap
 
 - **Key:** `system.superiority.known.max`
-- **Use for:** overriding the maximum maneuvers known where supported
 
-**Superiority level**
+### Superiority DC bonuses
 
-- **Key:** `system.superiority.level`
-- **Use for:** advanced cases only
-- **Notes:** often tied to actor prep and class progression; avoid changing this unless you understand the full pipeline
+- `system.bonuses.superiority.dc.all`
+- `system.bonuses.superiority.dc.mental`
+- `system.bonuses.superiority.dc.physical`
+- `system.bonuses.superiority.dc.general`
 
-**Superiority DC bonuses**
+## Force and Tech points
 
-- **All:** `system.bonuses.superiority.dc.all`
-- **Mental:** `system.bonuses.superiority.dc.mental`
-- **Physical:** `system.bonuses.superiority.dc.physical`
-- **General:** `system.bonuses.superiority.dc.general`
+### Force points
 
-**Superiority warnings:**
+- current: `system.powercasting.force.points.value`
+- max: `system.powercasting.force.points.max`
+- temp: `system.powercasting.force.points.temp`
+- temp max: `system.powercasting.force.points.tempmax`
+- level bonus: `system.powercasting.force.points.bonuses.level`
+- overall bonus: `system.powercasting.force.points.bonuses.overall`
 
-- `system.superiority.dice.max` may be filled from progression when no explicit value exists
-- derived display values should not be targeted unless they are known override points
-- always test superiority changes on a copy of the actor first
+### Tech points
 
-## Force and Tech Points
-
-**Force** and **Tech** point paths mirror each other.
-
-### Force Points
-
-**Current Force points**
-
-- **Key:** `system.powercasting.force.points.value`
-
-**Maximum Force points**
-
-- **Key:** `system.powercasting.force.points.max`
-- **Use for:** effects that increase the maximum pool
-
-**Temporary Force points**
-
-- **Key:** `system.powercasting.force.points.temp`
-
-**Temporary Force max adjustment**
-
-- **Key:** `system.powercasting.force.points.tempmax`
-
-**Per-level Force point bonus**
-
-- **Key:** `system.powercasting.force.points.bonuses.level`
-
-**Overall Force point bonus**
-
-- **Key:** `system.powercasting.force.points.bonuses.overall`
-
-### Tech Points
-
-Use the same path structure as Force points, but replace `force` with `tech`.
-
-**Examples:**
+Use the same structure as Force points, replacing `force` with `tech`:
 
 - `system.powercasting.tech.points.value`
 - `system.powercasting.tech.points.max`
@@ -159,92 +113,171 @@ Use the same path structure as Force points, but replace `force` with `tech`.
 - `system.powercasting.tech.points.bonuses.level`
 - `system.powercasting.tech.points.bonuses.overall`
 
-**Force / Tech warnings:**
+## Power attack bonus keys
 
-- point totals are recalculated during actor preparation
-- max values may interact with class progression and override fields
-- test after level changes, rests, and actor updates
+The current power bonus support includes actor-side bonus fields for power attack rolls.
+
+### Cast-type bonus keys
+
+- `system.bonuses.force.attack`
+- `system.bonuses.tech.attack`
+
+### Legacy or mode-specific attack bonus keys still used by the runtime
+
+- `system.bonuses.mpak.attack`
+- `system.bonuses.rpak.attack`
+
+### What these are for
+
+Use these when you want an effect to improve:
+
+- Force power attack rolls
+- Tech power attack rolls
+- or specific melee/ranged power-attack cases
+
+## Power save DC bonus keys
+
+The current power bonus support also includes save DC bonus families.
+
+### Broad cast-type DC keys
+
+- `system.bonuses.force.dc`
+- `system.bonuses.tech.dc`
+
+### Ability-specific DC keys
+
+These apply by casting ability:
+
+- `system.bonuses.force.str.dc`
+- `system.bonuses.force.dex.dc`
+- `system.bonuses.force.con.dc`
+- `system.bonuses.force.int.dc`
+- `system.bonuses.force.wis.dc`
+- `system.bonuses.force.cha.dc`
+
+and the matching tech versions:
+
+- `system.bonuses.tech.str.dc`
+- `system.bonuses.tech.dex.dc`
+- `system.bonuses.tech.con.dc`
+- `system.bonuses.tech.int.dc`
+- `system.bonuses.tech.wis.dc`
+- `system.bonuses.tech.cha.dc`
+
+### Save-target ability DC keys
+
+These apply based on the **target’s saving throw ability** rather than the caster’s ability:
+
+- `system.bonuses.force.save.str.dc`
+- `system.bonuses.force.save.dex.dc`
+- `system.bonuses.force.save.con.dc`
+- `system.bonuses.force.save.int.dc`
+- `system.bonuses.force.save.wis.dc`
+- `system.bonuses.force.save.cha.dc`
+
+and the matching tech versions:
+
+- `system.bonuses.tech.save.str.dc`
+- `system.bonuses.tech.save.dex.dc`
+- `system.bonuses.tech.save.con.dc`
+- `system.bonuses.tech.save.int.dc`
+- `system.bonuses.tech.save.wis.dc`
+- `system.bonuses.tech.save.cha.dc`
+
+### Practical use
+
+These are especially helpful for:
+
+- class features that grant general power DC bonuses
+- feats that improve only Force or only Tech powers
+- powers that should get extra pressure against a specific target save ability
+
+## Powercasting override flags
+
+The current powercasting configuration workflow also exposes actor flag paths that can be targeted by advanced content when appropriate.
+
+### Force-school override flags
+
+- `flags.sw5e.powercastingOverrides.force.lgt.ability`
+- `flags.sw5e.powercastingOverrides.force.lgt.pointsAbility`
+- `flags.sw5e.powercastingOverrides.force.drk.ability`
+- `flags.sw5e.powercastingOverrides.force.drk.pointsAbility`
+
+### Universal Force override flags
+
+- `flags.sw5e.powercastingOverrides.force.uni.mode`
+- `flags.sw5e.powercastingOverrides.force.uni.ability`
+- `flags.sw5e.powercastingOverrides.force.uni.pointsAbility`
+
+### Related actor fields you may also see
+
+- `system.powercasting.force.schools.lgt.attr`
+- `system.powercasting.force.schools.drk.attr`
+- `system.powercasting.force.schools.uni.attr`
+
+### When to use caution
+
+These override paths are powerful. They are best used when you deliberately want to change how an actor’s powercasting ability model works, not just to add a simple bonus.
 
 ## Common actor keys
 
-These are a few generic actor-side fields often useful in Active Effects.
+A few generic actor-side fields are still useful in SW5E-oriented effects:
 
-**Maximum HP**
-
-- **Key:** `system.attributes.hp.max`
-
-**Temporary HP**
-
-- **Key:** `system.attributes.hp.temp`
-
-**Armor Class value**
-
-- **Key:** `system.attributes.ac.value`
-- **Notes:** can be version-sensitive in dnd5e
-
-**Strength score**
-
-- **Key:** `system.abilities.str.value`
-- **Notes:** this is the **score**, not the modifier
-
-**Strength-related bonus field**
-
-- **Key:** `system.bonuses.abilities.str`
-- **Notes:** confirm availability in your dnd5e version
-
-**Athletics field**
-
-- **Key:** `system.skills.ath.value`
-- **Notes:** confirm exact behavior in your shipped schema
+- max HP: `system.attributes.hp.max`
+- temp HP: `system.attributes.hp.temp`
+- AC value: `system.attributes.ac.value`
+- Strength score: `system.abilities.str.value`
 
 ## Quick examples
 
-**+2 maximum superiority dice**
+### +2 maximum superiority dice
 
 - **Key:** `system.superiority.dice.max`
 - **Mode:** `Add`
 - **Value:** `2`
 
-**+4 maximum Force points**
+### +4 maximum Force points
 
 - **Key:** `system.powercasting.force.points.max`
 - **Mode:** `Add`
 - **Value:** `4`
 
-**Set superiority die to d10**
+### Set superiority die to d10
 
 - **Key:** `system.superiority.die`
 - **Mode:** `Override`
 - **Value:** `10`
 
-**+1 current Tech point**
+### +1 current Tech point
 
 - **Key:** `system.powercasting.tech.points.value`
 - **Mode:** `Add`
 - **Value:** `1`
 
+### +1 Force power save DC
+
+- **Key:** `system.bonuses.force.dc`
+- **Mode:** `Add`
+- **Value:** `1`
+
+### +1 against Dexterity save targets for Tech powers
+
+- **Key:** `system.bonuses.tech.save.dex.dc`
+- **Mode:** `Add`
+- **Value:** `1`
+
 ## Best practices
 
-- Prefer documented, actor-persisted fields over guessed or purely derived values
-- Use **Add** for flat bonuses and **Override** for fixed-value replacement
-- Test on a copy of the actor before using the effect in a live game
-- Re-check behavior after rests, leveling, migration-heavy updates, or class changes
-- If the effect seems item-specific rather than actor-specific, confirm whether the change belongs on the item instead
-
-## Upstream reference
-
-- [DnD5e system documentation](https://github.com/foundryvtt/dnd5e)
-
-Use the dnd5e docs for:
-
-- schema verification
-- Active Effect behavior
-- migration notes
-- version-specific path changes
+- prefer documented, actor-persisted fields over guessed or purely derived values
+- use `Add` for flat bonuses and `Override` for fixed-value replacement
+- test on a copy of the actor before using the effect in a live game
+- re-check behavior after rests, leveling, migration-heavy updates, or class changes
+- if the effect seems item-specific rather than actor-specific, confirm whether the change belongs on the item instead
 
 ## Related pages
 
 - [[Homebrew and Content Authoring]]
+- [[Powercasting Configuration and Overrides]]
 - [[Developer Guide]]
 - [[Developer Reference]]
 - [[Testing & Contribution]]
@@ -256,5 +289,6 @@ If you only need the short version:
 
 - use **persisted actor fields**
 - be careful with **derived** values
-- **superiority**, **Force points**, and **Tech points** are the most important SW5E-specific effect targets here
-- always test effect behavior in the exact dnd5e version you ship with
+- **superiority**, **Force points**, and **Tech points** remain important SW5E-specific effect targets
+- 1.3.8 also adds important **power attack**, **power DC**, and **powercasting override** paths
+- always test effect behavior in the exact DND5e version you ship with
