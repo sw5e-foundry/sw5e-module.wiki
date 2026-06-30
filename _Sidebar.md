@@ -34,11 +34,16 @@
 
 ## Support
 [[Troubleshooting]]
+
 [[FAQ]]
+
 [[Compatibility & Limitations]]
 
 ## Development
 [[Developer Guide]]
+
 [[Developer Reference]]
+
 [[Local Setup and Workflow]]
+
 [[Testing & Contribution]]
