@@ -49,9 +49,7 @@ This is the darker SW5E presentation layer for supported sheets and dialogs.
 
 ### Underworld Alloy
 
-This is a distinct SW5E visual style rather than a hidden automatic mode.
-
-If you choose Underworld Alloy, you are explicitly choosing that SW5E look. It is not meant to silently turn on because Foundry changed themes.
+This is a distinct SW5E visual style.
 
 ### Off
 
@@ -104,9 +102,6 @@ That is expected. The SW5E theme choice is manual.
 
 **“I want Foundry’s normal look back.”**  
 Set the SW5E theme mode to `Off`.
-
-**“What is Underworld Alloy?”**  
-It is an explicit SW5E theme option, not a background automation mode.
 
 **“Why does one dialog look more themed than another?”**  
 Because not every Foundry or DND5e surface is themed to the same degree.
