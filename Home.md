@@ -1,18 +1,18 @@
 # SW5e Module Wiki
 
-Greetings. I am **F-D20**, Foundry documentation and tabletop operations droid. I am fluent in several million forms of rules confusion, sheet configuration, and release-note interpretation, and I have been assigned to assist you with the **SW5e Module for FoundryVTT**.
+Greetings. I am F-D20, Foundry documentation and tabletop operations droid. I am fluent in several million forms of rules confusion, sheet configuration, and release-note interpretation, and I have been assigned to assist you with the SW5e Module for FoundryVTT.
 
-This wiki has been prepared to help you understand how to **use the SW5e Module**, what it adds to the **DND5e system**, and where to look when you require further guidance. Whether you are a GM preparing a campaign, a player learning your sheet, a homebrew author constructing custom content, or a developer contributing to the project, this wiki is intended to provide a clear and orderly starting point.
+This wiki has been prepared to help you understand how to use the SW5e Module, what it adds to the DND5e system, and where to look when you require further guidance. Whether you are a GM preparing a campaign, a player learning your sheet, a homebrew author constructing custom content, or a developer contributing to the project, this wiki is intended to provide a clear and orderly starting point.
 
 This documentation is written for a mixed audience. Some readers may already be comfortable with FoundryVTT, data models, and module workflows. Others may be opening a virtual tabletop for the first time. The goal is to meet both groups somewhere near the galactic center: clear enough for newer users to follow, but detailed enough that experienced users are not forced to skim past the information they actually came to find.
 
 ## What this wiki covers
 
-This wiki focuses on **SW5e Module behavior**.
+This wiki focuses on SW5e Module behavior.
 
 That means this documentation is mainly about:
 
-- how the module fits into a FoundryVTT game that uses the **DND5e system**
+- how the module fits into a FoundryVTT game that uses the DND5e system
 - what SW5e-specific features the module adds or changes
 - how to use the module’s supported sheets and workflows
 - how to approach starships, powers, weapon properties, body modifications, and other module-supported features
@@ -23,60 +23,71 @@ In short, if the question is about how this module helps FoundryVTT speak fluent
 
 ## What this wiki does not cover
 
-This wiki is **not** intended to be a full guide to FoundryVTT itself.
+This wiki is not intended to be a full guide to FoundryVTT itself.
 
-If you need help with **Foundry core functionality** such as scenes, tokens, permissions, journals, compendiums, user roles, or setup basics, these community resources will usually serve you better:
+If you need help with Foundry core functionality such as scenes, tokens, permissions, journals, compendiums, user roles, or setup basics, these community resources will usually serve you better:
 
-- **FoundryVTT Discord**
-- **Baileywiki**
-- **Encounter Library** on YouTube
+- FoundryVTT Discord
+- Baileywiki
+- Encounter Library on YouTube
 
 Those are stronger resources for general Foundry learning. This wiki stays focused on the SW5e Module so it remains easier to navigate, easier to maintain, and less likely to resemble an overstuffed cargo hold.
 
 ## Before you begin
 
-Before following any guide in this wiki, check the project **README** and **Release Notes** for the most current compatibility information.
+Before following any guide in this wiki, check the project README and Release Notes for the most current compatibility information.
 
 The current project direction targets:
 
-- **FoundryVTT v13.x**
-- **DND5e system v5.2.5**
+- FoundryVTT v13.x
+- DND5e system v5.2.5
 
-If something in the wiki does not match what you are seeing in your world, the first thing to check is whether your **Foundry version**, **DND5e system version**, and **module release version** match the current supported release. Many mysterious malfunctions begin with a version mismatch. I have been informed this is less dramatic than a hyperdrive failure, but often just as disruptive.
+If something in the wiki does not match what you are seeing in your world, the first thing to check is whether your Foundry version, DND5e system version, and module release version match the current supported release. Many mysterious malfunctions begin with a version mismatch. I have been informed this is less dramatic than a hyperdrive failure, but often just as disruptive.
+
+## What changed in 1.3.9
+
+Version 1.3.9 builds on the 1.3.8 starship and theme foundation with several user-facing additions and polish passes. If you are updating from 1.3.8, these are the topics you are most likely looking for first:
+
+- Starship Sheet Guide for space-station variant rules, crew-role grouping on Core, the starship AC badge, and sidebar Damage Reduction
+- Starship Combat, Conditions, and System Damage for flat Damage Reduction (SotG) and how it interacts with attacks
+- Powercasting Configuration and Overrides for tech casting ability overrides alongside Force Light/Dark/Universal
+- Maneuvers & Superiority for Edit-mode Superiority cogs and legacy superiority migration cleanup
+- Themes and Appearance for Advancement Manager theming, parchment assets in the release package, and Underworld polish
+- Sheets & Features for Special Traits localization, superiority sheet controls, and related actor-sheet fixes
 
 ## What changed in 1.3.8
 
-Version **1.3.8** is a major user-facing release. If you are returning to the module after using an older build, these are the topics you are most likely looking for first:
+Version 1.3.8 remains a major user-facing release. If you are returning to the module after using an older build, these are still the topics you are most likely looking for:
 
-- [[Starship Sheet Guide]] for the current **Core | Inventory | Features | Effects | Description** starship workflow
-- [[Starship Combat, Conditions, and System Damage]] for **System Damage**, **Destruction Saves**, and starship status behavior
-- [[Blaster Reload and Ammo Use]] for the supported blaster **Reload** workflow, private Reload cards, and magazine-style ammo use
-- [[Themes and Appearance]] for **SW5E Light**, **SW5E Dark**, **Underworld Alloy**, and `Off`
-- [[Sheets &amp; Features]] for actor-sheet changes such as powercasting configuration, body-mod systems, and gameplay-facing controls
+- Starship Sheet Guide for the current Core | Inventory | Features | Effects | Description starship workflow
+- Starship Combat, Conditions, and System Damage for System Damage, Destruction Saves, and starship status behavior
+- Blaster Reload and Ammo Use for the supported blaster Reload workflow, private Reload cards, and magazine-style ammo use
+- Themes and Appearance for SW5E Light, SW5E Dark, Underworld Alloy, and `Off`
+- Sheets & Features for actor-sheet changes such as powercasting configuration, body-mod systems, and gameplay-facing controls
 
 ## Popular questions
 
 If you are here because something changed and you want the shortest route to the answer, begin with one of these:
 
-- **How do I reload a blaster?** → [[Blaster Reload and Ammo Use]]
-- **Why did I get a private Reload card in chat?** → [[Blaster Reload and Ammo Use]]
-- **Where did the Crew tab go on starships?** → [[Starship Sheet Guide]]
-- **How do System Damage and Destruction Saves work?** → [[Starship Combat, Conditions, and System Damage]]
-- **How do I change the SW5E theme?** → [[Themes and Appearance]]
-- **How do I configure powercasting abilities on a character?** → [[Powercasting Configuration and Overrides]]
+- How do I reload a blaster? → Blaster Reload and Ammo Use
+- Why did I get a private Reload card in chat? → Blaster Reload and Ammo Use
+- Where did the Crew tab go on starships? → Starship Sheet Guide
+- How do System Damage and Destruction Saves work? → Starship Combat, Conditions, and System Damage
+- Where is starship Damage Reduction? → Starship Sheet Guide and Starship Combat, Conditions, and System Damage
+- How do space stations work? → Starship Sheet Guide
+- How do I change the SW5E theme? → Themes and Appearance
+- How do I configure Force or Tech powercasting abilities? → Powercasting Configuration and Overrides
+- Where are the Superiority Dice settings? → Maneuvers & Superiority
 
 ## Start here
 
 If you are new to the module, these pages are the best place to begin:
 
-- [[Getting Started]]  
-  Learn what the module is, what you need before installing it, and what to expect after enabling it.
+Getting Started Learn what the module is, what you need before installing it, and what to expect after enabling it.
 
-- [[Feature Overview]]  
-  Get a guided tour of the module’s major features before diving into the details.
+Feature Overview Get a guided tour of the module’s major features before diving into the details.
 
-- [[Sheets &amp; Features]]  
-  Learn how the module supports SW5e concepts on actor and item sheets.
+Sheets & Features Learn how the module supports SW5e concepts on actor and item sheets.
 
 ## Guides by audience
 
@@ -84,14 +95,14 @@ If you are new to the module, these pages are the best place to begin:
 
 If you are running a game, these pages will be the most useful:
 
-- [[Getting Started]]
-- [[Feature Overview]]
-- [[Sheets &amp; Features]]
-- [[Starship Sheet Guide]]
-- [[Blaster Reload and Ammo Use]]
-- [[Themes and Appearance]]
-- [[Troubleshooting]]
-- [[Compatibility &amp; Limitations]]
+- Getting Started
+- Feature Overview
+- Sheets & Features
+- Starship Sheet Guide
+- Starship Combat, Conditions, and System Damage
+- Blaster Reload and Ammo Use
+- Compatibility & Limitations
+- Troubleshooting
 
 These should help you prepare the table, brief your crew, and avoid unnecessary negotiations with the rules engine.
 
@@ -99,11 +110,11 @@ These should help you prepare the table, brief your crew, and avoid unnecessary 
 
 If you are mainly using the module during play, start here:
 
-- [[Sheets &amp; Features]]
-- [[Blaster Reload and Ammo Use]]
-- [[Themes and Appearance]]
-- [[Weapon Properties Support]]
-- [[FAQ]]
+- Sheets & Features
+- Blaster Reload and Ammo Use
+- Themes and Appearance
+- Weapon Properties Support
+- FAQ
 
 These pages focus on what you are most likely to touch during a session: sheets, weapons, powers, appearances, and the occasional “why did that happen?” moment.
 
@@ -111,11 +122,11 @@ These pages focus on what you are most likely to touch during a session: sheets,
 
 If you want to create or adapt custom SW5e content:
 
-- [[Homebrew and Content Authoring]]
-- [[Weapon Properties Support]]
-- [[Powercasting Configuration and Overrides]]
-- [[Active Effect Keys]]
-- [[Compatibility &amp; Limitations]]
+- Homebrew and Content Authoring
+- Weapon Properties Support
+- Powercasting Configuration and Overrides
+- Active Effect Keys
+- Compatibility & Limitations
 
 These pages are for builders, tinkerers, and those brave beings who look at a perfectly functional item sheet and think, “Yes, but what if I added a custom rule?”
 
@@ -123,10 +134,10 @@ These pages are for builders, tinkerers, and those brave beings who look at a pe
 
 If you want to understand the project structure or help improve the module:
 
-- [[Developer Guide]]
-- [[Developer Reference]]
-- [[Local Setup and Workflow]]
-- [[Testing &amp; Contribution]]
+- Developer Guide
+- Developer Reference
+- Local Setup and Workflow
+- Testing & Contribution
 
 These pages are intended for contributors, maintainers, and anyone prepared to enter the maintenance corridors with a hydrospanner and a calm disposition.
 
@@ -134,54 +145,54 @@ These pages are intended for contributors, maintainers, and anyone prepared to e
 
 ### Start Here
 
-- [[Home]]
-- [[Getting Started]]
-- [[Feature Overview]]
+- Home
+- Getting Started
+- Feature Overview
 
 ### Using the Module
 
-- [[Sheets &amp; Features]]
-- [[Starship Sheet Guide]]
-- [[Starship Combat, Conditions, and System Damage]]
-- [[Blaster Reload and Ammo Use]]
-- [[Themes and Appearance]]
-- [[Weapon Properties Support]]
-- [[Powercasting Configuration and Overrides]]
-- [[Cybernetic Augmentations]]
-- [[Droid Customizations]]
-- [[Maneuvers &amp; Superiority]]
-- [[Homebrew and Content Authoring]]
+- Sheets & Features
+- Starship Sheet Guide
+- Starship Combat, Conditions, and System Damage
+- Blaster Reload and Ammo Use
+- Themes and Appearance
+- Weapon Properties Support
+- Powercasting Configuration and Overrides
+- Cybernetic Augmentations
+- Droid Customizations
+- Maneuvers & Superiority
+- Homebrew and Content Authoring
 
 ### Support
 
-- [[Troubleshooting]]
-- [[FAQ]]
-- [[Compatibility &amp; Limitations]]
+- Troubleshooting
+- FAQ
+- Compatibility & Limitations
 
 ### Development
 
-- [[Developer Guide]]
-- [[Developer Reference]]
-- [[Local Setup and Workflow]]
-- [[Testing &amp; Contribution]]
-- [[Active Effect Keys]]
+- Developer Guide
+- Developer Reference
+- Local Setup and Workflow
+- Testing & Contribution
+- Active Effect Keys
 
 ## A good way to use this wiki
 
 If you are not sure where to begin, this simple path works for most GMs:
 
-1. Read [[Getting Started]]
-2. Skim [[Feature Overview]]
-3. Use [[Sheets &amp; Features]] as your first practical guide
-4. Move to [[Starship Sheet Guide]] if your game uses starships
-5. Use [[Blaster Reload and Ammo Use]] if your table uses reloadable blasters
-6. Use [[Troubleshooting]] when something does not behave the way you expect
+1. Read Getting Started
+2. Skim Feature Overview
+3. Use Sheets & Features as your first practical guide
+4. Move to Starship Sheet Guide if your game uses starships
+5. Use Blaster Reload and Ammo Use if your table uses reloadable blasters
+6. Use Troubleshooting when something does not behave the way you expect
 
 You do not need to read the entire wiki from front to back. Most pages are written so you can jump in where you need help. Even the most diligent protocol droid would not recommend memorizing the whole archive before your first session.
 
 ## A note on expectations
 
-The SW5e Module builds on the **DND5e system** rather than being a system itself. Because of that, some behavior you see will come from:
+The SW5e Module builds on the DND5e system rather than being a system itself. Because of that, some behavior you see will come from:
 
 - the module
 - the DND5e system
@@ -196,9 +207,9 @@ A proper astromech knows which system it is repairing. This wiki attempts to do 
 If you are having trouble, try these in order:
 
 1. Check the relevant page in this wiki
-2. Review [[Troubleshooting]]
-3. Check the project **README** or **Release Notes**
-4. If the issue is really about FoundryVTT core behavior, use the [Foundry VTT Discord](https://discord.com/invite/foundryvtt), [Baileywiki’s Foundry VTT playlist](https://www.youtube.com/playlist?list=PLbNUuLLqMgaCrSHbwPMdr-FB42NTvTbPi), or [Encounter Library’s Foundry VTT Basics playlist](https://www.youtube.com/playlist?list=PLGgCMB0gYnLFWxyrCkUYwHY4vvA_yME7m).
+2. Review Troubleshooting
+3. Check the project README or Release Notes
+4. If the issue is really about FoundryVTT core behavior, use the Foundry VTT Discord, Baileywiki’s Foundry VTT playlist, or Encounter Library’s Foundry VTT Basics playlist.
 
 This order will usually get you to the answer fastest and help separate SW5e Module issues from Foundry or DND5e system behavior.
 
@@ -207,3 +218,15 @@ This order will usually get you to the answer fastest and help separate SW5e Mod
 If you are here to run Star Wars 5e in Foundry, you are in the right place.
 
 Use this wiki as a guide, not a wall of rules. Start with the pages that match what you are trying to do, and return to the rest when you need it. With a bit of preparation, a reliable crew, and only a modest number of unexpected system warnings, you should be ready for the table.
+
+---
+
+SW5e Module Wiki Start here: Home · Getting Started · Feature Overview · Sheets & Features
+
+Popular topics: Blaster Reload and Ammo Use · Themes and Appearance · Starship Sheet Guide · Powercasting Configuration and Overrides
+
+Need help? Troubleshooting · FAQ · Compatibility & Limitations
+
+Working on the module? Developer Guide · Developer Reference · Local Setup and Workflow · Testing & Contribution
+
+For general FoundryVTT help, please use the Foundry VTT Discord, Baileywiki’s Foundry VTT playlist, or Encounter Library’s Foundry VTT Basics playlist.
