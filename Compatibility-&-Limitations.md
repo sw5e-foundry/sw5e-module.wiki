@@ -1,8 +1,8 @@
 # Compatibility & Limitations
 
-This page explains how to think about **compatibility**, **version expectations**, and **practical limitations** when using the **SW5e Module for FoundryVTT**.
+This page explains how to think about compatibility, version expectations, and practical limitations when using the SW5e Module for FoundryVTT.
 
-The goal of this page is not to scare you away from updates or make the module sound fragile. It is here to help you set realistic expectations. The SW5e Module is actively developed, and that means compatibility can change over time. It also means some behavior comes from the module itself, while other behavior comes from the **DND5e system** or from **FoundryVTT core**.
+The goal of this page is not to scare you away from updates or make the module sound fragile. It is here to help you set realistic expectations. The SW5e Module is actively developed, and that means compatibility can change over time. It also means some behavior comes from the module itself, while other behavior comes from the DND5e system or from FoundryVTT core.
 
 ## What this page covers
 
@@ -17,28 +17,28 @@ This page will help you understand:
 
 ## The most important rule
 
-Always treat the project **README** and **Release Notes** as the source of truth for current compatibility.
+Always treat the project README and Release Notes as the source of truth for current compatibility.
 
-If this wiki and your world do not appear to match, do **not** assume the wiki is wrong or that your world is broken. Check your versions first.
+If this wiki and your world do not appear to match, do not assume the wiki is wrong or that your world is broken. Check your versions first.
 
 ## Current target runtime
 
-For the current 1.3.8-era workflow, the project targets:
+For the current 1.3.9-era workflow, the project targets:
 
-- **FoundryVTT v13.x**
-- **DND5e system v5.2.5**
+- FoundryVTT v13.x
+- DND5e system v5.2.5
 
 This page explains how to think about that target. The README and release notes remain the final authority.
 
 ## Why compatibility matters so much
 
-The SW5e Module is not a standalone game platform. It sits on top of the **DND5e system** inside **FoundryVTT**, so compatibility is always layered.
+The SW5e Module is not a standalone game platform. It sits on top of the DND5e system inside FoundryVTT, so compatibility is always layered.
 
 That means a working setup depends on at least these parts lining up:
 
-- your **FoundryVTT version**
-- your **DND5e system version**
-- your **SW5e Module version**
+- your FoundryVTT version
+- your DND5e system version
+- your SW5e Module version
 - sometimes additional expectations such as dependency versions or migration state
 
 ## Stable releases vs prerelease builds
@@ -47,8 +47,8 @@ Not every user should treat every build the same way.
 
 A practical rule is:
 
-- if you want the most predictable experience, use the latest **stable public release**
-- if you want newer features or want to help test active changes, you may choose a **prerelease**
+- if you want the most predictable experience, use the latest stable public release
+- if you want newer features or want to help test active changes, you may choose a prerelease
 - if you use a prerelease, expect documentation and behavior to move more often
 
 ## What behavior belongs to the module, and what does not
@@ -57,9 +57,9 @@ One of the easiest ways to get confused is to treat every behavior you see as if
 
 In reality, your experience may come from one of three places:
 
-- **FoundryVTT core**
-- the **DND5e system**
-- the **SW5e Module**
+- FoundryVTT core
+- the DND5e system
+- the SW5e Module
 
 The SW5e Module is responsible for Star Wars 5e-oriented adaptation and support, such as SW5e terminology, powercasting support, maneuver support, property support, starship workflows, theme overrides, and SW5e-specific content structure.
 
@@ -67,12 +67,12 @@ But general questions about scenes, tokens, permissions, ordinary actor manageme
 
 ## Theme compatibility note
 
-The SW5E theme choice is **manual**.
+The SW5E theme choice is manual.
 
 That means:
 
-- the SW5E theme does **not** follow Foundry’s own `Interface` or `Applications` theme automatically
-- if you want SW5E styling, choose **SW5E Light**, **SW5E Dark**, or **Underworld Alloy**
+- the SW5E theme does not follow Foundry’s own `Interface` or `Applications` theme automatically
+- if you want SW5E styling, choose SW5E Light, SW5E Dark, or Underworld Alloy
 - if you want stock Foundry and DND5e styling, choose `Off`
 
 This is not a compatibility failure. It is the intended behavior.
@@ -92,20 +92,37 @@ This matters especially for workflows such as:
 - weapon activities
 - reloadable blasters
 - starship setup
+- flat Damage Reduction and starship AC calculation data
 - newer effect-key or item-data expectations
 
 If a fresh compendium example works and your older copied version does not, a refresh or re-import may be the right next step.
 
 ## Runtime-driven behavior vs content-driven behavior
 
-Some important SW5E workflows happen at **runtime** on existing actors and items. Others depend on the underlying content setup.
+Some important SW5E workflows happen at runtime on existing actors and items. Others depend on the underlying content setup.
 
 A useful rule of thumb is:
 
-- starship sheet routing, starship conditions, System Damage, Destruction Saves, token status sync, and theme surfaces are mainly **runtime-driven**
-- item activity setup, copied world documents, and compendium-backed examples are often more **content-driven**
+- starship sheet routing, starship conditions, System Damage, Destruction Saves, token status sync, space-station variant rules, flat DR automation, and theme surfaces are mainly runtime-driven
+- item activity setup, copied world documents, Drake’s Shipyard AC-calc or armor DR source updates, and compendium-backed examples are often more content-driven
 
 That means a code update can improve some existing documents immediately, while other changes may only be visible when the underlying item or actor data is current.
+
+## Migration notes for 1.3.9
+
+1.3.9 includes migration work that can matter for older worlds.
+
+At a high level:
+
+- `0.39` remaps legacy droid class effect image paths
+- `0.40` clears stale powercasting `known.max` overrides written as `0` when there is no active powercasting progression
+- `0.41` continues blaster migration cleanup and starship tier sync behavior
+
+Practical advice:
+
+- open the world after updating so migration can run
+- if one older actor looks wrong and a fresh example looks right, migration or content age is often part of the story
+- flat DR and space-station behavior can apply at runtime, but packed Drake’s Shipyard source updates still need a normal rebuild/import path to appear in packed data
 
 ## Compatibility is not only about “does it load?”
 
@@ -116,7 +133,7 @@ For example, the world can open while one or more of these still need attention:
 - powercasting UI or point behavior
 - item property or activity behavior
 - theme surfaces or dialog styling
-- starship routing, conditions, or status sync
+- starship routing, conditions, status sync, Damage Reduction, or station variant setup
 - older copied content that no longer matches current compendium expectations
 
 That means “the world opens” is not the same as “everything is fully working as intended.”
@@ -127,10 +144,10 @@ No module like this can promise that every part of Star Wars 5e will always be f
 
 A realistic expectation is that support may fall into a few categories:
 
-- **strong structured support**, where the module clearly supports a workflow
-- **partial support**, where the module helps with display, organization, or data structure but not every rule interaction
-- **version-sensitive support**, where behavior changes as the project evolves
-- **legacy-sensitive support**, where older content may need migration or manual review
+- strong structured support, where the module clearly supports a workflow
+- partial support, where the module helps with display, organization, or data structure but not every rule interaction
+- version-sensitive support, where behavior changes as the project evolves
+- legacy-sensitive support, where older content may need migration or manual review
 
 ## Limitation: not every rules concept is equally automated
 
@@ -148,18 +165,20 @@ Support in the module can mean different things in different contexts, including
 
 Weapon properties are a good example of this. Some properties are mostly about display and data quality. Some have real behavior support. Some depend on the activity or item being set up the expected way.
 
+Flat Damage Reduction is another example. The module can automate attack-damage reduction when the world setting is enabled, but tables can also turn that automation off and handle DR differently if they prefer.
+
 ## Limitation: major feature areas can still evolve
 
 Some feature areas are especially active and may continue to change more than others.
 
 That is especially true for areas like:
 
-- **starships**
-- **powercasting and point handling**
-- **migration and legacy content support**
-- **compatibility with newer DND5e versions**
+- starships
+- powercasting and point handling
+- migration and legacy content support
+- compatibility with newer DND5e versions
 
-That does **not** mean those systems are unreliable. It just means users should expect those areas to evolve more visibly than a static, unmaintained project would.
+That does not mean those systems are unreliable. It just means users should expect those areas to evolve more visibly than a static, unmaintained project would.
 
 ## Limitation: local content can outgrow simple documentation
 
@@ -220,23 +239,30 @@ If the answer to several of those is “yes,” compatibility or migration is pr
 
 Depending on what you need, these pages may help next:
 
-- [[Getting Started]]
-- [[Troubleshooting]]
-- [[FAQ]]
-- [[Sheets & Features]]
-- [[Blaster Reload and Ammo Use]]
-- [[Themes and Appearance]]
-- [[Starship Sheet Guide]]
-- [[Weapon Properties Support]]
-- [[Homebrew and Content Authoring]]
-- [[Developer Guide]]
+- Troubleshooting
+- Starship Sheet Guide
+- Blaster Reload and Ammo Use
+- Powercasting Configuration and Overrides
+- Themes and Appearance
 
 ## Practical summary
 
 If you want the shortest useful summary of this page, it is this:
 
-- the SW5e Module is an **SW5E implementation for DND5e**, so compatibility is always layered across Foundry, DND5e, and the module itself
-- the **README** and **Release Notes** are the best place to verify current supported versions
+- the SW5e Module is an SW5E implementation for DND5e, so compatibility is always layered across Foundry, DND5e, and the module itself
+- the README and Release Notes are the best place to verify current supported versions
 - older content may behave differently because the project has real migration and normalization history across powers, items, references, images, and starships
 - “supported” does not always mean “fully automated in every situation”; some support is structural, some is behavioral, and some is version-sensitive
 - if your campaign depends on stability, read the notes, back up first, and test before updating live
+
+---
+
+SW5e Module Wiki Start here: Home · Getting Started · Feature Overview · Sheets & Features
+
+Popular topics: Blaster Reload and Ammo Use · Themes and Appearance · Starship Sheet Guide · Powercasting Configuration and Overrides
+
+Need help? Troubleshooting · FAQ · Compatibility & Limitations
+
+Working on the module? Developer Guide · Developer Reference · Local Setup and Workflow · Testing & Contribution
+
+For general FoundryVTT help, please use the Foundry VTT Discord, Baileywiki’s Foundry VTT playlist, or Encounter Library’s Foundry VTT Basics playlist.
