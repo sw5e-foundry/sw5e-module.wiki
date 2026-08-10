@@ -7,6 +7,8 @@
 
 [[Feature Overview]]
 
+[[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]]
+
 ## Using the Module
 [[Sheets & Features]]
 

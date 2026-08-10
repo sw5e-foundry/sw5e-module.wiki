@@ -44,10 +44,13 @@ The current project direction targets:
 
 If something in the wiki does not match what you are seeing in your world, the first thing to check is whether your Foundry version, DND5e system version, and module release version match the current supported release. Many mysterious malfunctions begin with a version mismatch. I have been informed this is less dramatic than a hyperdrive failure, but often just as disruptive.
 
+Beta testers exercising the **1.4.0 feature set** on a prerelease / current `v.next` beta artifact should follow [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]] (canonical repo copy: `docs/beta-test-1.4.0.md` on `v.next`).
+
 ## What changed in the 1.4.0 feature set
 
 On the current development version and for the upcoming 1.4.0 release, these are the topics you are most likely looking for first:
 
+- [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]] for the active prerelease checklist
 - [[Starship Sheet Guide]] for crew roster PC/NPC groups, responsible-crew / firing-crew proficiency, Active Crew removal, Recover Power / Ship’s Stores dialogs, Hull and Shield token bars, Max Fires/Round, and Role movement Active Effects
 - [[Starship Combat, Conditions, and System Damage]] for Hull/Shield token resources, Role movement + Slowed/Power Routing behavior, and Damage Reduction presentation
 - [[Powercasting Configuration and Overrides]] for Force/Tech point discounts, Powers Known counting, and NPC power pool behavior
@@ -94,6 +97,7 @@ If you are here because something changed and you want the shortest route to the
 - How do I configure Force or Tech powercasting abilities or point discounts? → [[Powercasting Configuration and Overrides]]
 - Where are the Superiority Dice settings? → [[Maneuvers & Superiority]]
 - Where are all the attribute / Active Effect keys? → [[Attribute and Active Effect Keys|Active Effect Keys]]
+- Where is the current beta test checklist? → [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]]
 
 ## Start here
 
