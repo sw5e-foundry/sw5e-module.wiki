@@ -7,12 +7,14 @@
 > You will feel that most clearly in:
 > 
 > - character and NPC sheet use
-> - powers and point-based resources
+> - powers and point-based resources, including Force/Tech discounts in the 1.4.0 feature set
 > - Force and Tech powercasting configuration
+> - credits-only Galactic Credits wallets
 > - blaster reload and activity-based ammo use
 > - body modification systems
 > - maneuvers and superiority-style play
 > - item behavior and SW5E-facing equipment support
+> - stock Foundry chrome with retained SW5E branding (selectable themes removed)
 > 
 > Once you understand those areas, the rest of the module becomes much easier to learn.
 
@@ -139,18 +141,11 @@ If you copied a weapon into your world a long time ago and it does not behave li
 
 ## Themes and appearance
 
-The SW5E theme choice is manual.
+In the 1.4.0 feature set, selectable SW5E theme modes are removed. Application chrome follows stock Foundry / DND5e presentation. Core SW5E branding remains (Pause, lightsaber headers, logos). See [[Themes and Appearance]].
 
-The available modes are:
+## Credits-only currency
 
-- SW5E Light
-- SW5E Dark
-- Underworld Alloy
-- Off
-
-These themes affect supported SW5E sheet and dialog surfaces. They do not automatically follow Foundry’s `Interface` or `Applications` setting. If you want to change the SW5E appearance, change the module setting directly.
-
-It is also worth remembering that not every Foundry surface is themed equally. Some areas are heavily SW5E-styled, some stay close to stock DND5e, and some dialogs mostly receive readability and contrast fixes rather than a full visual redesign.
+Character and NPC wallets and price denomination UIs show **Galactic Credits** (`gc`) only. Orphan PHB coin amounts on older actors can be folded into `gc` by world migration on supported builds. See [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 ## Body modification systems
 
@@ -197,9 +192,11 @@ A lot of sheet-related confusion comes from a few very normal misunderstandings.
 
 “Why did my Attack, Rapid, or Burst use open a private Reload card?” Because the weapon was empty or did not have enough remaining shots for that activity cost. The use was stopped before consumption.
 
-“Why didn’t the SW5E theme change when I changed Foundry’s Light or Dark mode?” Because the SW5E theme choice is manual and separate from Foundry’s own application theme.
+“What happened to the SW5E theme setting?” Selectable SW5E themes are removed in the 1.4.0 feature set. Use Foundry’s own appearance settings and see [[Themes and Appearance]].
 
 “Where is the Tech casting override?” Use Configure Powercasting from the Powers tab Edit-mode cog. Tech is part of that dialog in 1.3.9.
+
+“Where do I set Force/Tech point discounts?” Use the Force / Tech Points configuration dialogs. Paths are documented on [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 “This actor is showing something I did not expect.” Check the actor type, attached items, and version compatibility first. A surprising result is often caused by setup or a release change rather than a random failure.
 
@@ -223,7 +220,8 @@ If the problem is specifically about weapon property behavior, go to Weapon Prop
 Use the next page based on what you need:
 
 - Blaster Reload and Ammo Use if your table uses reloadable blasters
-- Themes and Appearance if you want a clearer picture of the theme options
+- [[Themes and Appearance]] for branding after theme removal
+- [[Attribute and Active Effect Keys|Active Effect Keys]] for attribute path lookup
 - Powercasting Configuration and Overrides if you need Force or Tech casting overrides
 - Maneuvers & Superiority if you need Superiority Dice controls
 - Starship Sheet Guide if you are working with ship play or starship actors

@@ -34,7 +34,7 @@ This wiki helps you understand the SW5e side of that picture.
 
 Always treat the project **README** and **Release Notes** as the source of truth for supported versions.
 
-For the current 1.3.8-era workflow, the project targets:
+For the current development version and the upcoming 1.4.0 release, the project targets:
 
 - **FoundryVTT v13.x**
 - **DND5e system v5.2.5**
@@ -68,21 +68,16 @@ If this is your first time using the module, this order works well:
 
 1. Confirm your **Foundry**, **DND5e**, and **SW5e Module** versions.
 2. Enable the module in your world.
-3. Open the SW5E theme setting and pick a mode manually:
-   - **SW5E Light**
-   - **SW5E Dark**
-   - **Underworld Alloy**
-   - **Off**
-4. Open a character sheet and confirm the sheet loads cleanly.
-5. If your game uses powers, check that your test actor’s powercasting and point resources look correct.
+3. Confirm appearance: selectable SW5E theme modes are removed in the 1.4.0 feature set — use Foundry’s own Light/Dark settings for chrome, and see [[Themes and Appearance]] for retained branding.
+4. Open a character sheet and confirm the sheet loads cleanly. Confirm the wallet shows **Galactic Credits** only.
+5. If your game uses powers, check that your test actor’s powercasting and point resources look correct (and that Force/Tech point discounts appear on the Power Point dialogs when you need them).
 6. If your game uses starships, open a starship and learn the current **Core | Inventory | Features | Effects | Description** layout.
 7. If your game uses reloadable blasters, test a supported weapon so you understand the Reload control and the private Reload chat card workflow.
+8. Browse monster packs if needed — including **Scum and Villainy** (`snv-monsters`) and **Vesh's Galactic Holodex** (`veshs-galactic-holodex`) on builds that include the 1.4.0 feature set.
 
-## Theme note: manual selection
+## Appearance note
 
-The SW5E theme choice is **manual**.
-
-That means the module does **not** automatically follow Foundry’s `Interface` or `Applications` Light/Dark setting. If you want SW5E styling, choose the SW5E theme you want in the module setting. If you want stock Foundry and DND5e styling, choose `Off`.
+Selectable SW5E theme modes are **removed** in the 1.4.0 feature set. Application chrome follows stock Foundry / DND5e presentation. Pause branding, lightsaber headers, and logos remain. See [[Themes and Appearance]].
 
 ## What to expect after installation
 
@@ -91,12 +86,13 @@ After installation and activation, you should think of the SW5e Module as a laye
 Depending on the current release, that includes support for things like:
 
 - SW5e terminology and labels
-- powers, power points, and powercasting overrides
+- powers, power points, powercasting overrides, and Force/Tech point discounts
+- credits-only Galactic Credits wallets
 - weapon property support and reloadable blasters
 - sheet behavior adjusted for SW5e play
 - body modification systems such as cybernetics and droid customizations
-- starship workflows, conditions, and combat state
-- compendium content and other SW5e-specific data
+- starship workflows, crew proficiency, Hull/Shield token bars, conditions, and combat state
+- compendium content including SnV and Vesh's Galactic Holodex monster packs (when present on your build)
 
 You do not need to learn all of that at once.
 
@@ -115,8 +111,8 @@ A lot of early confusion comes from one of these situations:
 - **“Something looks different from the screenshots or guide text.”**  
   Check your module version, DND5e version, and Foundry version first.
 
-- **“Why didn’t the theme change when I changed Foundry’s interface mode?”**  
-  Because the SW5E theme setting is manual. Change the SW5E module setting directly.
+- **“What happened to the SW5E theme setting?”**  
+  Selectable SW5E themes are removed in the 1.4.0 feature set. Use Foundry’s own appearance settings and see [[Themes and Appearance]].
 
 - **“I copied an older item into my world and it does not behave like the guide.”**  
   Older world-copied content may need a refresh or re-import to pick up newer compendium setup.
@@ -135,7 +131,7 @@ Your first goal is simpler:
 
 - make sure your versions are compatible
 - install the module correctly
-- choose the theme you want
+- understand appearance (stock Foundry chrome + retained SW5E branding)
 - understand what the module is responsible for
 - know where to go next in the wiki
 
@@ -149,7 +145,8 @@ Once you are set up, continue with one of these pages:
 - [[Sheets & Features]] for the most important gameplay-facing features
 - [[Blaster Reload and Ammo Use]] if your table uses reloadable blasters
 - [[Starship Sheet Guide]] if your campaign uses starships
-- [[Themes and Appearance]] if you want a clearer picture of the theme choices
+- [[Themes and Appearance]] for branding after theme removal
+- [[Attribute and Active Effect Keys|Active Effect Keys]] for attribute path lookup
 - [[Troubleshooting]] if something does not look right
 - [[Compatibility & Limitations]] if you want a clearer picture of version expectations and boundaries
 

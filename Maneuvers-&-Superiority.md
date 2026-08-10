@@ -6,7 +6,7 @@ TLDR
 - the module tries to show the right resource instead of a misleading one
 - Active Effects can meaningfully change superiority values, especially maximum dice and die size
 - 1.3.9 adds Edit-mode Superiority cogs on the Powers tab and sidebar tracker
-- not every maneuver edge case is fully automated, so test advanced homebrew on a real actor
+- In the 1.4.0 feature set: Superiority Style grants a die without class superiority progression; ADD effects on `system.superiority.dice.max` no longer collapse pools to 0; Maneuver sheets expose Effects and a Description summary; heal formulas use `1d@superiority.die + @mod`
 
 This page explains how Maneuvers and Superiority Dice are presented and tracked in the SW5E Module.
 
@@ -73,6 +73,18 @@ In practical terms:
 This is meant to make superiority configuration feel like a real sheet workflow instead of a raw-data exercise.
 
 Outside Edit mode, the same area is primarily about reading and using the resource, not rebuilding it.
+
+## Superiority Style and dice-max Active Effects (1.4.0 feature set)
+
+- **Superiority Style** grants one Superiority die and the character-level die denomination without requiring a class superiority progression.
+- Class Superiority dice pools no longer collapse to `0` when Active Effect ADD changes interact with prepared `system.superiority.dice.max` (explicit overrides and ADD effects still apply).
+
+## Maneuver sheet presentation (1.4.0 feature set)
+
+- Maneuver Item sheets expose the stock Effects tab.
+- Description tabs show a compact Activation Time / Range / Target / Duration summary from prepared labels.
+- Heal Activities with blank Activity ability resolve `@mod` from the Maneuver ability contract.
+- Canonical heal/temp-HP formulas use `1d@superiority.die + @mod` (world migration can rewrite recognized obsolete formulas on supported builds).
 
 ## How superiority is tracked
 

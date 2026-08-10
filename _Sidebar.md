@@ -20,7 +20,7 @@
 
 [[Weapon Properties Support]]
 
-[[Active Effect Keys]]
+[[Attribute and Active Effect Keys|Active Effect Keys]]
 
 [[Cybernetic Augmentations]]
 

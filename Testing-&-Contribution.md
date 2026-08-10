@@ -112,14 +112,15 @@ Check at least:
 - successful reload refills the magazine
 - a normal successful use still consumes shots as expected
 
-### Manual theme selection and themed dialogs
+### Appearance and branding after theme removal
 
 Check at least:
 
-- switching between **SW5E Light**, **SW5E Dark**, **Underworld Alloy**, and `Off`
+- stock Foundry Light/Dark chrome on supported sheets
+- retained Pause branding, lightsaber headers, and logos
 - a representative actor or item sheet
 - a representative dialog or configuration app
-- icon-only controls, dropdowns, and other high-contrast surfaces
+- that stale theme-mode settings are ignored if present on older worlds
 
 ### Starship System Damage, Destruction Saves, and status sync
 

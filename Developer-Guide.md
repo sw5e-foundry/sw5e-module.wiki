@@ -127,17 +127,16 @@ This is the right area when the question involves:
 
 Start here:
 
-- `scripts/theme.mjs`
-- `styles/less/theme-overrides.less`
-- `styles/less/rest-activity-dialog-theme.less`
-- `styles/less/active-effect-config-theme.less`
+- [[Themes and Appearance]] for the current appearance model
+- starship and sheet LESS/CSS that still support functional layout and branding
 
 This is the right area when the question involves:
 
-- manual theme selection
-- SW5E Light, SW5E Dark, or Underworld Alloy
-- dialog styling or scope application
-- icon contrast or themed control regressions
+- retained Pause / lightsaber / logo branding after selectable themes were removed in the 1.4.0 feature set
+- dialog styling or scope application that still uses module CSS
+- icon contrast or control regressions on stock Foundry chrome
+
+Note: `scripts/theme.mjs` and theme-mode LESS paths described in older notes are removed with the selectable theme system.
 
 ## Common change routing
 

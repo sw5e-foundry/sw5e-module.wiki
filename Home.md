@@ -44,40 +44,56 @@ The current project direction targets:
 
 If something in the wiki does not match what you are seeing in your world, the first thing to check is whether your Foundry version, DND5e system version, and module release version match the current supported release. Many mysterious malfunctions begin with a version mismatch. I have been informed this is less dramatic than a hyperdrive failure, but often just as disruptive.
 
+## What changed in the 1.4.0 feature set
+
+On the current development version and for the upcoming 1.4.0 release, these are the topics you are most likely looking for first:
+
+- [[Starship Sheet Guide]] for crew roster PC/NPC groups, responsible-crew / firing-crew proficiency, Active Crew removal, Recover Power / Ship’s Stores dialogs, Hull and Shield token bars, Max Fires/Round, and Role movement Active Effects
+- [[Starship Combat, Conditions, and System Damage]] for Hull/Shield token resources, Role movement + Slowed/Power Routing behavior, and Damage Reduction presentation
+- [[Powercasting Configuration and Overrides]] for Force/Tech point discounts, Powers Known counting, and NPC power pool behavior
+- [[Attribute and Active Effect Keys|Active Effect Keys]] for the single catalog of attribute keys, flags, token resource IDs, and roll terms
+- [[Themes and Appearance]] for the removal of selectable SW5E theme modes and what branding remains
+- [[Getting Started]] / monster packs for **Scum and Villainy** (`snv-monsters`) and **Vesh's Galactic Holodex** (`veshs-galactic-holodex`)
+- [[Sheets & Features]] for credits-only Galactic Credits wallets and related sheet polish
+- [[Maneuvers & Superiority]] for Superiority Style, dice-max Active Effect behavior, and Maneuver sheet Effects/Description updates
+
 ## What changed in 1.3.9
 
-Version 1.3.9 builds on the 1.3.8 starship and theme foundation with several user-facing additions and polish passes. If you are updating from 1.3.8, these are the topics you are most likely looking for first:
+Version 1.3.9 builds on the 1.3.8 starship foundation with several user-facing additions and polish passes. If you are updating from 1.3.8, these are still useful:
 
-- Starship Sheet Guide for space-station variant rules, crew-role grouping on Core, the starship AC badge, and sidebar Damage Reduction
-- Starship Combat, Conditions, and System Damage for flat Damage Reduction (SotG) and how it interacts with attacks
-- Powercasting Configuration and Overrides for tech casting ability overrides alongside Force Light/Dark/Universal
-- Maneuvers & Superiority for Edit-mode Superiority cogs and legacy superiority migration cleanup
-- Themes and Appearance for Advancement Manager theming, parchment assets in the release package, and Underworld polish
-- Sheets & Features for Special Traits localization, superiority sheet controls, and related actor-sheet fixes
+- [[Starship Sheet Guide]] for space-station variant rules, crew-role grouping on Core, the starship AC badge, and sidebar Damage Reduction
+- [[Starship Combat, Conditions, and System Damage]] for flat Damage Reduction (SotG) and how it interacts with attacks
+- [[Powercasting Configuration and Overrides]] for tech casting ability overrides alongside Force Light/Dark/Universal
+- [[Maneuvers & Superiority]] for Edit-mode Superiority cogs and legacy superiority migration cleanup
+- [[Sheets & Features]] for Special Traits localization, superiority sheet controls, and related actor-sheet fixes
+
+Selectable SW5E themes documented in older 1.3.9 notes are superseded by the 1.4.0 appearance model — see [[Themes and Appearance]].
 
 ## What changed in 1.3.8
 
 Version 1.3.8 remains a major user-facing release. If you are returning to the module after using an older build, these are still the topics you are most likely looking for:
 
-- Starship Sheet Guide for the current Core | Inventory | Features | Effects | Description starship workflow
-- Starship Combat, Conditions, and System Damage for System Damage, Destruction Saves, and starship status behavior
-- Blaster Reload and Ammo Use for the supported blaster Reload workflow, private Reload cards, and magazine-style ammo use
-- Themes and Appearance for SW5E Light, SW5E Dark, Underworld Alloy, and `Off`
-- Sheets & Features for actor-sheet changes such as powercasting configuration, body-mod systems, and gameplay-facing controls
+- [[Starship Sheet Guide]] for the current Core | Inventory | Features | Effects | Description starship workflow
+- [[Starship Combat, Conditions, and System Damage]] for System Damage, Destruction Saves, and starship status behavior
+- [[Blaster Reload and Ammo Use]] for the supported blaster Reload workflow, private Reload cards, and magazine-style ammo use
+- [[Sheets & Features]] for actor-sheet changes such as powercasting configuration, body-mod systems, and gameplay-facing controls
 
 ## Popular questions
 
 If you are here because something changed and you want the shortest route to the answer, begin with one of these:
 
-- How do I reload a blaster? → Blaster Reload and Ammo Use
-- Why did I get a private Reload card in chat? → Blaster Reload and Ammo Use
-- Where did the Crew tab go on starships? → Starship Sheet Guide
-- How do System Damage and Destruction Saves work? → Starship Combat, Conditions, and System Damage
-- Where is starship Damage Reduction? → Starship Sheet Guide and Starship Combat, Conditions, and System Damage
-- How do space stations work? → Starship Sheet Guide
-- How do I change the SW5E theme? → Themes and Appearance
-- How do I configure Force or Tech powercasting abilities? → Powercasting Configuration and Overrides
-- Where are the Superiority Dice settings? → Maneuvers & Superiority
+- How do I reload a blaster? → [[Blaster Reload and Ammo Use]]
+- Why did I get a private Reload card in chat? → [[Blaster Reload and Ammo Use]]
+- Where did the Crew tab go on starships? → [[Starship Sheet Guide]]
+- Where did Active Crew go? → [[Starship Sheet Guide]] (removed in the 1.4.0 feature set; Pilot/Crew membership is used instead)
+- How do System Damage and Destruction Saves work? → [[Starship Combat, Conditions, and System Damage]]
+- Where is starship Damage Reduction? → [[Starship Sheet Guide]] and [[Starship Combat, Conditions, and System Damage]]
+- How do Hull and Shield token bars work? → [[Starship Sheet Guide]] and [[Attribute and Active Effect Keys|Active Effect Keys]]
+- How do space stations work? → [[Starship Sheet Guide]]
+- What happened to SW5E themes? → [[Themes and Appearance]]
+- How do I configure Force or Tech powercasting abilities or point discounts? → [[Powercasting Configuration and Overrides]]
+- Where are the Superiority Dice settings? → [[Maneuvers & Superiority]]
+- Where are all the attribute / Active Effect keys? → [[Attribute and Active Effect Keys|Active Effect Keys]]
 
 ## Start here
 
@@ -112,7 +128,7 @@ If you are mainly using the module during play, start here:
 
 - Sheets & Features
 - Blaster Reload and Ammo Use
-- Themes and Appearance
+- Themes and Appearance (branding after theme removal)
 - Weapon Properties Support
 - FAQ
 
@@ -125,7 +141,7 @@ If you want to create or adapt custom SW5e content:
 - Homebrew and Content Authoring
 - Weapon Properties Support
 - Powercasting Configuration and Overrides
-- Active Effect Keys
+- Attribute and Active Effect Keys (canonical path catalog)
 - Compatibility & Limitations
 
 These pages are for builders, tinkerers, and those brave beings who look at a perfectly functional item sheet and think, “Yes, but what if I added a custom rule?”
@@ -161,6 +177,7 @@ These pages are intended for contributors, maintainers, and anyone prepared to e
 - Cybernetic Augmentations
 - Droid Customizations
 - Maneuvers & Superiority
+- Attribute and Active Effect Keys
 - Homebrew and Content Authoring
 
 ### Support
@@ -175,7 +192,6 @@ These pages are intended for contributors, maintainers, and anyone prepared to e
 - Developer Reference
 - Local Setup and Workflow
 - Testing & Contribution
-- Active Effect Keys
 
 ## A good way to use this wiki
 

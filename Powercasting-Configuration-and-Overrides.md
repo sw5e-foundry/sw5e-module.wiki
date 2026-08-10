@@ -6,8 +6,11 @@
 > - Force-school ideas are Light, Dark, and Universal
 > - Universal can use highest effective or fixed mode
 > - 1.3.9 also supports tech casting ability overrides in the same Configure Powercasting dialog
+> - In the 1.4.0 feature set, Force and Tech point discounts live on the Power Point dialogs (`flags.sw5e.forcePowerDiscount` / `flags.sw5e.techPowerDiscount`)
+> - Powers Known is a prepared count of qualifying owned powers; Free Learn does not count against it
 > - casting ability and points ability are related but not identical
 > - the most important advanced paths live under `flags.sw5e.powercastingOverrides.*`
+> - full path catalog: [[Attribute and Active Effect Keys|Active Effect Keys]]
 
 This page explains the powercasting configuration and override workflow in the SW5E Module.
 
@@ -162,7 +165,36 @@ You may also see school ability data in fields such as:
 - `system.powercasting.force.schools.drk.attr`
 - `system.powercasting.force.schools.uni.attr`
 
-For a broader reference of effect paths and related bonus keys, use Active Effect Keys.
+For a broader reference of effect paths and related bonus keys, use [[Attribute and Active Effect Keys|Active Effect Keys]].
+
+## Force and Tech point discounts (1.4.0 feature set)
+
+On the current development version and for the upcoming 1.4.0 release, actors can set separate non-negative whole-number Force and Tech point discounts on the Force / Tech Points configuration dialogs.
+
+- Flags: `flags.sw5e.forcePowerDiscount` and `flags.sw5e.techPowerDiscount`
+- Missing flags behave as discount **0**
+- These are **not** Special Traits `characterFlags`
+- Recognized Force and Tech powers apply `finalCost = max(0, rawCost − discount)` for usage-dialog preview, Consumption text/warnings, affordability, and actual spend
+- Item and Activity source costs are not mutated
+
+Configure discounts from the Power Point dialogs. See [[Attribute and Active Effect Keys|Active Effect Keys]] for classification.
+
+## Powers Known and NPC pools (1.4.0 feature set)
+
+**Powers Known**
+
+- The visible numerator is a **prepared** count of qualifying owned power Items for that cast type
+- Free Learn powers are possessed but **do not** count against Powers Known
+- `system.powercasting.{force|tech}.known.max` is a persisted nullable override (characters also derive class maxima)
+- `system.powercasting.{force|tech}.known.value` is prepared/derived and is **not** an Active Effect target
+- Unspecified NPC Known max presents as `N / —`
+
+**NPC Force/Tech point pools**
+
+- When an NPC has an authored pool max greater than 0, current is initialized to that max and persisted
+- Prepare does not silently refill spent points back to max
+
+Details and key classification: [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 ## Common confusion
 
@@ -174,6 +206,8 @@ For a broader reference of effect paths and related bonus keys, use Active Effec
 
 “Where is Tech in this dialog?” In 1.3.9, Tech casting ability overrides are part of Configure Powercasting when the actor supports tech casting.
 
+“Where do I set a Force or Tech point discount?” Use the Force / Tech Points configuration dialogs (1.4.0 feature set), not Special Traits.
+
 “Do I need to use this on every actor?” No. Many actors can stay on their normal defaults. This workflow matters most when you actually need an override.
 
 ## Light troubleshooting
@@ -183,28 +217,25 @@ If an actor’s powercasting behavior does not match what you expected, check:
 - whether the actor is actually using a supported powercasting workflow
 - whether an override was previously set and forgotten
 - whether Universal is using `highest effective` or `fixed`
+- whether a Force/Tech discount is set on the Power Point dialog
 - whether the issue is a casting-ability question, a points-ability question, a Tech override question, or a bonus-effect question
 - whether a stale `known.max` value of `0` was left behind on an older actor; 1.3.9 migration cleans that case when there is no active powercasting progression
 
-If you are working with effect paths or bonuses, continue to Active Effect Keys.
+If you are working with effect paths or bonuses, continue to [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 ## Where to go next
 
 Use the next page based on what you need:
 
-- Sheets & Features for the broader actor-sheet context
-- Active Effect Keys for exact paths and related bonuses
-- Homebrew and Content Authoring if you are building content around this workflow
-- Troubleshooting if the actor still does not behave the way you expected
+- [[Sheets & Features]] for the broader actor-sheet context
+- [[Attribute and Active Effect Keys|Active Effect Keys]] for exact paths and related bonuses
+- [[Homebrew and Content Authoring]] if you are building content around this workflow
+- [[Troubleshooting]] if the actor still does not behave the way you expected
 
 ---
 
-SW5e Module Wiki Start here: Home · Getting Started · Feature Overview · Sheets & Features
+SW5e Module Wiki Start here: [[Home]] · [[Getting Started]] · [[Feature Overview]] · [[Sheets & Features]]
 
-Popular topics: Blaster Reload and Ammo Use · Themes and Appearance · Starship Sheet Guide · Powercasting Configuration and Overrides
+Popular topics: [[Blaster Reload and Ammo Use]] · [[Themes and Appearance]] · [[Starship Sheet Guide]] · [[Powercasting Configuration and Overrides]] · [[Attribute and Active Effect Keys|Active Effect Keys]]
 
-Need help? Troubleshooting · FAQ · Compatibility & Limitations
-
-Working on the module? Developer Guide · Developer Reference · Local Setup and Workflow · Testing & Contribution
-
-For general FoundryVTT help, please use the Foundry VTT Discord, Baileywiki’s Foundry VTT playlist, or Encounter Library’s Foundry VTT Basics playlist.
+Need help? [[Troubleshooting]] · [[FAQ]] · [[Compatibility & Limitations]]

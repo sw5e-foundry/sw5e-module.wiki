@@ -124,12 +124,10 @@ If the problem is specifically about how those states are meant to work, use [[S
 
 Start here:
 
-- check the SW5E module theme setting directly
-- remember that SW5E theme choice is **manual**, not tied to Foundry’s own `Interface` or `Applications` theme
-- reload the browser session after changing theme settings if the surface still looks stale
-- compare the problem surface in another SW5E theme or with `Off`
-
-It is also worth remembering that not every dialog or application is themed to the same degree. Some surfaces are fully SW5E-styled, while others mainly receive readability and contrast fixes.
+- remember that selectable SW5E theme modes are **removed** in the 1.4.0 feature set — use Foundry’s own Light/Dark appearance settings for chrome
+- check [[Themes and Appearance]] for retained branding (Pause, lightsaber headers, logos)
+- reload the browser session if an open sheet still looks stale after an update
+- if a control looks broken rather than merely unthemed, compare another supported sheet before assuming a theme bug
 
 ## Symptom: powers or points do not look right
 
@@ -139,8 +137,10 @@ If your issue involves **Force powers**, **Tech powers**, **Force Points**, **Te
 - confirm the expected powers are attached to that actor
 - compare the actor to another known-good actor if possible
 - check whether the actor’s powercasting configuration matches what you think it should be
+- check Force/Tech point discounts on the Power Point dialogs if costs look unexpectedly low
+- for Powers Known, remember Free Learn does not count and `.known.value` is prepared, not an Active Effect target
 
-If the actor uses an advanced powercasting setup, review [[Powercasting Configuration and Overrides]].
+If the actor uses an advanced powercasting setup, review [[Powercasting Configuration and Overrides]] and [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 ## Symptom: a weapon property is not behaving the way I expected
 

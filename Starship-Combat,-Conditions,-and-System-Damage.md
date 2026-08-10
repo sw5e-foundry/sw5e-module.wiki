@@ -7,6 +7,7 @@
 > - Destruction Saves matter when the ship is at Hull 0
 > - Used, Slowed, and Cover are visible starship-facing statuses, not just hidden flags
 > - 1.3.9 adds flat Damage Reduction from Starships of the Galaxy, with sidebar display and an optional automation setting
+> - In the 1.4.0 feature set: optional Hull/Shield token bars; Role Override movement baselines; Power Routing and Slowed each apply once to Space/Turn
 
 This page explains the combat-state side of starships in the SW5E Module.
 
@@ -107,6 +108,15 @@ Effective DR can come from:
 - Play mode shows Damage Reduction on the sidebar only when effective DR is greater than 0
 - Edit mode shows a numeric field for the manual override
 - clearing the Edit field removes the override and returns to equipment-based DR
+- In the 1.4.0 feature set, PLAY presentation uses a left-aligned DR label with a right-aligned value aligned with Max Fires/Round
+
+### Hull / Shield token resources
+
+Optional Token / Prototype Token resource bars for **Starship Hull** and **Starship Shields** are documented on [[Starship Sheet Guide]] and [[Attribute and Active Effect Keys|Active Effect Keys]] (`sw5e.starshipHull` / `sw5e.starshipShields`). Chat-card / stock Hit Points damage continues to use dnd5e shield-first handling.
+
+### Movement, Slowed, and Power Routing
+
+In the 1.4.0 feature set, combat Space and Turn speeds use Role Override Active Effects on `system.attributes.movement.space` and `.turn` as the prepared baseline, then apply Power Routing once and Slowed once. Slowed does not compound on sheet re-derivation and does not change Travel Speed or Travel Pace.
 
 ### World setting
 

@@ -1,22 +1,31 @@
-# Active Effect Keys
+# Attribute and Active Effect Keys
 
-This page is a quick-reference guide for building **Active Effects** on **actors** when using the **SW5e Module** with the **DND5e** system.
+This page is the **single lookup** for SW5e Module attribute paths, flag paths, token resource identifiers, and related roll terms when using the module with the **DND5e** system.
 
-Property paths below use Foundry’s standard `system.*` and `flags.*` notation on the **Actor** document unless otherwise noted.
+Property paths use Foundry’s standard `system.*` and `flags.*` notation on the **Actor** document unless a row says otherwise (token resource IDs and roll terms are called out explicitly).
+
+Classification columns:
+
+- **Kind** — system path, flag path, token resource ID, or roll-data term
+- **Persisted / prepared** — stored on the document vs computed at prepare time
+- **AE-suitable** — whether it is a normal Active Effect target
+- **Actor types** — who the value applies to
 
 ## Use this page if you are:
 
-- building advanced homebrew effects
-- creating enchantments or actor-side bonuses
-- modifying SW5E-specific resources such as **superiority dice**, **Force points**, or **Tech points**
-- applying 1.3.8-era power attack or power DC bonuses
-- contributing to the module and needing a fast actor-path reference
+- building advanced homebrew Active Effects
+- looking up Force/Tech point, Powers Known, or discount paths
+- configuring starship token bars or Role movement effects
+- applying power attack / power DC bonuses
+- contributing to the module and needing a fast path reference
 
 ## This page is not:
 
 - a full dump of every `system.*` field in DND5e
 - a replacement for checking the exact schema in your shipped DND5e version
 - a beginner guide to Active Effects in general
+
+In the **1.4.0 feature set** this catalog also covers point discounts, Powers Known, starship token resource IDs, and the starship firing-crew attack roll term.
 
 ## How Active Effects work
 
@@ -49,62 +58,38 @@ Each effect change usually has three parts:
 
 Prefer fields that are **persisted on the actor** and already meant to accept overrides. Avoid targeting values that are purely **derived** during actor preparation unless you already know the system expects that.
 
+Do **not** put Active Effects on token resource IDs, roll terms, or prepare-only counters such as Powers Known `.value`.
+
 ## Superiority
 
-### Current superiority dice
+| Key | Kind | Persisted / prepared | AE-suitable | Actor types |
+|-----|------|----------------------|-------------|-------------|
+| `system.superiority.dice.value` | system path | Persisted current | Yes | Character, NPC |
+| `system.superiority.dice.max` | system path | Persisted / prepared max | Yes (Add recommended for bonuses) | Character, NPC |
+| `system.superiority.dice.temp` | system path | Persisted | Yes | Character, NPC |
+| `system.superiority.dice.bonuses.level` | system path | Persisted | Yes | Character, NPC |
+| `system.superiority.dice.bonuses.overall` | system path | Persisted | Yes | Character, NPC |
+| `system.superiority.die` | system path | Persisted override | Yes (Override; e.g. `10` for d10) | Character, NPC |
+| `system.superiority.known.max` | system path | Persisted nullable override | Potentially yes | Character, NPC |
+| `system.bonuses.superiority.dc.all` | system path | Persisted | Yes | Character, NPC |
+| `system.bonuses.superiority.dc.mental` | system path | Persisted | Yes | Character, NPC |
+| `system.bonuses.superiority.dc.physical` | system path | Persisted | Yes | Character, NPC |
+| `system.bonuses.superiority.dc.general` | system path | Persisted | Yes | Character, NPC |
 
-- **Key:** `system.superiority.dice.value`
-- **Use for:** spend, recover, or current-pool changes
-
-### Maximum superiority dice
-
-- **Key:** `system.superiority.dice.max`
-- **Use for:** effects like “+2 maximum superiority dice”
-- **Suggested mode:** `Add`
-
-### Temporary superiority dice
-
-- **Key:** `system.superiority.dice.temp`
-
-### Per-level superiority bonus
-
-- **Key:** `system.superiority.dice.bonuses.level`
-
-### Overall superiority bonus
-
-- **Key:** `system.superiority.dice.bonuses.overall`
-
-### Superiority die size
-
-- **Key:** `system.superiority.die`
-- **Suggested mode:** `Override`
-- **Example value:** `10` for a d10
-
-### Maneuvers known cap
-
-- **Key:** `system.superiority.known.max`
-
-### Superiority DC bonuses
-
-- `system.bonuses.superiority.dc.all`
-- `system.bonuses.superiority.dc.mental`
-- `system.bonuses.superiority.dc.physical`
-- `system.bonuses.superiority.dc.general`
+Runtime owner: superiority / maneuver prepare (`scripts/patch/maneuver.mjs`, data model superiority schema).
 
 ## Force and Tech points
 
-### Force points
+| Key | Kind | Persisted / prepared | AE-suitable | Actor types |
+|-----|------|----------------------|-------------|-------------|
+| `system.powercasting.force.points.value` | system path | Persisted current | Yes | Character, NPC (casters) |
+| `system.powercasting.force.points.max` | system path | Persisted override / prepared max | Yes | Character, NPC |
+| `system.powercasting.force.points.temp` | system path | Persisted | Yes | Character, NPC |
+| `system.powercasting.force.points.tempmax` | system path | Persisted | Yes | Character, NPC |
+| `system.powercasting.force.points.bonuses.level` | system path | Persisted | Yes | Character, NPC |
+| `system.powercasting.force.points.bonuses.overall` | system path | Persisted | Yes | Character, NPC |
 
-- current: `system.powercasting.force.points.value`
-- max: `system.powercasting.force.points.max`
-- temp: `system.powercasting.force.points.temp`
-- temp max: `system.powercasting.force.points.tempmax`
-- level bonus: `system.powercasting.force.points.bonuses.level`
-- overall bonus: `system.powercasting.force.points.bonuses.overall`
-
-### Tech points
-
-Use the same structure as Force points, replacing `force` with `tech`:
+Tech uses the same structure with `tech` instead of `force`:
 
 - `system.powercasting.tech.points.value`
 - `system.powercasting.tech.points.max`
@@ -113,88 +98,80 @@ Use the same structure as Force points, replacing `force` with `tech`:
 - `system.powercasting.tech.points.bonuses.level`
 - `system.powercasting.tech.points.bonuses.overall`
 
+Runtime owner: powercasting prepare (`scripts/patch/powercasting.mjs`).
+
+## Powers Known
+
+| Key | Kind | Persisted / prepared | AE-suitable | Actor types |
+|-----|------|----------------------|-------------|-------------|
+| `system.powercasting.force.known.max` | system path | Persisted **nullable** override; prepared max may also come from class tables | Potentially yes (Override) | Character, NPC |
+| `system.powercasting.tech.known.max` | system path | Same | Potentially yes | Character, NPC |
+| `system.powercasting.force.known.value` | prepared counter (not a schema field) | **Prepared / derived only** — count of qualifying owned Force powers | **No — not an AE target** | Character, NPC |
+| `system.powercasting.tech.known.value` | prepared counter | **Prepared / derived only** | **No — not an AE target** | Character, NPC |
+
+Notes:
+
+- Free Learn (`freeLearn` on the power Item) means the power is possessed but **does not** count toward Powers Known.
+- Unspecified NPC Known max presents as `N / —` on the sheet.
+- Runtime owner: `scripts/powercasting-known.mjs` + powercasting prepare.
+
+## Force / Tech point discounts (1.4.0 feature set)
+
+| Key | Kind | Persisted / prepared | AE-suitable | Actor types |
+|-----|------|----------------------|-------------|-------------|
+| `flags.sw5e.forcePowerDiscount` | flag path | Persisted via Force Points configuration dialog; runtime reads actor flags | Prefer the dialog. Not a Special Traits `characterFlags` entry. Flag AEs are possible but ownership stays on the Power Point dialogs | Character, NPC (Force) |
+| `flags.sw5e.techPowerDiscount` | flag path | Same for Tech | Same | Character, NPC (Tech) |
+
+Notes:
+
+- Missing flag behaves as discount **0**.
+- Non-negative whole numbers only.
+- Recognized powers apply `finalCost = max(0, rawCost − discount)` for preview, affordability, and spend without mutating Item/Activity source costs.
+- Runtime owner: `scripts/power-point-cost.mjs`, `scripts/power-point-config.mjs`.
+
 ## Power attack bonus keys
 
-The current power bonus support includes actor-side bonus fields for power attack rolls.
+| Key | Kind | Persisted / prepared | AE-suitable | Actor types |
+|-----|------|----------------------|-------------|-------------|
+| `system.bonuses.force.attack` | system path | Persisted | Yes | Character, NPC |
+| `system.bonuses.tech.attack` | system path | Persisted | Yes | Character, NPC |
+| `system.bonuses.mpak.attack` | system path | Persisted | Yes | Character, NPC |
+| `system.bonuses.rpak.attack` | system path | Persisted | Yes | Character, NPC |
 
-### Cast-type bonus keys
+Also present in the module effect-key lists for school-scoped Force bonuses:
 
-- `system.bonuses.force.attack`
-- `system.bonuses.tech.attack`
+- `system.bonuses.force.light.attack`
+- `system.bonuses.force.dark.attack`
 
-### Legacy or mode-specific attack bonus keys still used by the runtime
-
-- `system.bonuses.mpak.attack`
-- `system.bonuses.rpak.attack`
-
-### What these are for
-
-Use these when you want an effect to improve:
-
-- Force power attack rolls
-- Tech power attack rolls
-- or specific melee/ranged power-attack cases
+Runtime owner: `scripts/patch/power-bonuses.mjs`.
 
 ## Power save DC bonus keys
-
-The current power bonus support also includes save DC bonus families.
 
 ### Broad cast-type DC keys
 
 - `system.bonuses.force.dc`
 - `system.bonuses.tech.dc`
+- `system.bonuses.force.light.dc`
+- `system.bonuses.force.dark.dc`
 
-### Ability-specific DC keys
+### Ability-specific DC keys (caster ability)
 
-These apply by casting ability:
-
-- `system.bonuses.force.str.dc`
-- `system.bonuses.force.dex.dc`
-- `system.bonuses.force.con.dc`
-- `system.bonuses.force.int.dc`
-- `system.bonuses.force.wis.dc`
-- `system.bonuses.force.cha.dc`
-
-and the matching tech versions:
-
-- `system.bonuses.tech.str.dc`
-- `system.bonuses.tech.dex.dc`
-- `system.bonuses.tech.con.dc`
-- `system.bonuses.tech.int.dc`
-- `system.bonuses.tech.wis.dc`
-- `system.bonuses.tech.cha.dc`
+- `system.bonuses.force.str.dc` … `cha.dc`
+- `system.bonuses.tech.str.dc` … `cha.dc`
+- matching `force.light.*` / `force.dark.*` ability DC keys where listed by the runtime
 
 ### Save-target ability DC keys
 
-These apply based on the **target’s saving throw ability** rather than the caster’s ability:
+Based on the **target’s** saving throw ability:
 
-- `system.bonuses.force.save.str.dc`
-- `system.bonuses.force.save.dex.dc`
-- `system.bonuses.force.save.con.dc`
-- `system.bonuses.force.save.int.dc`
-- `system.bonuses.force.save.wis.dc`
-- `system.bonuses.force.save.cha.dc`
+- `system.bonuses.force.save.str.dc` … `cha.dc`
+- `system.bonuses.tech.save.str.dc` … `cha.dc`
 
-and the matching tech versions:
-
-- `system.bonuses.tech.save.str.dc`
-- `system.bonuses.tech.save.dex.dc`
-- `system.bonuses.tech.save.con.dc`
-- `system.bonuses.tech.save.int.dc`
-- `system.bonuses.tech.save.wis.dc`
-- `system.bonuses.tech.save.cha.dc`
-
-### Practical use
-
-These are especially helpful for:
-
-- class features that grant general power DC bonuses
-- feats that improve only Force or only Tech powers
-- powers that should get extra pressure against a specific target save ability
+All of the above: **kind** system path, **persisted**, **AE-suitable**, **Character / NPC**.
 
 ## Powercasting override flags
 
-The current powercasting configuration workflow also exposes actor flag paths that can be targeted by advanced content when appropriate.
+Documented override / related paths from the powercasting override helper:
 
 ### Force-school override flags
 
@@ -209,24 +186,82 @@ The current powercasting configuration workflow also exposes actor flag paths th
 - `flags.sw5e.powercastingOverrides.force.uni.ability`
 - `flags.sw5e.powercastingOverrides.force.uni.pointsAbility`
 
-### Related actor fields you may also see
+### Tech override flags / fields
+
+- `flags.sw5e.powercastingOverrides.tech.tec.pointsAbility`
+- `system.powercasting.tech.schools.tec.attr`
+
+### Related Force school actor fields
 
 - `system.powercasting.force.schools.lgt.attr`
 - `system.powercasting.force.schools.drk.attr`
 - `system.powercasting.force.schools.uni.attr`
 
-### When to use caution
+Kind: flag path or system path. Persisted. AE-suitable with caution (ability-model changes, not simple bonuses). Actor types: Character, NPC. Prefer [[Powercasting Configuration and Overrides]] for normal UI configuration.
 
-These override paths are powerful. They are best used when you deliberately want to change how an actor’s powercasting ability model works, not just to add a simple bonus.
+## Starship token resource identifiers (1.4.0 feature set)
+
+These are **Token / Prototype Token Resource dropdown IDs**, not Actor Active Effect keys.
+
+| Identifier | Kind | Storage written on edit | AE-suitable | Actor types |
+|------------|------|-------------------------|-------------|-------------|
+| `sw5e.starshipHull` | token resource ID | `system.attributes.hp.value` (Hull current) | **No** | Starships only |
+| `sw5e.starshipShields` | token resource ID | `system.attributes.hp.temp` (Shields current) | **No** | Starships only |
+
+Notes:
+
+- Manual opt-in only; existing tokens are not auto-migrated.
+- Stock Hit Points remains available separately.
+- Runtime owner: `scripts/starship-token-resources.mjs`.
+
+## Starship Role movement Active Effect keys
+
+| Key | Kind | Persisted / prepared | AE-suitable | Actor types |
+|-----|------|----------------------|-------------|-------------|
+| `system.attributes.movement.space` | system path | Persisted; Role packs publish Override effects as baseline | Yes (Override typical) | Starships |
+| `system.attributes.movement.turn` | system path | Same | Yes | Starships |
+
+Runtime owner: `scripts/starship-data.mjs` (`STARSHIP_ROLE_MOVEMENT_*_KEY`), Role Active Effects, starship movement prepare.
+
+## Starship firing-crew attack roll term
+
+| Identifier | Kind | Persisted / prepared | AE-suitable | Actor types |
+|------------|------|----------------------|-------------|-------------|
+| `@sw5eCrewAttackProf` (roll part) / data key `sw5eCrewAttackProf` | **roll-data term** | Injected into attack roll config at roll time | **No — not an AE path** | Starship weapon attacks with qualified firing crew |
+
+Runtime owner: `scripts/starship-data.mjs`.
+
+## Special Traits characterFlags
+
+SW5e adds these under DND5e Special Traits (`flags.dnd5e.*` characterFlags). They are **not** the Force/Tech discount flags.
+
+| Flag key | Kind | Notes |
+|----------|------|-------|
+| `maneuverCriticalThreshold` | characterFlag | Number |
+| `supremeAptitude` | characterFlag | Boolean + ability list |
+| `supremeDurability` | characterFlag | Boolean + ability list |
+| `encumbranceMultiplier` | characterFlag | Number |
+
+Runtime owner: `scripts/patch/config.mjs`. Actor types: typically characters (Special Traits UI).
+
+## Currency (credits-only)
+
+| Key | Kind | Persisted / prepared | AE-suitable | Actor types |
+|-----|------|----------------------|-------------|-------------|
+| `system.currency.gc` | system path | Persisted wallet amount | Unusual for AEs; possible | Character, NPC |
+
+Price denomination for items uses `gc` (Galactic Credits). Orphan PHB coin keys are folded into `gc` by world migration on supported builds. Runtime owner: `scripts/currencies.mjs`.
 
 ## Common actor keys
 
-A few generic actor-side fields are still useful in SW5E-oriented effects:
+Generic actor-side fields still useful in SW5E-oriented effects:
 
 - max HP: `system.attributes.hp.max`
-- temp HP: `system.attributes.hp.temp`
+- temp HP: `system.attributes.hp.temp` (also used as Shield storage for starship token Shields)
 - AC value: `system.attributes.ac.value`
 - Strength score: `system.abilities.str.value`
+
+On starships, prefer the virtual token resource IDs above when configuring token bars, not raw HP keys, unless you intentionally want stock Hit Points.
 
 ## Quick examples
 
@@ -270,14 +305,16 @@ A few generic actor-side fields are still useful in SW5E-oriented effects:
 
 - prefer documented, actor-persisted fields over guessed or purely derived values
 - use `Add` for flat bonuses and `Override` for fixed-value replacement
+- never target Powers Known `.value`, token resource IDs, or `@sw5eCrewAttackProf` with Active Effects
+- configure Force/Tech discounts from the Power Point dialogs unless you deliberately understand flag-path effects
 - test on a copy of the actor before using the effect in a live game
 - re-check behavior after rests, leveling, migration-heavy updates, or class changes
-- if the effect seems item-specific rather than actor-specific, confirm whether the change belongs on the item instead
 
 ## Related pages
 
 - [[Homebrew and Content Authoring]]
 - [[Powercasting Configuration and Overrides]]
+- [[Starship Sheet Guide]]
 - [[Developer Guide]]
 - [[Developer Reference]]
 - [[Testing & Contribution]]
@@ -285,10 +322,8 @@ A few generic actor-side fields are still useful in SW5E-oriented effects:
 
 ## Practical summary
 
-If you only need the short version:
-
-- use **persisted actor fields**
+- use **persisted actor fields** for Active Effects
 - be careful with **derived** values
 - **superiority**, **Force points**, and **Tech points** remain important SW5E-specific effect targets
-- 1.3.8 also adds important **power attack**, **power DC**, and **powercasting override** paths
+- the **1.4.0 feature set** adds discounts, Powers Known documentation, starship token resource IDs, Role movement keys, and the firing-crew roll term — only some of those are AE targets
 - always test effect behavior in the exact DND5e version you ship with

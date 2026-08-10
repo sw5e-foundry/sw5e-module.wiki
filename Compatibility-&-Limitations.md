@@ -23,7 +23,7 @@ If this wiki and your world do not appear to match, do not assume the wiki is wr
 
 ## Current target runtime
 
-For the current 1.3.9-era workflow, the project targets:
+For the current development version and the upcoming 1.4.0 release, the project targets:
 
 - FoundryVTT v13.x
 - DND5e system v5.2.5
@@ -61,21 +61,15 @@ In reality, your experience may come from one of three places:
 - the DND5e system
 - the SW5e Module
 
-The SW5e Module is responsible for Star Wars 5e-oriented adaptation and support, such as SW5e terminology, powercasting support, maneuver support, property support, starship workflows, theme overrides, and SW5e-specific content structure.
+The SW5e Module is responsible for Star Wars 5e-oriented adaptation and support, such as SW5e terminology, powercasting support, maneuver support, property support, starship workflows, retained branding, and SW5e-specific content structure.
 
 But general questions about scenes, tokens, permissions, ordinary actor management, or stock Foundry workflows usually belong to Foundry help instead.
 
-## Theme compatibility note
+## Appearance compatibility note
 
-The SW5E theme choice is manual.
+In the 1.4.0 feature set, selectable SW5E theme modes are removed. Application chrome follows stock Foundry / DND5e presentation. Core SW5E branding remains. Stale world `themeMode` values are ignored. See [[Themes and Appearance]].
 
-That means:
-
-- the SW5E theme does not follow Foundry’s own `Interface` or `Applications` theme automatically
-- if you want SW5E styling, choose SW5E Light, SW5E Dark, or Underworld Alloy
-- if you want stock Foundry and DND5e styling, choose `Off`
-
-This is not a compatibility failure. It is the intended behavior.
+This is not a compatibility failure. It is the intended appearance model.
 
 ## Why older content may behave differently
 
@@ -103,12 +97,12 @@ Some important SW5E workflows happen at runtime on existing actors and items. Ot
 
 A useful rule of thumb is:
 
-- starship sheet routing, starship conditions, System Damage, Destruction Saves, token status sync, space-station variant rules, flat DR automation, and theme surfaces are mainly runtime-driven
+- starship sheet routing, starship conditions, System Damage, Destruction Saves, token status sync, space-station variant rules, flat DR automation, and appearance/branding behavior are mainly runtime-driven
 - item activity setup, copied world documents, Drake’s Shipyard AC-calc or armor DR source updates, and compendium-backed examples are often more content-driven
 
 That means a code update can improve some existing documents immediately, while other changes may only be visible when the underlying item or actor data is current.
 
-## Migration notes for 1.3.9
+## Migration notes for 1.3.9 and later
 
 1.3.9 includes migration work that can matter for older worlds.
 
@@ -118,11 +112,20 @@ At a high level:
 - `0.40` clears stale powercasting `known.max` overrides written as `0` when there is no active powercasting progression
 - `0.41` continues blaster migration cleanup and starship tier sync behavior
 
+Builds that include later 1.4.0-era migrations may also:
+
+- fold orphan PHB wallet keys into Galactic Credits (`gc`) — migration **1.3.4**
+- rewrite recognized obsolete Maneuver heal/temp-HP formulas to `1d@superiority.die + @mod` — migration **1.3.5**
+
+**Back up the world** before the first GM load on builds that include those wallet/formula migrations — those writes are not reversible by reverting module code alone.
+
 Practical advice:
 
 - open the world after updating so migration can run
 - if one older actor looks wrong and a fresh example looks right, migration or content age is often part of the story
 - flat DR and space-station behavior can apply at runtime, but packed Drake’s Shipyard source updates still need a normal rebuild/import path to appear in packed data
+- Hull/Shield token bars are opt-in only; existing tokens are not auto-migrated
+- Active Crew UI removal does not require deleting stale `active.value` flags
 
 ## Compatibility is not only about “does it load?”
 
@@ -132,8 +135,8 @@ For example, the world can open while one or more of these still need attention:
 
 - powercasting UI or point behavior
 - item property or activity behavior
-- theme surfaces or dialog styling
-- starship routing, conditions, status sync, Damage Reduction, or station variant setup
+- appearance or branding expectations after theme removal
+- starship routing, conditions, status sync, Damage Reduction, crew membership, or station variant setup
 - older copied content that no longer matches current compendium expectations
 
 That means “the world opens” is not the same as “everything is fully working as intended.”

@@ -8,6 +8,7 @@
 > - Effects, the sidebar, and the token HUD now work together to show starship combat state
 > - System Damage and Destruction Saves are major parts of the current starship experience
 > - 1.3.9 adds crew-role grouping, flat Damage Reduction on the sidebar, an AC badge, and an optional space-station variant
+> - In the 1.4.0 feature set: PC/NPC crew groups, responsible-crew / firing-crew proficiency, Active Crew removed, Hull/Shield token bars, Recover Power / Ship’s Stores dialogs, Role movement Active Effects
 
 This page explains how to use the starship sheet in the SW5e Module for FoundryVTT.
 
@@ -93,12 +94,12 @@ This is where returning users most often get surprised, because a lot of older �
 
 Use Core when you want to work with:
 
-- crew management
-- pilot and active crew state
+- crew management (Crew & Passengers roster)
+- Pilot / Crew / Passenger membership
 - crew-role grouping by deployment and venture
-- starship abilities and skills
+- starship abilities and skills (including responsible-crew proficiency)
 - Power Routing
-- Fuel
+- Fuel and Ship’s Stores
 - repair and recovery controls
 - movement summary and related ship state
 
@@ -109,11 +110,30 @@ The old Crew tab is gone.
 Crew management now lives on Core. If you are looking for:
 
 - assigned crew
-- pilot state
-- active or passenger state
+- Pilot / Crew / Passenger membership
 - crew add or remove controls
 
 start on Core, not on a separate Crew tab.
+
+### Crew roster in the 1.4.0 feature set
+
+Assigned Actors are listed under **Player Characters** and **NPCs** headings (Other when applicable). Groups are collapsible (sheet-local). Within a group, sort order is Pilot, then Pilot/Crew with a Deployment, then Pilot/Crew without Deployment, then passengers.
+
+Membership pills: Pilot shows a compact `P`, Crew shows `C`; passenger-only members show no membership pill. Assigned-roster search matches Actor name/type, Deployment labels, Custom Roles, and terms `pilot` / `crew` / `passenger`.
+
+**Add Crew** can deploy multiple distinct Actors in one Crew or Passenger action (Pilot requires exactly one selection). Aggregate NPC quantity is not included in that multi-select path.
+
+PLAY vs EDIT: visible Set Pilot / Remove controls are restricted to EDIT. Authorized users may still Remove through the PLAY/EDIT context menu. Context menu actions are permission-aware (View, Display in Chat; Remove when authorized). Portrait/name can open the Actor sheet.
+
+### Active Crew removed
+
+In the 1.4.0 feature set, Activate/Deactivate controls, Active badges, Active-first sorting, and the Active Crew overview note are removed. Stealth/deployed-set scans use Pilot/Crew/Passenger membership only. A stale `deployment.active.value` flag may remain persisted but is behaviorally inert.
+
+### Crew proficiency for skills and attacks
+
+Starship skill checks use the proficiency bonus of a qualified assigned Pilot/Crew character (Deployment rank ≥ 1, finite prepared PB). When two or more distinct qualified Actors are aboard, the skill roll dialog shows a **Responsible Crew Member** selector (selection is local to that roll). Zero qualified Actors roll with no crew PB. Public skill chat remains ship-attributed (no crew name/UUID).
+
+Starship weapon/ammo attack rolls can add firing-crew proficiency via the roll term `@sw5eCrewAttackProf` when a qualified Pilot/Crew firer is selected. Fast-forward with multiple candidates opens the firing-crew picker. Public attack chat stays ship-attributed. See [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 ### Crew-role groups
 
@@ -129,17 +149,29 @@ The ship’s abilities and skills are part of the Core experience.
 
 In play, this is where the sheet stops feeling like “just a vehicle record” and starts behaving like a starship your table actively uses. When the sheet is in edit mode, configuration controls become more visible. Outside edit mode, the same area is primarily about using the ship, not rebuilding it.
 
-### Power Routing and Fuel
+### Power Routing, Fuel, and Ship’s Stores
 
 Power Routing and Fuel are part of the current Core workflow.
 
-That means if you are asking:
+In the 1.4.0 feature set:
 
-- “Where did routing go?”
-- “Where do I adjust fuel?”
-- “Why doesn’t this match the old Systems subtab?”
+- Explicit **Recover Power** opens one combined multi-pool allocation dialog (validated against live headroom; one update)
+- EDIT mode uses one **Ship’s Stores** settings cog/dialog for Fuel and Food current, capacity, cost, and cost modes; PLAY keeps bars/actions without the cog
+- Fuel **Burn** prompts for quantity (default 1); requests above remaining fuel apply only what is available with a soft warning
 
-the answer is usually that the current sheet grouped those operational controls into Core.
+### Movement and Role Active Effects
+
+In the 1.4.0 feature set, EDIT mode hides numeric counters for Space Speed, Travel Speed, and Travel Pace while keeping the Space Speed movement configuration control. Turning Speed remains visible in EDIT. PLAY still shows all four values.
+
+Role records publish Override Active Effects on `system.attributes.movement.space` and `system.attributes.movement.turn`. Combat Space/Turn then apply Power Routing once and Slowed once. See [[Starship Combat, Conditions, and System Damage]] and [[Attribute and Active Effect Keys|Active Effect Keys]].
+
+### Hull and Shield token bars
+
+Token and Prototype Token configuration can opt into **Starship Hull** (`sw5e.starshipHull`) and **Starship Shields** (`sw5e.starshipShields`) resource choices. Manual opt-in only — existing tokens are not auto-assigned. Stock Hit Points remains available. HUD editing writes Hull to `hp.value` and Shields to `hp.temp`. See [[Attribute and Active Effect Keys|Active Effect Keys]].
+
+### Max Fires/Round
+
+The sidebar can show Max Fires/Round below Damage Reduction. The value is live-derived and informational only — it does not count, warn, or block weapon firing.
 
 ### Repairs and recovery
 

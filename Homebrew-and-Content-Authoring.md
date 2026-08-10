@@ -4,9 +4,10 @@
 > 
 > - start from the closest built-in example
 > - author reloadable blasters with the current **item uses** and activity workflow in mind
-> - use the documented power bonus and override paths instead of inventing your own
+> - use the documented power bonus, discount, override, and starship paths instead of inventing your own
 > - keep **Cybernetic Augmentations** and **Droid Customizations** separate
 > - compare older copied items to fresh compendium examples before assuming the module is broken
+> - canonical path catalog: [[Attribute and Active Effect Keys|Active Effect Keys]]
 
 This page explains how to create and adapt **custom SW5e content** for use with the **SW5e Module for FoundryVTT**.
 
@@ -127,7 +128,7 @@ Examples of useful bonus families include:
 - `system.bonuses.tech.dc`
 - save-target ability DC bonuses such as `system.bonuses.force.save.str.dc`
 
-If you are building advanced effects, use [[Active Effect Keys]] for the focused reference.
+If you are building advanced effects, use [[Attribute and Active Effect Keys|Active Effect Keys]] for the focused reference — including Force/Tech discounts, Powers Known caps, starship token resource IDs, and Role movement keys.
 
 ## Powercasting override flags
 
@@ -141,7 +142,7 @@ That means homebrew authors may need to know that the module supports override p
 
 This matters if your content expects a specific powercasting ability model instead of the actor’s normal default.
 
-Use [[Powercasting Configuration and Overrides]] and [[Active Effect Keys]] for the exact user-facing and key-reference details.
+Use [[Powercasting Configuration and Overrides]] and [[Attribute and Active Effect Keys|Active Effect Keys]] for the exact user-facing and key-reference details.
 
 ## Cybernetics vs droid customization routing
 
@@ -249,7 +250,7 @@ Use the next page based on what you need:
 
 - [[Weapon Properties Support]] if you are working on custom weapons or property-driven gear
 - [[Blaster Reload and Ammo Use]] if you are working specifically on managed blasters
-- [[Active Effect Keys]] if you need exact effect paths
+- [[Attribute and Active Effect Keys|Active Effect Keys]] if you need exact attribute / effect paths
 - [[Cybernetic Augmentations]] if your content is a non-droid body modification
 - [[Droid Customizations]] if your content is droid-specific
 - [[Starship Sheet Guide]] if your homebrew is starship-focused

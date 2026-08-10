@@ -31,14 +31,11 @@ Check your versions first. A difference between your Foundry version, DND5e vers
 
 ## Themes and appearance
 
-**How do I change the SW5e theme?**  
-Use the SW5E module setting and choose one of the manual theme modes: **SW5E Light**, **SW5E Dark**, **Underworld Alloy**, or **Off**.
+**What happened to the SW5e theme setting?**  
+In the 1.4.0 feature set, selectable SW5E theme modes are removed. Application chrome follows stock Foundry / DND5e presentation. See [[Themes and Appearance]] for retained branding (Pause, lightsaber headers, logos).
 
-**Does the SW5e theme follow Foundry’s Interface or Applications Light/Dark setting?**  
-No. The SW5E theme choice is manual.
-
-**What does `Off` do?**  
-It disables the SW5E theme override and lets the supported surfaces fall back to stock Foundry and DND5e styling.
+**Does the module still look “SW5E” at all?**  
+Yes for core branding pieces. Full theme skins (Light / Dark / Underworld Alloy) are gone.
 
 ## Sheets and features
 
@@ -51,8 +48,14 @@ Yes.
 **Does the module support Force Points and Tech Points?**  
 Yes.
 
+**Can I set Force or Tech point discounts?**  
+Yes, on the Force / Tech Points configuration dialogs in the 1.4.0 feature set. See [[Powercasting Configuration and Overrides]] and [[Attribute and Active Effect Keys|Active Effect Keys]].
+
 **Can I configure powercasting behavior on an actor?**  
 Yes, on supported actors. The current workflow includes a **Configure Powercasting** path for actors that need override control for Force-school casting and points behavior.
+
+**Are wallets credits-only?**  
+Yes — Galactic Credits (`gc`) only on character/NPC wallets and price denomination UIs in the 1.4.0 feature set.
 
 **If something looks wrong on a sheet, is it always a module bug?**  
 No. Sometimes the issue is the actor setup, the attached item data, version compatibility, or older migrated content rather than the sheet alone.
@@ -87,6 +90,12 @@ Use [[Starship Sheet Guide]]. That page explains the current **Core | Inventory 
 
 **Where did the Crew tab go?**  
 It was removed from the older layout. Crew management now lives on the **Core** tab.
+
+**Where did Active Crew go?**  
+In the 1.4.0 feature set, Active Crew UI is removed. Use Pilot / Crew / Passenger membership instead. A stale Active flag may remain on older ships but is ignored.
+
+**How do Hull and Shield token bars work?**  
+Opt in on Token / Prototype Token configuration to **Starship Hull** / **Starship Shields**. Manual only — see [[Starship Sheet Guide]] and [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 **Where are Power Routing and Fuel now?**  
 They are part of the current **Core** starship workflow rather than a separate old-style systems subtab.

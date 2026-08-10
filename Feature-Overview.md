@@ -12,13 +12,14 @@ This page gives a high-level overview of the module’s major feature areas, inc
 
 - SW5e terminology and system adaptation
 - character and NPC support
-- powers, power resources, and powercasting overrides
-- manual SW5E theme choices
+- powers, power resources, powercasting overrides, and Force/Tech point discounts
+- credits-only Galactic Credits wallets
+- stock Foundry/dnd5e chrome with retained SW5E branding (selectable themes removed in the 1.4.0 feature set)
 - weapon property support and blaster reload workflows
 - cybernetic augmentations and droid customizations
 - maneuvers and superiority support
-- starship support, including space stations and flat Damage Reduction
-- compendium-backed content
+- starship support, including crew proficiency, Hull/Shield token bars, space stations, and flat Damage Reduction
+- compendium-backed content, including Scum and Villainy and Vesh's Galactic Holodex monster packs
 
 For step-by-step usage, move next to Sheets & Features, Starship Sheet Guide, or another guide that matches what you want to do.
 
@@ -50,28 +51,26 @@ If you are a player or GM, this is the part of the module you are likely to inte
 
 The module supports Force powers, Tech powers, and the sheet/resource behavior that goes with them.
 
-That includes support for Force Points and Tech Points, plus configuration for how supported actors calculate their powercasting abilities. The current workflow lets supported actors use override flags for Light, Dark, and Universal Force-school behavior, and 1.3.9 also supports tech casting ability overrides through the same Configure Powercasting path.
+That includes support for Force Points and Tech Points, configuration for how supported actors calculate their powercasting abilities, and — in the 1.4.0 feature set — separate Force and Tech point discounts on the Power Point dialogs. Override flags cover Light, Dark, and Universal Force-school behavior, plus Tech points-ability overrides through Configure Powercasting.
 
 The important user-facing takeaway is simple:
 
 - powers should not feel like a manual afterthought
 - point-based resources should be visible and usable on supported sheets
+- Powers Known counts qualifying owned powers (Free Learn does not count against the cap)
 - advanced tables and homebrew authors have more control over Force and Tech powercasting than they used to
 
-If your game uses Force users, Tech users, or power-heavy NPCs, this is one of the most important parts of the module to understand.
+If your game uses Force users, Tech users, or power-heavy NPCs, this is one of the most important parts of the module to understand. Full path lookup lives on [[Attribute and Active Effect Keys|Active Effect Keys]].
 
-## Manual themes and Underworld Alloy
+## Appearance and branding
 
-The module includes a manual SW5E theme setting rather than silently inheriting Foundry’s own Light/Dark application choice.
+In the 1.4.0 feature set, selectable SW5E theme modes are removed. Application chrome follows stock Foundry and DND5e presentation.
 
-The currently supported modes are:
+Core SW5E branding remains: animated Pause display, lightsaber sheet headers, and approved logos/icons. Starship sheets keep functional layout CSS where needed. See [[Themes and Appearance]].
 
-- SW5E Light
-- SW5E Dark
-- Underworld Alloy
-- Off
+## Credits-only currency
 
-That gives tables a practical choice. You can use an SW5E presentation layer when you want the module to feel more distinct, or set the mode to `Off` when you prefer stock Foundry and DND5e styling. Underworld Alloy remains an explicit SW5E option rather than an automatic theme.
+Character and NPC wallets and price denomination UIs show **Galactic Credits** (`gc`) only. Stock PHB coin denominations are not presented. See [[Sheets & Features]].
 
 ## Weapon property support and blaster reload workflow
 
@@ -106,7 +105,7 @@ The module also supports maneuvers and superiority-style resource handling.
 
 For groups using classes, archetypes, or NPC designs that rely on maneuvers, this is an important quality-of-life feature. It helps the system present and manage those tools in a way that better matches how SW5E expects them to be used.
 
-In 1.3.9, Edit-mode Superiority cogs on the Powers tab and sidebar tracker make type ability overrides and Superiority Dice resource settings easier to reach without digging through raw actor data.
+In 1.3.9, Edit-mode Superiority cogs on the Powers tab and sidebar tracker make type ability overrides and Superiority Dice resource settings easier to reach without digging through raw actor data. In the 1.4.0 feature set, Superiority Style grants a die without requiring class superiority progression, and Active Effect ADD against dice max is handled so pools do not collapse to zero incorrectly.
 
 Not every group will need this immediately, but if you do use maneuver-based characters or features, it is worth knowing that the module has support in this area rather than treating everything as a manual workaround.
 
@@ -117,7 +116,10 @@ Starships are one of the most important and most specialized feature areas in th
 The current starship workflow is no longer just “a vehicle sheet with some renamed labels.” It includes a dedicated starship experience with:
 
 - Core | Inventory | Features | Effects | Description sheet routing
-- crew management on the Core tab, including crew-role grouping by deployment and venture
+- crew management on the Core tab (PC/NPC groups, membership pills, search, multi-select Add Crew)
+- responsible-crew skill proficiency and firing-crew attack proficiency (`@sw5eCrewAttackProf`)
+- Active Crew UI removed — Pilot/Crew/Passenger membership is the authority
+- optional Starship Hull / Starship Shields token resource bars
 - starship systems and actions grouped for play
 - System Damage levels
 - Destruction Saves
@@ -125,12 +127,15 @@ The current starship workflow is no longer just “a vehicle sheet with some ren
 - token HUD status sync for starship combat state
 - flat Damage Reduction from Starships of the Galaxy, with sidebar display and an optional automation setting
 - an optional space-station variant for station-style hull, movement, suites, and role specialization
+- Role Override Active Effects on Space and Turn movement
 
-If your campaign includes space travel, ship crews, stations, or starship encounters, you will almost certainly want to continue next to Starship Sheet Guide and Starship Combat, Conditions, and System Damage.
+If your campaign includes space travel, ship crews, stations, or starship encounters, continue to [[Starship Sheet Guide]] and [[Starship Combat, Conditions, and System Damage]]. Attribute paths live on [[Attribute and Active Effect Keys|Active Effect Keys]].
 
 ## Compendium content and built-in data support
 
 The module is not only about visible sheet behavior. It also includes compendium-backed content and other structured data that help support SW5e play.
+
+In the 1.4.0 feature set, that includes the **Scum and Villainy** monster pack (`snv-monsters`) and **Vesh's Galactic Holodex** (`veshs-galactic-holodex`), with Force/Tech casters that embed powers and point pools.
 
 That matters because good module support is not just a matter of changing the look of the interface. A lot of the real value comes from having content, data structure, and gameplay-facing support that work together. When that underlying content is maintained well, it becomes much easier for GMs and players to create actors, use supported items, and work with the system in a more natural way.
 
@@ -141,12 +146,13 @@ It also means older world-copied content may not automatically gain every newer 
 At a high level, the SW5e Module is especially valuable when you want:
 
 - SW5e terminology inside the DND5e system
-- support for powers, power points, and Force/Tech powercasting overrides
+- support for powers, power points, Force/Tech discounts, and powercasting overrides
 - support for maneuvers and superiority-based play
 - support for SW5e weapon properties and reloadable blasters
 - support for cybernetics and droid customization workflows
-- starship-focused sheet workflows, combat state, stations, and flat Damage Reduction
-- compendium-backed SW5E content
+- starship-focused sheet workflows, crew proficiency, Hull/Shield token bars, combat state, stations, and flat Damage Reduction
+- credits-only Galactic Credits presentation
+- compendium-backed SW5E content including SnV and Vesh's Galactic Holodex packs
 
 You do not need to use every feature at once. Many groups start with the sheet and power support, then grow into the starship or homebrew sides later.
 
@@ -168,13 +174,14 @@ For those topics, use the more specific pages in this wiki, or use outside Found
 
 Use the next page based on what you need:
 
-- Sheets & Features if you want to understand the main gameplay-facing sheet behavior
-- Blaster Reload and Ammo Use if your table uses reloadable blasters
-- Themes and Appearance if you want to compare SW5E theme modes
-- Starship Sheet Guide if your group uses starships
-- Weapon Properties Support if you want to understand how item properties are handled
-- Homebrew and Content Authoring if you want to build or adapt your own SW5e content
-- Troubleshooting if something is not behaving the way you expected
+- [[Sheets & Features]] if you want to understand the main gameplay-facing sheet behavior
+- [[Blaster Reload and Ammo Use]] if your table uses reloadable blasters
+- [[Themes and Appearance]] if you want to understand branding after theme removal
+- [[Starship Sheet Guide]] if your group uses starships
+- [[Attribute and Active Effect Keys|Active Effect Keys]] if you need attribute / effect path lookup
+- [[Weapon Properties Support]] if you want to understand how item properties are handled
+- [[Homebrew and Content Authoring]] if you want to build or adapt your own SW5e content
+- [[Troubleshooting]] if something is not behaving the way you expected
 
 ## A practical way to think about the module
 
