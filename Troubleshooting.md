@@ -41,9 +41,17 @@ Before digging into a specific symptom, check these five things:
 4. whether you are using a **public release** or testing work in progress
 5. whether the problem is happening on **one item or actor** or **across the whole world**
 
+## Prerelease migration stopped
+
+This section is only for the SW5E 2.x prerelease on a **copy** of a world. Stable 1.4.4 diagnosis stays in the rest of this page. The upgrade steps are on [[GM Upgrade Guide]].
+
+If the GM notice says the migration completed with document errors, or could not complete and the migration version was not advanced, stop. Keep the backup, the Foundry log, and the browser console. Do not open the live world on that build, and do not treat Repair and Force Migration as a way to finish the live campaign after the copy failed.
+
+A successful automatic migration does not need a second click of Repair and Force Migration.
+
 ## The most important rule
 
-Always check the project’s **README** and **Release Notes** before assuming a guide matches your exact setup.
+Always check the project’s **README** and **Release Notes** before assuming a guide matches your exact setup. The stable track and the unpublished 2.x track are not the same Foundry and dnd5e pair. See [[Compatibility & Limitations]].
 
 If something in the wiki does not match what you see on screen, a version difference is one of the first things to rule out.
 

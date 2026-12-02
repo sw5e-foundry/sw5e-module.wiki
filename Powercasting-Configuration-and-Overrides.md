@@ -169,7 +169,7 @@ For a broader reference of effect paths and related bonus keys, use [[Attribute 
 
 ## Force and Tech point discounts (1.4.0 feature set)
 
-On the current development version and for the upcoming 1.4.0 release, actors can set separate non-negative whole-number Force and Tech point discounts on the Force / Tech Points configuration dialogs.
+In the 1.4.0 feature set, actors can set separate non-negative whole-number Force and Tech point discounts on the Force / Tech Points configuration dialogs. The same dialogs are part of stable SW5E 1.4.4. This page was not rechecked against a live Foundry 14 sheet.
 
 - Flags: `flags.sw5e.forcePowerDiscount` and `flags.sw5e.techPowerDiscount`
 - Missing flags behave as discount **0**

@@ -1,5 +1,7 @@
 # SW5e Module Beta Test Guide — v1.3.7 & v1.3.8
 
+Historical Foundry v13 checklist for 1.3.7 and 1.3.8. It is not the SW5E 2.x prerelease. Current stable install is [[Getting Started]]. The Foundry 14.370 prerelease is [[GM Upgrade Guide]].
+
 This guide helps beta testers verify the features added, changed, and fixed in **SW5e Module v1.3.7** and **v1.3.8**. Use the checkboxes to track your progress and report anything that does not match the expected results.
 
 For the full technical changelog, see [CHANGELOG.md](../CHANGELOG.md).

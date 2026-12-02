@@ -23,12 +23,15 @@ If this wiki and your world do not appear to match, do not assume the wiki is wr
 
 ## Current target runtime
 
-For the current development version and the upcoming 1.4.0 release, the project targets:
+Two tracks are documented. Match the page to the install you are actually running.
 
-- FoundryVTT v13.x
-- DND5e system v5.2.5
+**Stable SW5E 1.4.4** targets Foundry v13 and dnd5e 5.2.5. Install and first-use steps stay on [[Getting Started]].
 
-This page explains how to think about that target. The README and release notes remain the final authority.
+**SW5E 2.x** was tested as published SW5E 1.4.4 to **2.0.0-prerelease.1** on Foundry 14.370 with dnd5e exactly 6.1.1 and lib-wrapper 1.13.5.1. **2.0.3 Alpha** is the upcoming line. It is not that tested package, and it is not downloadable yet. Upgrade steps, including what starts migration and when to stop, are on [[GM Upgrade Guide]]. That test did not cover Foundry 14.371 or a direct upgrade from SW5E 1.4.3. World migration does not repair Strike Fighter bonuses on ships already in the world.
+
+If a prerelease migration notice says it completed with document errors, or could not complete and did not advance the version, stop. Keep the backup and the logs. Do not continue on the live world. The full stop rules are on [[GM Upgrade Guide]].
+
+The README’s tested upgrade path is published SW5E 1.4.4 to **2.0.0-prerelease.1**. It does not claim a direct 1.4.3 upgrade. **2.0.3 Alpha** is not that tested package.
 
 ## Why compatibility matters so much
 

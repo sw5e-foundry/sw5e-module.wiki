@@ -1,5 +1,7 @@
 # Beta Test Guide — v1.4.0
 
+Historical Foundry v13 checklist for the 1.4.0 feature set. Stable SW5E 1.4.4 install steps are on [[Getting Started]]. The Foundry 14.370 prerelease is [[GM Upgrade Guide]], not this checklist.
+
 This guide helps beta testers verify the features added, changed, and fixed in the **SW5e Module 1.4.0 feature set** (prerelease / current `v.next` beta artifact). Use the checkboxes to track progress and report anything that does not match the expected results.
 
 > **Canonical editable copy:** [`docs/beta-test-1.4.0.md`](https://github.com/sw5e-foundry/sw5e-module/blob/v.next/docs/beta-test-1.4.0.md) on branch `v.next`.  

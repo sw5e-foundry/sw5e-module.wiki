@@ -26,7 +26,9 @@ For broader project structure and contributor expectations, use:
 
 ## What this repo targets
 
-Unless a task says otherwise, assume this repo is being worked on with:
+The steps below are the stable SW5E 1.4.4 contributor setup: Foundry v13 and dnd5e 5.2.5. The tested SW5E 2.x prerelease combination is Foundry 14.370 and dnd5e exactly 6.1.1, documented for GMs on [[GM Upgrade Guide]]. Do not treat the v13 list as the only line the project has.
+
+Unless a task says otherwise, assume this stable-track work is done with:
 
 - **Foundry VTT v13.x**
 - **DND5e v5.2.5**

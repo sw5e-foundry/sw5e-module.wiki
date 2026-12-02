@@ -35,22 +35,21 @@ Those are stronger resources for general Foundry learning. This wiki stays focus
 
 ## Before you begin
 
-Before following any guide in this wiki, check the project README and Release Notes for the most current compatibility information.
+Before following any guide in this wiki, check which documentation track matches your install.
 
-The current project direction targets:
+**Stable SW5E 1.4.4** is the published release for Foundry v13 and dnd5e 5.2.5. Start with [[Getting Started]].
 
-- FoundryVTT v13.x
-- DND5e system v5.2.5
+**SW5E 2.x** was tested as published SW5E 1.4.4 to **2.0.0-prerelease.1** on Foundry 14.370 with dnd5e exactly 6.1.1. **2.0.3 Alpha** is the upcoming line. It is not that tested package, and it is not downloadable yet. Start with [[GM Upgrade Guide]]. Install notes are on [[Prerelease Install]].
 
-If something in the wiki does not match what you are seeing in your world, the first thing to check is whether your Foundry version, DND5e system version, and module release version match the current supported release. Many mysterious malfunctions begin with a version mismatch. I have been informed this is less dramatic than a hyperdrive failure, but often just as disruptive.
+If something in the wiki does not match what you are seeing in your world, the first thing to check is whether your Foundry version, DND5e system version, and module release version match the track you meant to follow. Many mysterious malfunctions begin with a version mismatch. I have been informed this is less dramatic than a hyperdrive failure, but often just as disruptive.
 
-Beta testers exercising the **1.4.0 feature set** on a prerelease / current `v.next` beta artifact should follow [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]] (canonical repo copy: `docs/beta-test-1.4.0.md` on `v.next`).
+The [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]] is the historical Foundry 13 checklist for the 1.4.0 feature set. It is not the 2.x upgrade guide.
 
 ## What changed in the 1.4.0 feature set
 
-On the current development version and for the upcoming 1.4.0 release, these are the topics you are most likely looking for first:
+These topics shipped with the 1.4.0 feature set and remain the stable-line guides:
 
-- [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]] for the active prerelease checklist
+- [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]] for the historical 1.4.0 checklist
 - [[Starship Sheet Guide]] for crew roster PC/NPC groups, responsible-crew / firing-crew proficiency, Active Crew removal, Recover Power / Ship’s Stores dialogs, Hull and Shield token bars, Max Fires/Round, and Role movement Active Effects
 - [[Starship Combat, Conditions, and System Damage]] for Hull/Shield token resources, Role movement + Slowed/Power Routing behavior, and Damage Reduction presentation
 - [[Powercasting Configuration and Overrides]] for Force/Tech point discounts, Powers Known counting, and NPC power pool behavior
@@ -97,7 +96,8 @@ If you are here because something changed and you want the shortest route to the
 - How do I configure Force or Tech powercasting abilities or point discounts? → [[Powercasting Configuration and Overrides]]
 - Where are the Superiority Dice settings? → [[Maneuvers & Superiority]]
 - Where are all the attribute / Active Effect keys? → [[Attribute and Active Effect Keys|Active Effect Keys]]
-- Where is the current beta test checklist? → [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]]
+- Where is the stable 1.4.0 checklist? → [[Beta Test Guide — v1.4.0|Beta-Test-Guide-v1.4.0]]
+- Where is the 2.x upgrade guide? → [[GM Upgrade Guide]]
 
 ## Start here
 
@@ -115,7 +115,8 @@ Sheets & Features Learn how the module supports SW5e concepts on actor and item 
 
 If you are running a game, these pages will be the most useful:
 
-- Getting Started
+- Getting Started for stable SW5E 1.4.4
+- [[GM Upgrade Guide]] before opening a Foundry 14 copy
 - Feature Overview
 - Sheets & Features
 - Starship Sheet Guide

@@ -1,5 +1,7 @@
 # Getting Started
 
+Stable SW5E **1.4.4** on Foundry v13 and dnd5e 5.2.5. The Foundry 14 prerelease is a different track: [[Prerelease Install]] and [[GM Upgrade Guide]].
+
 If you are new to the **SW5e Module for FoundryVTT**, this page is the best place to begin.
 
 The goal here is not to teach all of FoundryVTT. Instead, this page will help you understand what the SW5e Module is, what you should check before using it, and what to expect once it is installed and enabled in your world.
@@ -34,7 +36,7 @@ This wiki helps you understand the SW5e side of that picture.
 
 Always treat the project **README** and **Release Notes** as the source of truth for supported versions.
 
-For the current development version and the upcoming 1.4.0 release, the project targets:
+This page is the stable track. Published SW5E **1.4.4** targets:
 
 - **FoundryVTT v13.x**
 - **DND5e system v5.2.5**

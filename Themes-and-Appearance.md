@@ -8,7 +8,7 @@
 > - Stale world `themeMode` values are ignored; no game-data migration is required
 > - Essential Starship functional/layout CSS remains for vitals and related controls
 
-This page explains how SW5E appearance works on the current development version and for the upcoming 1.4.0 release.
+This page explains the appearance model that shipped with the 1.4.0 feature set and remains on stable SW5E 1.4.4. The same theme removal applies on the 2.x prerelease; this page is not a separate v14 article.
 
 If you are looking for the old SW5E Light / SW5E Dark / Underworld Alloy theme setting, that workflow is gone. Use Foundry’s own interface appearance settings for Light/Dark chrome.
 

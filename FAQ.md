@@ -21,10 +21,13 @@ No. This wiki focuses on **SW5e Module behavior**. For general Foundry help, use
 ## Installation and setup
 
 **Where do I check compatibility?**  
-Check the project **README** and **Release Notes** first. For the current workflow, the project targets **FoundryVTT v13.x** and **DND5e 5.2.5**, but the README and release notes should always be treated as the source of truth.
+Stable SW5E **1.4.4** targets **FoundryVTT v13.x** and **DND5e 5.2.5**. Start with [[Getting Started]]. The unpublished 2.x prerelease was tested on Foundry **14.370** with dnd5e **exactly 6.1.1**. Start with [[GM Upgrade Guide]].
+
+**Which version should I run?**  
+A live Foundry v13 campaign stays on published **1.4.4**. The Foundry 14 test that passed used a copy of that world and the unpublished **2.0.0-prerelease.1** package. **2.0.3 Alpha** is upcoming and is not downloadable yet. `releases/latest` still installs 1.4.4. There is no public 2.x download on this page.
 
 **Should I use the latest release or work-in-progress code?**  
-Most users should use the latest public release unless they specifically want to test newer work.
+Most users should use the latest public release, which is stable **1.4.4**, unless they specifically want to test the unpublished 2.x prerelease on a copy.
 
 **What should I do if the wiki does not match what I see on screen?**  
 Check your versions first. A difference between your Foundry version, DND5e version, and module version is one of the most common reasons a guide may not exactly match your world.
